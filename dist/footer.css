@@ -1,0 +1,92 @@
+/* Chamada final e rodapé, no formato da Telli.
+   A chamada tem uma imagem de fundo com as bordas esfumadas para o creme da página (por ora, um campo de
+   gradiente com grão; troque a imagem em .cta-end__sky). O rodapé usa colunas de links em 14/20, uma faixa
+   com contato e logos de clientes e a barra de direitos. */
+
+/* ---------- Chamada final ---------- */
+.cta-end{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;place-items:center;
+  min-height:clamp(560px,48vw,680px);padding:112px 24px 128px;
+  margin-top:clamp(24px,4vw,64px);
+}
+.cta-end__sky{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(46% 38% at 50% 26%,#FBDDC2 0,transparent 70%),
+    radial-gradient(42% 40% at 8% 42%,#EFA08C 0,transparent 72%),
+    radial-gradient(42% 38% at 94% 36%,#F2B98E 0,transparent 72%),
+    radial-gradient(76% 60% at 80% 112%,#DE7E1C 0,#EA9B42 52%,transparent 70%),
+    radial-gradient(56% 48% at 14% 110%,#6C7C4F 0,#8A9868 48%,transparent 70%),
+    radial-gradient(56% 26% at 46% 106%,#D3B382 0,transparent 74%),
+    linear-gradient(180deg,#F4D2B4 0%,#EFB596 50%,#E9A07B 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 26%,#000 74%,transparent 96%),linear-gradient(180deg,transparent 3%,#000 28%,#000 92%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 4%,#000 26%,#000 74%,transparent 96%),linear-gradient(180deg,transparent 3%,#000 28%,#000 92%,transparent 100%);
+  mask-composite:intersect;
+}
+.cta-end__sky::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.5;mix-blend-mode:overlay}
+
+.cta-end__ph{position:absolute;z-index:1;left:max(24px,calc(50% - 600px));bottom:28px;max-width:300px;margin:0;font:400 12px/1.45 var(--ui);color:var(--ink)}
+.cta-end__ph span{display:block;margin-bottom:6px;font:500 11px/1.2 var(--ui);letter-spacing:.1em;text-transform:uppercase}
+
+.cta-end__inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:720px}
+body .cta-end h2{margin:0;font:400 clamp(30px,3vw,40px)/1.1 var(--ed);letter-spacing:-.02em;color:var(--ink);max-width:none}
+.cta-end__text{margin:20px 0 0;max-width:460px;font:400 18px/1.4 var(--ui);color:rgba(37,37,37,.72)}
+
+.cta-pill{
+  display:inline-flex;align-items:center;gap:14px;margin-top:44px;
+  padding:11px 30px 11px 14px;border-radius:999px;background:#fff;color:var(--ink);text-align:left;text-decoration:none;
+  box-shadow:0 14px 34px -14px rgba(120,60,20,.4),0 0 0 1px rgba(255,255,255,.7);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.cta-pill:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(120,60,20,.45),0 0 0 1px rgba(255,255,255,.8)}
+.cta-pill:focus-visible,.cta-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cta-pill__icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:var(--warm,#F1EFE9);color:var(--brand,#F15A24)}
+.cta-pill__icon svg{width:22px;height:22px}
+.cta-pill__text{display:flex;flex-direction:column;gap:3px}
+.cta-pill__text b{font:500 16px/1.2 var(--ui);letter-spacing:-.01em}
+.cta-pill__text small{font:400 14px/1.2 var(--ui);color:#656565}
+
+.cta-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font:500 16px/1.4 var(--ui);color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.cta-link:hover{border-bottom-color:currentColor}
+.cta-link svg{width:18px;height:18px;transition:transform .25s ease}
+.cta-link:hover svg{transform:translateX(3px)}
+
+/* ---------- Rodapé ---------- */
+.site-footer{padding:80px 0 0;color:var(--site-text,var(--ink));font:400 14px/20px var(--ui)}
+.sf-top{display:grid;grid-template-columns:minmax(200px,1.4fr) repeat(4,minmax(0,1fr));gap:40px}
+.sf-brand a{display:inline-block}
+.sf-brand img{display:block;height:26px;width:auto}
+.sf-brand p{margin:20px 0 0;font:400 14px/20px var(--ui);color:#767676}
+.sf-col h3{margin:0 0 12px;font:400 14px/20px var(--ui);letter-spacing:0;color:#767676}
+.sf-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sf-col a,.sf-contact a,.sf-bottom a{color:var(--site-text,var(--ink));text-decoration:none}
+.sf-col a:hover,.sf-contact a:hover,.sf-bottom a:hover{text-decoration:underline;text-underline-offset:3px}
+.sf-col a:focus-visible,.sf-contact a:focus-visible,.sf-bottom a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+
+.sf-mid{display:flex;justify-content:space-between;align-items:flex-start;gap:32px 48px;flex-wrap:wrap;margin-top:88px}
+.sf-label{margin:0 0 20px;font:400 14px/20px var(--ui);color:#767676}
+.sf-clients ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:16px 36px}
+.sf-clients img{display:block;max-width:96px;max-height:26px;width:auto;height:auto;filter:grayscale(1);opacity:.62}
+
+.sf-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;margin-top:56px;padding:28px 0 36px;border-top:1px solid var(--line,#E9E4DD);color:#767676}
+
+/* ---------- Telas menores ---------- */
+@media(max-width:1000px){
+  .sf-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+  .sf-brand{grid-column:1/-1}
+  .sf-mid{margin-top:64px}
+}
+@media(max-width:700px){
+  .cta-end{padding:96px 20px 210px;min-height:600px}
+  .cta-end__sky{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 3%,#000 28%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 3%,#000 28%,#000 92%,transparent 100%)}
+  .cta-end__text{font-size:16px}
+  .cta-end__ph{left:20px;max-width:240px}
+  .site-footer{padding-top:56px}
+  .sf-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cta-pill,.cta-link svg{transition:none}
+  .cta-pill:hover{transform:none}
+}
