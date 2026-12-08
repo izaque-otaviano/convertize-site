@@ -1,0 +1,28 @@
+/* A rotina do seu segmento: imagem vertical à esquerda e cinco segmentos em 3 + 2 colunas. */
+.segments-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,12fr);gap:clamp(32px,5vw,72px);align-items:stretch}
+.segments-image{position:relative;min-height:640px;border-radius:12px;background:linear-gradient(170deg,#efe3d2,#e3d3bd);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:24px;overflow:hidden}
+.segments-image span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.segments-image p{font-size:12px;line-height:1.45;color:var(--ink-2);margin:0}
+.segments-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr}
+.segment{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 32px 0;border-left:var(--hair) solid var(--line)}
+.segment:nth-child(3n+1){padding-left:0;border-left:0}
+.segment:nth-child(n+4){grid-column:span 3;padding-left:32px;border-left:var(--hair) solid var(--line)}
+.segment:nth-child(4){padding-left:0;border-left:0}
+.segment:nth-child(-n+3){padding-bottom:40px}
+.segment:nth-child(n+4){padding-top:40px}
+.segment:nth-child(4){border-left:0}
+.segment:nth-child(-n+3){border-bottom:0}
+.segment-icon{width:56px;height:56px;border-radius:50%;background:var(--warm);display:grid;place-items:center;color:var(--ink);margin-bottom:28px}
+.segment-icon svg{width:26px;height:26px}
+.segment h3{font:400 clamp(24px,2.2vw,30px)/1.15 var(--ed);letter-spacing:-.02em;color:var(--ink);margin:0 0 16px;min-height:1.15em}
+.segment p{font-size:16px;line-height:1.5;color:var(--site-secondary,var(--muted));margin:0;max-width:26ch}
+@media(max-width:1000px){
+  .segments-layout{grid-template-columns:1fr}
+  .segments-image{min-height:380px}
+}
+@media(max-width:700px){
+  .segments-grid{grid-template-columns:1fr;grid-template-rows:none}
+  .segment,.segment:nth-child(n+4){grid-column:auto;padding:28px 0;border-left:0;border-top:var(--hair) solid var(--line)}
+  .segment:nth-child(3n+1),.segment:nth-child(4){padding-left:0}
+  .segment:nth-child(-n+3){padding-bottom:28px}
+}
