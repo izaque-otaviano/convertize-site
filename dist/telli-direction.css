@@ -1,0 +1,60 @@
+/* Direção visual (referência: telli.com). Só tipografia e cores; layout, imagens e cantos não mudam.
+   Mapeamento: serifada = Tenor Sans (H1 e CTA final), sans = Inter (demais títulos). Largura segue em 1256px. */
+:root{
+  --paper:#FCFAF5;
+  --warm:#F1EFE9;
+  --line:#E9E4DD;
+  --ink:#252525;
+  --site-text:#252525;
+  --site-secondary:rgb(37 37 37 / .7);
+}
+body{background:var(--paper);color:var(--site-text)}
+
+/* H1 de capa: 48/50,4, -3% */
+body .hero h1{font-size:clamp(34px,8.4vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:400}
+body .hero p{font-size:18px;line-height:1.4}
+
+/* H2 de seção: Inter 400, 36/39,6, -3%. Mockups, vitrines e cards do carrossel têm regras próprias. */
+body main h2:not(.console h2):not(.audience-composition h2):not(.closing h2):not(.feature-card h2){
+  font-family:var(--ui);
+  font-weight:400;
+  font-size:clamp(28px,2.5vw,36px);
+  line-height:1.1;
+  letter-spacing:-.03em;
+  color:var(--ink);
+}
+
+/* H3 de destaque: Inter 500, 26/31,2, -2% */
+body main .preserved .ai-explanation h3,
+body main .preserved .feature-card h2{
+  font-family:var(--ui);
+  font-weight:500;
+  font-size:26px;
+  line-height:1.2;
+  letter-spacing:-.02em;
+}
+
+/* H3 de card: Inter 500, 20/25, -2% (segmentos, recursos e passos) */
+body main .steps h3,
+body main .segment h3,
+body main .capability-media h3{
+  font-family:var(--ui);
+  font-weight:500;
+  font-size:20px;
+  line-height:1.25;
+  letter-spacing:-.02em;
+}
+
+/* CTA final: serifada 40/44, -2% */
+body .closing h2{font:400 clamp(30px,3vw,40px)/1.1 var(--ed);letter-spacing:-.02em}
+
+/* Eyebrow: 12/16,8, maiúsculas, +10% */
+body .eyebrow{font:500 12px/1.4 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#767676}
+
+/* Botões: 500 com +1% */
+body .cta{font:500 16px/1 var(--ui);letter-spacing:.01em}
+body .btn,
+body .capability-btn{font:500 14px/1 var(--ui);letter-spacing:.01em}
+
+/* Texto de apoio a 70% */
+body .segment p{color:var(--site-secondary)}

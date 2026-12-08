@@ -115,18 +115,3 @@ main>.section h2,
   .testimonial blockquote{font-size:22px}
   .closing p{font-size:16px}
 }
-
-/* Títulos de seção em Tenor Sans (regular), no lugar do Inter em negrito. */
-.preserved-blocks .feature-intro h2,
-.preserved-blocks .resource-intro h2,
-.preserved-blocks .section-intro h2,
-.preserved .ai-explanation h3,
-.problem h2,
-.feature-row h2,
-.explorer-section .section-intro h2,
-main>.section h2,
-.infrastructure h2{
-  font-family:var(--ed);
-  font-weight:400;
-  letter-spacing:-.03em;
-}

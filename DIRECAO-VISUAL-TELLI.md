@@ -100,13 +100,16 @@ Menu: **Product** (Overview, AI Agents, Charlie, Platform, Infrastructure) · **
 | Botão principal | pílula na cor de destaque | pílula escura (`#1C1917`) |
 | Imagens | gradiente atmosférico com grão | fotos e mockups sem campo de cor |
 
-## 9. Decisões que preciso de você antes de qualquer mudança
+## 9. Decisões tomadas e o que foi aplicado
 
-1. **Largura.** Na Telli, 1256px é a caixa; o que o olho vê é a moldura de **1200px com linhas verticais**. Hoje a nossa home usa 1256 de conteúdo. Mantemos 1256 ou passamos para 1200 dentro de uma moldura de 1256?
-2. **Títulos de seção.** Na Telli só o H1 é serifada; H2 é sans. Na nossa home, a seu pedido, os H2 estão em Tenor Sans. Mantemos assim ou seguimos a regra da Telli (H1 em Tenor Sans, H2 em Inter 400)?
-3. **Cor de destaque.** Eles usam um azul único. Aqui seria o laranja da marca (`#FF5E2C`) no botão principal, ou mantemos o botão escuro?
-4. **Moldura e cantos.** Adotamos a coluna emoldurada por linhas verticais e cards retos separados por linhas, ou só a tipografia e as cores?
-5. **Imagens.** Criamos campos de gradiente com grão por seção (como as cores de cada capa) para usar atrás de mockups e fotos?
+1. **Largura:** mantida em 1256px de conteúdo.
+2. **Títulos:** como na Telli. H1 e CTA final em Tenor Sans; H2 e H3 em Inter.
+3. **Botão principal:** continua escuro (`#252525`). O laranja fica só para detalhes.
+4. **Escopo:** apenas tipografia e cores. Moldura, cantos e imagens não mudaram.
+5. **Campos de gradiente com grão:** aguardando decisão.
+
+Aplicado em `dist/telli-direction.css` (último CSS carregado, fácil de desligar): paleta (`#FCFAF5`, `#F1EFE9`, `#E9E4DD`, `#252525`), H1 48/50,4 em Tenor Sans, H2 36/39,6 em Inter 400, H3 de destaque 26/31,2 e de card 20/25 em Inter 500, CTA final 40/44 em Tenor Sans, eyebrow, botões em 500 e texto de apoio a 70%.
+Observação: o eyebrow usa `#767676` e não `#858585`, para manter contraste legível em 12px.
 
 ## 10. Tokens propostos (não aplicados)
 
