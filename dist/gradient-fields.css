@@ -1,0 +1,86 @@
+/* Campos de gradiente com grão: substituem as fotos dos planetas e os fundos lisos das áreas de imagem.
+   Cores quentes da marca. Para trocar uma área por foto, remova a classe do campo e use background-image. */
+:root{
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Mistura base: três degradês desfocados + cor de fundo */
+body .planet-field.planet-field,
+body .closing,
+body .infra-field,
+body .segments-image,
+body .capability-media{
+  background:
+    radial-gradient(60% 70% at 15% 20%,var(--g-a) 0,transparent 70%),
+    radial-gradient(70% 80% at 90% 85%,var(--g-b) 0,transparent 70%),
+    radial-gradient(60% 60% at 70% 10%,var(--g-c) 0,transparent 75%),
+    var(--g-c);
+  position:relative;isolation:isolate;overflow:hidden;
+}
+/* Cores por variante */
+.planet-field--mars,.field-terra{--g-a:#EE9C77;--g-b:#A84B31;--g-c:#F5D3BF}
+.planet-field--jupiter,.field-ocre{--g-a:#EDC987;--g-b:#C28A3C;--g-c:#F6E8C8}
+.planet-field--neptune,.planet-field--venus,.field-oliva{--g-a:#B5BC94;--g-b:#66724A;--g-c:#E3E6CE}
+.planet-field--saturn,.field-areia{--g-a:#EADFCB;--g-b:#C9B28E;--g-c:#F7F0E4}
+
+/* Fotos dos planetas e créditos saem: não há mais fotografia nessas áreas */
+body .planet-field.planet-field::before,
+body .planet-field>.planet-calm,
+body .planet-field>.planet-credit{display:none}
+
+/* Grão: acima do gradiente e abaixo da interface */
+body .planet-field.planet-field::after,
+body .closing::after,
+body .infra-field::after,
+body .segments-image::after,
+body .capability-media::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:var(--grain);background-color:transparent;
+  opacity:.5;mix-blend-mode:overlay;
+}
+/* A interface fica acima do grão */
+body .planet-field>*:not(.planet-calm):not(.planet-credit){position:relative;z-index:3}
+body .planet-field>.planet-fragment{position:absolute;z-index:4}
+body .closing>*,body .infra-field>*,body .segments-image>*,body .capability-media>*{position:relative;z-index:2}
+
+/* Áreas novas */
+body .closing{--g-a:#B8553A;--g-b:#2c211c;--g-c:#7a4a37;color:#fff}
+body .infra-field{--g-a:#4d5a3a;--g-b:#1c2118;--g-c:#2e3826}
+body .segments-image{--g-a:#EDC987;--g-b:#C28A3C;--g-c:#F6E8C8}
+body .capability--c1 .capability-media{--g-a:#EDC987;--g-b:#C28A3C;--g-c:#F6E8C8}
+body .capability--c2 .capability-media{--g-a:#EADFCB;--g-b:#C9B28E;--g-c:#F7F0E4}
+body .capability--c3 .capability-media{--g-a:#EE9C77;--g-b:#A84B31;--g-c:#F5D3BF}
+body .capability--c4 .capability-media{--g-a:#B5BC94;--g-b:#66724A;--g-c:#E3E6CE}
+body .capability-image{background:rgba(255,255,255,.3)}
+
+/* Painéis de "Tudo para operar sua loja" que ainda eram cinza liso */
+body .preserved .resource-visual:not(.planet-field),
+body .preserved .feature-card.feature-paper,
+body .preserved .feature-card.feature-rust,
+body .preserved .feature-card.feature-sage,
+body .preserved .feature-card.feature-dark{
+  background:
+    radial-gradient(60% 70% at 15% 20%,var(--g-a) 0,transparent 70%),
+    radial-gradient(70% 80% at 90% 85%,var(--g-b) 0,transparent 70%),
+    radial-gradient(60% 60% at 70% 10%,var(--g-c) 0,transparent 75%),
+    var(--g-c);
+  position:relative;isolation:isolate;overflow:hidden;
+}
+body .preserved .resource-visual:not(.planet-field){--g-a:#EADFCB;--g-b:#C9B28E;--g-c:#F7F0E4}
+body .preserved .feature-card.feature-paper{--g-a:#EADFCB;--g-b:#C9B28E;--g-c:#F7F0E4}
+body .preserved .feature-card.feature-rust{--g-a:#EDC987;--g-b:#C28A3C;--g-c:#F6E8C8}
+body .preserved .feature-card.feature-sage{--g-a:#B5BC94;--g-b:#66724A;--g-c:#E3E6CE}
+body .preserved .feature-card.feature-dark{--g-a:#7a4a37;--g-b:#2c211c;--g-c:#3a2a22}
+body .preserved .resource-visual:not(.planet-field)::after,
+body .preserved .feature-card.feature-paper::after,
+body .preserved .feature-card.feature-rust::after,
+body .preserved .feature-card.feature-sage::after,
+body .preserved .feature-card.feature-dark::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:var(--grain);opacity:.5;mix-blend-mode:overlay;
+}
+body .preserved .resource-visual:not(.planet-field)>*,
+body .preserved .feature-card.feature-paper>*,
+body .preserved .feature-card.feature-rust>*,
+body .preserved .feature-card.feature-sage>*,
+body .preserved .feature-card.feature-dark>*{position:relative;z-index:2}

@@ -106,7 +106,7 @@ Menu: **Product** (Overview, AI Agents, Charlie, Platform, Infrastructure) · **
 2. **Títulos:** como na Telli. H1 e CTA final em Tenor Sans; H2 e H3 em Inter.
 3. **Botão principal:** continua escuro (`#252525`). O laranja fica só para detalhes.
 4. **Escopo:** apenas tipografia e cores. Moldura, cantos e imagens não mudaram.
-5. **Campos de gradiente com grão:** aguardando decisão.
+5. **Campos de gradiente com grão:** aprovado para todas as áreas de imagem (`dist/gradient-fields.css`). As fotos dos planetas e seus créditos saíram. Para trocar uma área por foto, remova a classe `planet-field` (ou o campo) e use `background-image`.
 
 Aplicado em `dist/telli-direction.css` (último CSS carregado, fácil de desligar): paleta (`#FCFAF5`, `#F1EFE9`, `#E9E4DD`, `#252525`), H1 48/50,4 em Tenor Sans, H2 36/39,6 em Inter 400, H3 de destaque 26/31,2 e de card 20/25 em Inter 500, CTA final 40/44 em Tenor Sans, eyebrow, botões em 500 e texto de apoio a 70%.
 Observação: o eyebrow usa `#767676` e não `#858585`, para manter contraste legível em 12px.
