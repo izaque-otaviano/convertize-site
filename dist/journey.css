@@ -1,0 +1,42 @@
+/* Sua loja entregue no ar: linha do tempo em seis etapas, agrupadas em três fases. */
+.journey{background:#fff;border:var(--hair) solid var(--line);border-radius:12px;padding:40px 40px 32px}
+.journey-phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:40px}
+.journey-phases span{font:500 12px/16.8px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);padding-bottom:12px;position:relative}
+.journey-phases span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:rgb(37 37 37 / .18)}
+.journey-phases span:nth-child(2)::after{background:rgb(37 37 37 / .45)}
+.journey-phases span:nth-child(3)::after{background:var(--brand)}
+
+.journey-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.journey-steps::before{content:"";position:absolute;top:7px;left:calc(100% / 12);right:calc(100% / 12);height:1px;background:var(--line)}
+.journey-step{position:relative;padding:32px 12px 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.journey-dot{position:absolute;top:0;left:50%;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.journey-dot::after{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+.journey-step:last-child .journey-dot{background:var(--brand)}
+.journey-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--warm);font:500 12px/16px var(--ui);color:var(--ink);margin-bottom:14px}
+.journey-step h3{font:500 20px/25px var(--ui);letter-spacing:-.02em;color:var(--ink);margin:0 0 8px;max-width:14ch}
+.journey-step p{font-size:15px;line-height:1.45;color:var(--site-secondary);margin:0;max-width:22ch}
+
+.journey .implant-close{margin-top:40px;padding-top:28px;border-top:var(--hair) solid var(--line)}
+.journey .implant-close p{font-size:16px;line-height:1.4;color:var(--ink)}
+
+/* Entrada suave, só quando o JS marca a seção e o usuário aceita animações */
+.journey.will-animate .journey-step{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i) * 110ms)}
+.journey.will-animate.is-in .journey-step{opacity:1;transform:none}
+.journey.will-animate .journey-steps::before{transform:scaleX(0);transform-origin:left;transition:transform .9s ease}
+.journey.will-animate.is-in .journey-steps::before{transform:none}
+
+@media(max-width:1000px){
+  .journey{padding:32px 24px 28px}
+  .journey-phases{display:none}
+  .journey-steps{grid-template-columns:1fr;gap:0}
+  .journey-steps::before{top:8px;bottom:8px;left:7px;right:auto;width:1px;height:auto}
+  .journey-step{padding:0 0 28px 40px;text-align:left;align-items:flex-start}
+  .journey-dot{left:0;margin-left:0}
+  .journey-step::before{content:attr(data-phase);display:block;font:500 12px/16.8px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#767676;margin-bottom:8px}
+  .journey-step:not([data-phase])::before{display:none}
+  .journey-step h3,.journey-step p{max-width:none}
+  .journey .implant-close{flex-direction:column;align-items:flex-start}
+}
+
+/* Título da seção em uma linha */
+#implantacao .section-intro h2{max-width:none}
