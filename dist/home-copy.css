@@ -1,3 +1,17 @@
 /* Topo da home: título em duas linhas e linha de prova abaixo do botão */
 body .hero h1{max-width:none}
 body .hero .hero-proof{display:block;width:fit-content;max-width:100%;margin:20px auto 0;font:400 14px/20px var(--ui);color:#767676;text-align:center}
+
+/* Três jeitos de montar a loja: colunas separadas por linhas finas, como nos segmentos */
+.paths .paths-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-left:-32px;margin-top:40px}
+.paths .path{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:36px 32px 32px}
+.paths .path+.path::before{content:"";position:absolute;left:0;top:36px;bottom:32px;border-left:var(--hair) solid var(--line)}
+.paths .path h3{margin:0 0 16px;font:500 20px/25px var(--ui);letter-spacing:-.02em;color:var(--ink)}
+.paths .path p{margin:0 0 28px;max-width:30ch;font:400 16px/1.5 var(--ui);color:var(--site-secondary,#656565)}
+.paths .path .button{margin-top:auto}
+@media(max-width:900px){
+  .paths .paths-grid{grid-template-columns:1fr;margin-left:0;margin-top:24px}
+  .paths .path{padding:28px 0}
+  .paths .path+.path::before{left:0;right:0;top:0;bottom:auto;border-left:0;border-top:var(--hair) solid var(--line)}
+}
+#jeitos .section-intro h2{max-width:none}

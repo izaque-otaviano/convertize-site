@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v3
+**Document version:** v4
 **Last updated:** 2026-12-08
 
 > Rascunho V1 montado a partir da home nova (`dist/index.html`), do site atual (convertize.com.br: home, planos, empresa, clientes), da home da RetailOn e da home da VTEX. Tudo marcado **[confirmar]** é hipótese e precisa da sua validação antes de virar texto público.
@@ -9,7 +9,7 @@
 **One-liner:** Plataforma de e-commerce e omnichannel com implantação inclusa: layout sob medida, migração, integrações e go-live feitos pelo time da Convertize.
 **What it does:** Entrega a loja pronta e no ar (design personalizado, configuração, integração com ERP, pagamento e logística, migração de loja existente) e a plataforma para operar depois: catálogo e estoque unificados, pedidos de todos os canais, ofertas, B2B, marketplace, aplicativo próprio, busca com IA e painel com assistente de IA.
 **Product category:** Plataforma de e-commerce para varejo (como o cliente procura: "plataforma de e-commerce", "e-commerce para farmácia", "migrar minha loja virtual").
-**Product type:** SaaS de e-commerce com serviço de implantação. Hoje o cliente **não cria a loja sozinho**; na versão nova da plataforma isso passa a ser possível (confirmado pelo fundador, sem data).
+**Product type:** SaaS de e-commerce com serviço de implantação. Hoje o cliente **não cria a loja sozinho**. A versão nova da plataforma **entra no ar junto com o site novo** e permite montar a loja de três jeitos: pela Convertize (projeto completo), com a **IA do cliente via MCP** ou com **outra agência** (confirmado pelo fundador).
 **Business model:** Mensalidade mais **percentual sobre os pedidos**. Gold R$ 1.399/mês (inclui projeto de layout, configuração e go-live); Platinum e Black sob consulta; módulos B2B, Global e Marketplace sob demanda (fonte: convertize.com.br/planos, preços confirmados em 08/12/2026). O percentual por pedido não aparece na página de planos. **[confirmar]** valor, o que ele cobre, se há teto ou desconto por volume.
 
 ## Target Audience
@@ -54,9 +54,11 @@
 **Key differentiators:** **[confirmar cada um]**
 - **Confirmado:** a Convertize faz o projeto inteiro, do layout ao go-live (layout sob medida, migração, integrações, lançamento) na mesma contratação.
 - Preço de entrada público (Gold R$ 1.399/mês com implantação inclusa), mas o percentual por pedido não é divulgado. **[confirmar]**
+- **Prazo médio de 90 dias do contrato ao go-live (confirmado).**
+- **A loja atual do cliente segue no ar até o go-live (confirmado)**: resposta direta ao medo de ficar fora do ar.
 - **Autonomia depois do go-live (confirmado):** o cliente pode criar mais áreas de banner e landing pages.
 - Cobertura B2C, B2B, marketplace e omnichannel na mesma plataforma.
-- IA no painel, na loja e conectada por MCP: **ainda não existe**; é melhoria da versão nova. Não afirmar no presente.
+- IA no painel, na loja e conectada por MCP: parte da versão nova, que **entra junto com o site**; por isso a home fala no presente. Não publicar o site antes da versão. **[confirmar]** o que está pronto no dia do lançamento.
 - Time brasileiro dedicado por etapa (produto e design, comercial e CS, suporte e implantação, marketing e growth).
 **How we do it differently:** O cliente não monta a loja: o time da Convertize desenha, configura, integra e lança, e acompanha depois.
 **Why that's better:** Menos risco, menos fornecedores, prazo e preço claros desde a primeira conversa.
@@ -67,11 +69,12 @@
 |-----------|----------|
 | "Por que pago uma porcentagem por pedido?" (**objeção mais frequente**, confirmada) | **Tratada na venda, não no site (decisão do fundador).** Tese a validar: a mensalidade inclui layout, configuração e go-live, e a porcentagem [financia infraestrutura, evolução e suporte]. Nossa taxa é menor que a da VTEX (afirmação do fundador). A RetailOn não cobra porcentagem. **[confirmar o argumento e o número]** |
 | "Quanto custa?" | Gold R$ 1.399/mês, com layout, configuração e go-live, mais a porcentagem por pedido. Platinum e Black sob consulta. |
-| "E se minha loja ficar fora do ar?" (**medo mais citado**, confirmado) | Responder com fato: como a migração é feita, infraestrutura em nuvem com Multi CDN, PCI DSS. **[confirmar]** se há SLA ou número de disponibilidade. |
+| "E se minha loja ficar fora do ar?" (**medo mais citado**, confirmado) | **Sua loja atual segue no ar até o go-live** (confirmado). Complementar com infraestrutura em nuvem, Multi CDN e PCI DSS. **[confirmar]** se há SLA ou número de disponibilidade. |
 | "E se eu já tenho loja? Vou perder SEO e vendas na migração?" **[confirmar]** | Migração conduzida pela Convertize; detalhar processo e garantia. |
-| "Quanto tempo leva para entrar no ar?" **[confirmar]** | Informar prazo médio do contrato ao go-live. |
-| "Já tenho agência/ERP." **[confirmar]** | Integramos ao ERP existente; agência pode continuar no marketing. |
-**Anti-persona (hoje):** Quem quer criar a loja sozinho em horas, sem acompanhamento. Isso muda na versão nova, que terá criação autônoma. Também quem busca só o menor preço sem projeto.
+| "Quanto tempo leva para entrar no ar?" | Em média, 90 dias do contrato ao go-live (confirmado). |
+| "Já tenho agência." | Pode continuar: a plataforma permite que uma agência desenvolva a loja (versão nova). **[confirmar]** restrições por plano (Gold: APIs via parceiros autorizados). |
+| "Já tenho ERP." **[confirmar]** | Integramos ao ERP existente como parte do projeto. |
+**Anti-persona:** Com a versão nova deixa de existir quem "quer fazer sozinho": ele pode usar a própria IA (MCP) ou uma agência. Resta quem busca só o menor preço, sem projeto e sem porcentagem por pedido.
 
 ## Switching Dynamics
 **Push:** Loja lenta ou instável, plataforma que não integra com o ERP, dependência de agência, custo que cresce. **[confirmar]**
@@ -132,12 +135,14 @@ Extraído do texto atual da home (frases curtas, calmas, sem números).
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
 | 2026-12-08 | O cliente da Convertize não cria a loja sozinho: o texto não pode sugerir autoatendimento ("crie", "construa", "monte") | Decisão do fundador | Todo texto do site e anúncios | active |
-| 2026-12-08 | Não anunciar IA nem MCP no presente: só existem na versão nova. Usar "na nova versão" | Fundador | Textos da home, anúncios | active |
+| 2026-12-08 | A versão nova (IA, MCP, criação autônoma) entra junto com o site: a home fala no presente, com selo "Novo". Não publicar antes da versão | Fundador | Home, anúncios | active |
+| 2026-12-08 | Três jeitos de montar a loja: Convertize (projeto completo), sua IA por MCP, ou uma agência | Fundador | Home, vendas, parceiros | active |
 | 2026-12-08 | A porcentagem por pedido é explicada na conversa de venda, não na home. A home não cita preço, taxa nem "preço transparente" | Decisão do fundador | Home, anúncios, páginas de venda | active |
 | 2026-12-08 | Botões seguem o padrão do WePresent (44px, 12px/400) | Decisão do fundador | Design do site | active |
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v4 (2026-12-08) — Respostas finais: versão nova entra junto com o site; criação autônoma via MCP de IA ou outra agência; prazo médio de 90 dias; loja atual segue no ar até o go-live; resultado em número a vir depois.
 - v3 (2026-12-08) — Decisão do fundador: a porcentagem por pedido será tratada na venda, não no site; a home não cita preço nem taxa.
 - v2 (2026-12-08) — Respostas do fundador: comprador é o diretor (farmácia é o segmento principal); modelo inclui porcentagem por pedido (principal objeção, junto com medo de ficar fora do ar); IA e criação autônoma só na versão nova; autonomia pós-go-live (banners e landing pages); preços e "+200 lojas" confirmados.
 - v1 (2026-12-08) — Contexto inicial montado a partir da home nova, do site atual da Convertize e das homes da RetailOn e da VTEX; hipóteses marcadas para confirmação.

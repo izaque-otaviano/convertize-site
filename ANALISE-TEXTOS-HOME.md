@@ -13,6 +13,11 @@ Data: 08/12/2026. Base: `dist/index.html`, convertize.com.br (home, planos, empr
 - "Como funciona": "Você não monta nada. Nós colocamos sua loja no ar." e, no go-live, a autonomia: trocar banners e criar landing pages.
 - Integrações, depoimentos, infraestrutura (Multi CDN e PCI DSS, que vêm da página de planos), chamada final e rodapé.
 
+**Aplicado depois das últimas respostas:**
+- A versão nova entra junto com o site: os textos de IA passaram para o presente, com o selo "Novo".
+- "Como funciona" agora traz "Em média, 90 dias do contrato ao go-live" e "Sua loja atual segue no ar até o go-live", a resposta direta ao medo de ficar fora do ar.
+- Seção nova "Quer montar a loja de outro jeito? Também dá.": Com a Convertize, Com a sua IA (MCP) e Com uma agência (leva à página "Encontre um parceiro" do site atual).
+
 **Não aplicado, de propósito:**
 - **Preço na home e resumo de planos.** O R$ 1.399/mês sem explicar a porcentagem por pedido pioraria a objeção mais citada. Ver seção 7.
 - **Perguntas frequentes** (prazo, migração, SEO): dependem das respostas abaixo.
@@ -200,8 +205,8 @@ O que você contou: os clientes reclamam da porcentagem por pedido; ela é menor
 **Medo de ficar fora do ar:** responda com fato, não com adjetivo. Como a migração é feita (a loja atual segue no ar até o go-live?), infraestrutura em nuvem com Multi CDN, e, se existir, SLA ou disponibilidade medida.
 
 ## 8. Perguntas que restam
-1. **Nova versão:** quando sai? O site novo entra no ar antes ou junto? Isso define se o selo "Nova versão" some ou fica.
-2. **Criação autônoma da loja** (nova versão): em que formato? Modelos prontos, editor, landing pages? Posso escrever uma seção para quem quer fazer sozinho.
-3. **Fora do ar:** a migração mantém a loja atual no ar até o go-live? Existe SLA ou número de disponibilidade?
-4. **Prazo:** quanto tempo, em média, do contrato ao go-live? É o dado que mais falta no "Como funciona".
-5. **Resultado:** o Felipe, da Amaara, ou outro cliente pode dar um número de resultado depois da migração?
+1. **Agência e planos:** no Gold, a página de planos diz "APIs abertas via parceiros autorizados" e no Black "acesso completo às APIs". Qualquer agência pode desenvolver em qualquer plano, ou só parceiros? Hoje o texto diz "Uma agência desenvolve a loja sobre a plataforma".
+2. **SEO na migração:** o SEO do cliente é preservado? Com essa resposta e os 90 dias e a loja no ar, dá para escrever uma seção de perguntas frequentes.
+3. **Disponibilidade:** existe SLA ou número de disponibilidade para citar?
+4. **O que está pronto no lançamento:** confirmar quais recursos de IA e MCP estarão no ar no dia, já que a home fala no presente.
+5. **Resultado em número:** você vai passar depois (já está anotado).
