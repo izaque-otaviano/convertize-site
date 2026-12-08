@@ -24,6 +24,14 @@ Data: 08/12/2026. Base: `dist/index.html`, convertize.com.br (home, planos, empr
 
 **Perguntas frequentes (aplicado):** seis perguntas, só com respostas confirmadas: loja fora do ar na migração, prazo de 90 dias, o que está incluso, ERP e pagamentos, quem cuida de banners depois do go-live, e montar com a sua IA ou uma agência. A seção, que agora tem sete perguntas (inclui "O meu SEO é mantido na migração?"), está antes da chamada final, tem link no rodapé e dados estruturados (FAQPage) para o Google. Se mudar um texto da seção, mude o mesmo texto no bloco `application/ld+json`.
 
+**Ordem e enxugamento da home (aplicado em 08/12):** o caminho de venda passou para antes das vitrines de recurso. Ordem atual: topo, painel, Como funciona, depoimento, segmentos, Tudo para operar sua loja (abas), Recursos que trabalham juntos, Novidades e IA, Quer montar de outro jeito, Conectada/rápida/segura, perguntas e chamada final.
+- Saíram "Cada canal novo costuma virar outro sistema..." e as duas linhas de recurso com os planetas. A ideia de um só estoque para todos os canais foi para o texto de abertura de "Tudo para operar sua loja".
+- Integrações e infraestrutura viraram uma seção só ("Conectada, rápida e segura"): os quatro grupos de integração e uma faixa com Multi CDN, PCI DSS e App-Store.
+- Depoimentos: só o da Amaara aparece; os quatro de exemplo estão guardados no `<template id="tc-spare">` do `index.html`, para voltar ao carrossel quando houver conteúdo real (o carrossel só funciona com 1 ou 5 ou mais).
+- Botões com rótulo que não batia com o destino: "Ver a lojinha" e "Ver as filiais" agora são "Pedir demonstração"; "Ver a busca" virou "Ver a IA na loja" e "Saiba mais" virou "Conhecer a conexão com IA", ambos levando à seção de IA.
+- "MCP" ficou só dentro da aba de IA (agora "Com a sua IA"); saiu do cartão "Com a sua IA" e da resposta de perguntas frequentes.
+- No celular entrou um botão fixo "Falar com um especialista" que aparece depois do topo e some no contato e no rodapé.
+
 **Não aplicado, de propósito:**
 - **Preço na home e resumo de planos.** O R$ 1.399/mês sem explicar a porcentagem por pedido pioraria a objeção mais citada. Ver seção 7.
 - **Perguntas sobre preço e SEO:** o preço fica para a venda (decisão de 08/12) e o SEO da migração foi respondido (redirecionamento de todas as URLs).

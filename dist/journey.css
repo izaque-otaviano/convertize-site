@@ -40,6 +40,7 @@
 
 /* Título da seção em uma linha */
 #implantacao .section-intro h2{max-width:none}
+#integracoes .section-intro h2{max-width:none}
 
 /* ---- Mesmo estilo nas outras seções ---- */
 
@@ -54,21 +55,19 @@
 .int-group ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .int-group li{padding:8px 14px;border-radius:999px;background:var(--warm);font:500 14px/20px var(--ui);color:var(--ink)}
 
-/* Infraestrutura: lista como linha do tempo vertical */
-.infrastructure .infra-list{position:relative;padding-left:32px;margin-top:32px}
-.infrastructure .infra-list::before{content:"";position:absolute;left:7px;top:18px;bottom:18px;width:1px;background:var(--line)}
-.infrastructure .infra-list li{position:relative;border:0;padding:12px 0;font-size:16px;font-weight:500;color:var(--ink)}
-.infrastructure .infra-list li::before{content:"";position:absolute;left:-32px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 10px #fff}
-.infrastructure .infra-list li::before{background:radial-gradient(circle,#fff 0 2.5px,var(--ink) 2.5px)}
-.infrastructure .infra-list li:last-child::before{background:radial-gradient(circle,#fff 0 2.5px,var(--brand) 2.5px)}
+/* Infraestrutura e segurança: faixa de três fatos logo abaixo das integrações (mesmo desenho da faixa de Como funciona) */
+.int-facts{list-style:none;margin:56px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px}
+.int-facts li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 28px;text-align:center}
+.int-facts li+li::before{content:"";position:absolute;left:0;top:6px;bottom:6px;border-left:var(--hair) solid rgba(37,37,37,.22)}
+.int-facts strong{font:400 clamp(26px,2.4vw,34px)/1.05 var(--ed);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.int-facts span{max-width:22ch;font:400 14px/20px var(--ui);color:var(--site-secondary,#656565)}
 
 @media(max-width:1000px){.integrations-card{grid-template-columns:repeat(2,minmax(0,1fr));padding:32px 24px;gap:28px}}
 @media(max-width:560px){.integrations-card{grid-template-columns:1fr}}
+@media(max-width:700px){.int-facts{grid-template-columns:1fr;max-width:340px;margin-top:36px}.int-facts li{padding:20px 0}.int-facts li+li::before{left:20%;right:20%;top:0;bottom:auto;border-left:0;border-top:var(--hair) solid rgba(37,37,37,.22)}}
 
 /* Animação de entrada: aplicada por JS (home.js) e removida ao terminar */
 .rv .rv-item{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--i,0) * 90ms)}
 .rv.is-in .rv-item{opacity:1;transform:none}
 .rv .int-phase::after,.rv .journey-phases span::after{transform:scaleX(0);transform-origin:left;transition:transform .8s ease;transition-delay:calc(var(--i,0) * 90ms + 150ms)}
 .rv.is-in .int-phase::after{transform:none}
-.rv .infra-list::before{transform:scaleY(0);transform-origin:top;transition:transform .9s ease}
-.rv.is-in .infra-list::before{transform:none}

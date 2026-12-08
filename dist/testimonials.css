@@ -158,3 +158,6 @@ body main .tc-field.tc-field.tc-field .tc-title.tc-title{
 @media(prefers-reduced-motion:reduce){
   .tc-card,.tc-photo,.tc-content,.tc-ph,.tc-dot,.tc-card::after{transition:none!important}
 }
+
+/* Com um único depoimento não há o que passar: esconde os pontos e o botão de pausa */
+.tc:has(.tc-dot:only-child) .tc-controls{display:none}

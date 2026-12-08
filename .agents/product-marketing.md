@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v6
+**Document version:** v7
 **Last updated:** 2026-12-08
 
 > Rascunho V1 montado a partir da home nova (`dist/index.html`), do site atual (convertize.com.br: home, planos, empresa, clientes), da home da RetailOn e da home da VTEX. Tudo marcado **[confirmar]** é hipótese e precisa da sua validação antes de virar texto público.
@@ -144,6 +144,7 @@ Extraído do texto atual da home (frases curtas, calmas, sem números).
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v7 (2026-12-08) — Home reordenada: venda (Como funciona, depoimento, segmentos) antes dos recursos; integrações e infraestrutura fundidas; jargão MCP só na aba de IA; botão fixo no celular. Sem mudança de posicionamento.
 - v6 (2026-12-08) — Fundador: agências podem desenvolver sobre a plataforma; ainda não há SLA; recursos conforme o plano contratado (detalhes por plano a enviar); resultado em número a enviar.
 - v5 (2026-12-08) — SEO confirmado: redirecionamento de todas as URLs na migração; objeção de SEO respondida.
 - v4 (2026-12-08) — Respostas finais: versão nova entra junto com o site; criação autônoma via MCP de IA ou outra agência; prazo médio de 90 dias; loja atual segue no ar até o go-live; resultado em número a vir depois.

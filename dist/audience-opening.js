@@ -9,7 +9,7 @@
   else addEventListener('resize', fit);
 })();
 
-/* "Revisar oferta" no cartão do assistente leva à linha de campanhas. */
+/* "Revisar oferta" no cartão do assistente leva ao módulo de ofertas. */
 document.querySelector('.audience-review-offer')?.addEventListener('click', () => {
-  document.getElementById('recursos')?.scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('novidades')?.scrollIntoView({ behavior: 'smooth' });
 });
