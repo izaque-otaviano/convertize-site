@@ -18,6 +18,8 @@ Data: 08/12/2026. Base: `dist/index.html`, convertize.com.br (home, planos, empr
 - "Como funciona" agora traz "Em média, 90 dias do contrato ao go-live" e "Sua loja atual segue no ar até o go-live", a resposta direta ao medo de ficar fora do ar.
 - Seção nova "Quer montar a loja de outro jeito? Também dá.": Com a Convertize, Com a sua IA (MCP) e Com uma agência (leva à página "Encontre um parceiro" do site atual).
 
+**Vitrine de recursos (refeita):** o carrossel de 12 cards virou uma faixa "Novidades da nova versão" com 4 cards iguais, sem rolagem: IA no painel, IA na loja, Sua IA conectada e Módulo de ofertas. A linha "Sua próxima ação começa numa conversa", que repetia a seção de IA, saiu. O CSS e o script do carrossel foram removidos.
+
 **Cabeçalho do "Como funciona" (refeito):** o parágrafo encurtou para duas linhas e os três fatos viraram uma faixa em destaque: "90 dias", "Loja no ar" e "SEO mantido", cada um com uma linha de explicação.
 
 **Perguntas frequentes (aplicado):** seis perguntas, só com respostas confirmadas: loja fora do ar na migração, prazo de 90 dias, o que está incluso, ERP e pagamentos, quem cuida de banners depois do go-live, e montar com a sua IA ou uma agência. A seção, que agora tem sete perguntas (inclui "O meu SEO é mantido na migração?"), está antes da chamada final, tem link no rodapé e dados estruturados (FAQPage) para o Google. Se mudar um texto da seção, mude o mesmo texto no bloco `application/ld+json`.
