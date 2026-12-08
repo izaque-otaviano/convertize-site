@@ -18,7 +18,7 @@ Data: 08/12/2026. Base: `dist/index.html`, convertize.com.br (home, planos, empr
 - "Como funciona" agora traz "Em média, 90 dias do contrato ao go-live" e "Sua loja atual segue no ar até o go-live", a resposta direta ao medo de ficar fora do ar.
 - Seção nova "Quer montar a loja de outro jeito? Também dá.": Com a Convertize, Com a sua IA (MCP) e Com uma agência (leva à página "Encontre um parceiro" do site atual).
 
-**Vitrine de recursos (refeita):** o carrossel de 12 cards virou uma faixa "Novidades da nova versão" com 4 cards iguais, sem rolagem: IA no painel, IA na loja, Sua IA conectada e Módulo de ofertas. A linha "Sua próxima ação começa numa conversa", que repetia a seção de IA, saiu. O CSS e o script do carrossel foram removidos.
+**Vitrine de recursos (refeita):** o carrossel de 12 cards virou uma faixa "Novidades da nova versão" com 4 células iguais, sem rolagem, no estilo da página de segurança da Telli (moldura tracejada e ícones meio sólidos, meio hachurados): IA no painel, IA na loja, Sua IA conectada e Módulo de ofertas. A linha "Sua próxima ação começa numa conversa", que repetia a seção de IA, saiu. O CSS e o script do carrossel foram removidos.
 
 **Cabeçalho do "Como funciona" (refeito):** o parágrafo encurtou para duas linhas e os três fatos viraram uma faixa em destaque: "90 dias", "Loja no ar" e "SEO mantido", cada um com uma linha de explicação.
 
