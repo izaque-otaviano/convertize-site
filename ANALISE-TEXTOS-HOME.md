@@ -18,6 +18,8 @@ Data: 08/12/2026. Base: `dist/index.html`, convertize.com.br (home, planos, empr
 - "Como funciona" agora traz "Em média, 90 dias do contrato ao go-live" e "Sua loja atual segue no ar até o go-live", a resposta direta ao medo de ficar fora do ar.
 - Seção nova "Quer montar a loja de outro jeito? Também dá.": Com a Convertize, Com a sua IA (MCP) e Com uma agência (leva à página "Encontre um parceiro" do site atual).
 
+**Cabeçalho do "Como funciona" (refeito):** o parágrafo encurtou para duas linhas e os três fatos viraram uma faixa em destaque: "90 dias", "Loja no ar" e "SEO mantido", cada um com uma linha de explicação.
+
 **Perguntas frequentes (aplicado):** seis perguntas, só com respostas confirmadas: loja fora do ar na migração, prazo de 90 dias, o que está incluso, ERP e pagamentos, quem cuida de banners depois do go-live, e montar com a sua IA ou uma agência. A seção, que agora tem sete perguntas (inclui "O meu SEO é mantido na migração?"), está antes da chamada final, tem link no rodapé e dados estruturados (FAQPage) para o Google. Se mudar um texto da seção, mude o mesmo texto no bloco `application/ld+json`.
 
 **Não aplicado, de propósito:**
@@ -207,9 +209,8 @@ O que você contou: os clientes reclamam da porcentagem por pedido; ela é menor
 **Medo de ficar fora do ar:** responda com fato, não com adjetivo. Como a migração é feita (a loja atual segue no ar até o go-live?), infraestrutura em nuvem com Multi CDN, e, se existir, SLA ou disponibilidade medida.
 
 ## 8. Perguntas que restam
-1. **Agência e planos:** no Gold, a página de planos diz "APIs abertas via parceiros autorizados" e no Black "acesso completo às APIs". Qualquer agência pode desenvolver em qualquer plano, ou só parceiros? Hoje o texto diz "Uma agência desenvolve a loja sobre a plataforma".
-2. **Disponibilidade:** existe SLA ou número de disponibilidade para citar? Fortalece a resposta ao medo de ficar fora do ar.
-3. **O que está pronto no lançamento:** confirmar quais recursos de IA e MCP estarão no ar no dia, já que a home fala no presente.
-4. **Resultado em número:** você vai passar depois (já está anotado).
+1. **Detalhe dos recursos por plano:** você vai enviar. Com ele, escrevo a tabela de planos e ajusto onde a home cita IA e MCP.
+2. **Resultado em número:** você vai passar depois.
+3. **Agências:** você respondeu "sim". Se houver restrição por plano (Gold: APIs via parceiros autorizados), me avise para ajustar a frase.
 
-*Respondidas em 08/12/2026: SEO mantido, com redirecionamento de todas as URLs; 90 dias de prazo médio; loja atual no ar até o go-live; versão nova junto com o site.*
+*Respondidas em 08/12/2026: SEO mantido (redirecionamento de todas as URLs); 90 dias de prazo médio; loja atual no ar até o go-live; versão nova junto com o site; ainda não há SLA, então a home não promete disponibilidade em número.*

@@ -8,11 +8,21 @@
 #implantacao .flow-head{max-width:920px;margin:0 auto clamp(56px,7vw,96px);text-align:center}
 #implantacao .flow-title{margin:0;max-width:none;font:400 clamp(28px,2.5vw,36px)/1.12 var(--ed);letter-spacing:-.03em;color:var(--site-text,var(--ink))}
 #implantacao .flow-dim{display:block;color:rgba(37,37,37,.56)}
-#implantacao .flow-lead{margin:20px auto 0;max-width:560px;font:400 16px/1.5 var(--ui);color:var(--site-secondary,var(--muted))}
-#implantacao .flow-points{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font:500 14px/1.4 var(--ui);color:var(--ink)}
-#implantacao .flow-points li{display:inline-flex;align-items:center;gap:8px}
+#implantacao .flow-lead{margin:20px auto 0;max-width:520px;font:400 16px/1.5 var(--ui);color:var(--site-secondary,var(--muted))}
 #implantacao .chk{width:18px;height:18px;flex:none;fill:currentColor}
-#implantacao .flow-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
+#implantacao .flow-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:44px}
+
+/* Faixa de fatos: as três respostas que o comprador procura, em destaque */
+#implantacao .flow-facts{list-style:none;margin:44px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px}
+#implantacao .flow-facts li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 28px}
+#implantacao .flow-facts li+li::before{content:"";position:absolute;left:0;top:6px;bottom:6px;border-left:var(--hair) solid rgba(37,37,37,.22)}
+#implantacao .flow-facts strong{font:400 clamp(26px,2.4vw,34px)/1.05 var(--ed);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+#implantacao .flow-facts span{max-width:22ch;font:400 14px/20px var(--ui);color:var(--site-secondary,#656565)}
+@media(max-width:700px){
+  #implantacao .flow-facts{grid-template-columns:1fr;max-width:340px;margin-top:32px}
+  #implantacao .flow-facts li{padding:20px 0}
+  #implantacao .flow-facts li+li::before{left:20%;right:20%;top:0;bottom:auto;border-left:0;border-top:var(--hair) solid rgba(37,37,37,.22)}
+}
 
 /* Linha, preenchimento e pontos */
 .flow{--off:#D3CEC4;position:relative}
