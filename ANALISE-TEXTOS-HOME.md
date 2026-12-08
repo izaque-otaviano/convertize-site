@@ -2,6 +2,22 @@
 
 Data: 08/12/2026. Base: `dist/index.html`, convertize.com.br (home, planos, empresa), retailon.com.br e vtex.com/br-pt/. O contexto de produto está em `.agents/product-marketing.md`. Tudo marcado **[confirmar]** depende de dado seu.
 
+## Status em 08/12/2026 (depois das suas respostas)
+
+**Aplicado na home** (só com fatos confirmados):
+- Topo: "Seu e-commerce no ar, do layout ao go-live." com "E-commerce para farmácias e varejo" e a linha "+ de 200 lojas já vendem com a Convertize." Título e descrição da página também.
+- Problema e linhas de recurso reescritos; "Um estoque. Todos os canais."; "Campanhas em poucos passos."
+- Tom de autoatendimento removido: "Crie", "Edite o front da loja", "Personalize", "Comece a construir sua loja", "Comece agora".
+- IA e MCP em linguagem de futuro, com a marca "Nova versão", porque ainda não existem. "MCP" saiu dos textos corridos.
+- Segmentos com os textos específicos do site atual (farmácia: princípio ativo, receita digital, retirada em loja).
+- "Como funciona": "Você não monta nada. Nós colocamos sua loja no ar." e, no go-live, a autonomia: trocar banners e criar landing pages.
+- Integrações, depoimentos, infraestrutura (Multi CDN e PCI DSS, que vêm da página de planos), chamada final e rodapé.
+
+**Não aplicado, de propósito:**
+- **Preço na home e resumo de planos.** O R$ 1.399/mês sem explicar a porcentagem por pedido pioraria a objeção mais citada. Ver seção 7.
+- **Perguntas frequentes** (prazo, migração, SEO): dependem das respostas abaixo.
+- **Lista de integrações, depoimentos e fotos:** você disse que coloca depois.
+
 ## 1. Diagnóstico em dez pontos
 
 1. **A home não diz o que a Convertize é nem para quem.** "Sua operação inteira. Num sistema só." serviria para qualquer ERP ou plataforma. Quem lê não descobre que é e-commerce com implantação.
@@ -167,3 +183,25 @@ Textos ilustrativos (Casa Affonso, Amaara, Farmaponte...). Manter, com a nota "C
 
 ## 6. Perguntas para fechar o texto
 Veja a lista enviada junto desta análise; as respostas desbloqueiam os pontos marcados **[confirmar]**.
+
+## 7. A porcentagem por pedido (objeção mais citada)
+
+O que você contou: os clientes reclamam da porcentagem por pedido; ela é menor que a da VTEX; a RetailOn não cobra; e a Convertize não pode deixar de cobrar.
+
+**Linhas de argumento para testar** (nenhuma está no site, todas dependem de você confirmar que são verdadeiras):
+1. **Mostrar o custo total, não só a porcentagem.** Mensalidade com layout, configuração e go-live inclusos. Quem não cobra porcentagem costuma cobrar em outro lugar (implantação, mensalidade maior, agência). Só vale se você souber como a RetailOn se paga.
+2. **Alinhamento de interesse.** "A Convertize só ganha mais quando sua loja vende mais." Funciona se a porcentagem de fato financia suporte e evolução contínuos.
+3. **Dizer o que a porcentagem cobre.** Infraestrutura, Multi CDN, PCI DSS, evolução da plataforma, suporte. Uma lista curta do que o cliente recebe em troca.
+4. **Comparar sem atacar.** "Menor que a das plataformas enterprise." Só com número ou evidência que você possa mostrar. Citar a VTEX pelo nome exige cuidado.
+5. **Tratar na venda, não na home.** Uma página "Como funciona o preço" e um item de perguntas frequentes, com exemplo simples (pedido de R$ 100, quanto fica com a Convertize).
+
+**Medo de ficar fora do ar:** responda com fato, não com adjetivo. Como a migração é feita (a loja atual segue no ar até o go-live?), infraestrutura em nuvem com Multi CDN, e, se existir, SLA ou disponibilidade medida.
+
+## 8. Perguntas que restam
+1. **Porcentagem:** qual o valor (ou faixa), o que ela cobre, existe teto ou desconto por volume? Posso mostrar um exemplo em reais?
+2. **RetailOn:** como eles se pagam sem porcentagem (mensalidade maior, implantação cobrada)? Se você souber, o argumento 1 fica forte.
+3. **Nova versão:** quando sai? O site novo entra no ar antes ou junto? Isso define se o selo "Nova versão" some ou fica.
+4. **Criação autônoma da loja** (nova versão): em que formato? Modelos prontos, editor, landing pages? Posso escrever uma seção para quem quer fazer sozinho.
+5. **Fora do ar:** a migração mantém a loja atual no ar até o go-live? Existe SLA ou número de disponibilidade?
+6. **Prazo:** quanto tempo, em média, do contrato ao go-live? É o dado que mais falta no "Como funciona".
+7. **Resultado:** o Felipe, da Amaara, ou outro cliente pode dar um número de resultado depois da migração?

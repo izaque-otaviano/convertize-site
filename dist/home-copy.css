@@ -1,0 +1,3 @@
+/* Topo da home: título em duas linhas e linha de prova abaixo do botão */
+body .hero h1{max-width:none}
+body .hero .hero-proof{display:block;width:fit-content;max-width:100%;margin:20px auto 0;font:400 14px/20px var(--ui);color:#767676;text-align:center}
