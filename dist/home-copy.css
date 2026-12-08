@@ -15,3 +15,22 @@ body .hero .hero-proof{display:block;width:fit-content;max-width:100%;margin:20p
   .paths .path+.path::before{left:0;right:0;top:0;bottom:auto;border-left:0;border-top:var(--hair) solid var(--line)}
 }
 #jeitos .section-intro h2{max-width:none}
+
+/* Perguntas frequentes: título à esquerda, perguntas em linhas finas à direita */
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(32px,6vw,96px);align-items:start}
+.faq .faq-intro{position:sticky;top:130px}
+#faq-title{margin:0 0 16px;max-width:none}
+.faq .faq-intro p{margin:0 0 28px;max-width:34ch;font:400 16px/1.5 var(--ui);color:var(--site-secondary,#656565)}
+.faq-list{border-top:var(--hair) solid var(--line)}
+.faq-item{border-bottom:var(--hair) solid var(--line)}
+.faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;cursor:pointer;list-style:none;font:500 18px/21.6px var(--ui);color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform .3s cubic-bezier(.215,.61,.355,1)}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.faq-item p{margin:0 0 24px;max-width:58ch;font:400 16px/1.5 var(--ui);color:var(--site-secondary,#656565)}
+@media(max-width:900px){
+  .faq{grid-template-columns:1fr}
+  .faq .faq-intro{position:static}
+}
+@media(prefers-reduced-motion:reduce){.faq-item summary::after{transition:none}}

@@ -18,9 +18,11 @@ Data: 08/12/2026. Base: `dist/index.html`, convertize.com.br (home, planos, empr
 - "Como funciona" agora traz "Em média, 90 dias do contrato ao go-live" e "Sua loja atual segue no ar até o go-live", a resposta direta ao medo de ficar fora do ar.
 - Seção nova "Quer montar a loja de outro jeito? Também dá.": Com a Convertize, Com a sua IA (MCP) e Com uma agência (leva à página "Encontre um parceiro" do site atual).
 
+**Perguntas frequentes (aplicado):** seis perguntas, só com respostas confirmadas: loja fora do ar na migração, prazo de 90 dias, o que está incluso, ERP e pagamentos, quem cuida de banners depois do go-live, e montar com a sua IA ou uma agência. A seção está antes da chamada final, tem link no rodapé e dados estruturados (FAQPage) para o Google. Se mudar um texto da seção, mude o mesmo texto no bloco `application/ld+json`.
+
 **Não aplicado, de propósito:**
 - **Preço na home e resumo de planos.** O R$ 1.399/mês sem explicar a porcentagem por pedido pioraria a objeção mais citada. Ver seção 7.
-- **Perguntas frequentes** (prazo, migração, SEO): dependem das respostas abaixo.
+- **Perguntas sobre preço e SEO:** o preço fica para a venda (decisão de 08/12) e o SEO da migração ainda não foi respondido.
 - **Lista de integrações, depoimentos e fotos:** você disse que coloca depois.
 
 ## 1. Diagnóstico em dez pontos
