@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v2
+**Document version:** v3
 **Last updated:** 2026-12-08
 
 > Rascunho V1 montado a partir da home nova (`dist/index.html`), do site atual (convertize.com.br: home, planos, empresa, clientes), da home da RetailOn e da home da VTEX. Tudo marcado **[confirmar]** é hipótese e precisa da sua validação antes de virar texto público.
@@ -65,7 +65,7 @@
 ## Objections
 | Objection | Response |
 |-----------|----------|
-| "Por que pago uma porcentagem por pedido?" (**objeção mais frequente**, confirmada) | Tese a validar: a mensalidade inclui layout, configuração e go-live, e a porcentagem [financia infraestrutura, evolução e suporte]. Nossa taxa é menor que a da VTEX (afirmação do fundador). A RetailOn não cobra porcentagem. **[confirmar o argumento e o número]** |
+| "Por que pago uma porcentagem por pedido?" (**objeção mais frequente**, confirmada) | **Tratada na venda, não no site (decisão do fundador).** Tese a validar: a mensalidade inclui layout, configuração e go-live, e a porcentagem [financia infraestrutura, evolução e suporte]. Nossa taxa é menor que a da VTEX (afirmação do fundador). A RetailOn não cobra porcentagem. **[confirmar o argumento e o número]** |
 | "Quanto custa?" | Gold R$ 1.399/mês, com layout, configuração e go-live, mais a porcentagem por pedido. Platinum e Black sob consulta. |
 | "E se minha loja ficar fora do ar?" (**medo mais citado**, confirmado) | Responder com fato: como a migração é feita, infraestrutura em nuvem com Multi CDN, PCI DSS. **[confirmar]** se há SLA ou número de disponibilidade. |
 | "E se eu já tenho loja? Vou perder SEO e vendas na migração?" **[confirmar]** | Migração conduzida pela Convertize; detalhar processo e garantia. |
@@ -133,10 +133,11 @@ Extraído do texto atual da home (frases curtas, calmas, sem números).
 |------|----------|----------|------------|--------|
 | 2026-12-08 | O cliente da Convertize não cria a loja sozinho: o texto não pode sugerir autoatendimento ("crie", "construa", "monte") | Decisão do fundador | Todo texto do site e anúncios | active |
 | 2026-12-08 | Não anunciar IA nem MCP no presente: só existem na versão nova. Usar "na nova versão" | Fundador | Textos da home, anúncios | active |
-| 2026-12-08 | Não destacar preço (R$ 1.399) sem explicar a porcentagem por pedido: é a objeção mais citada | Fundador | Home, planos, vendas | active |
+| 2026-12-08 | A porcentagem por pedido é explicada na conversa de venda, não na home. A home não cita preço, taxa nem "preço transparente" | Decisão do fundador | Home, anúncios, páginas de venda | active |
 | 2026-12-08 | Botões seguem o padrão do WePresent (44px, 12px/400) | Decisão do fundador | Design do site | active |
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v3 (2026-12-08) — Decisão do fundador: a porcentagem por pedido será tratada na venda, não no site; a home não cita preço nem taxa.
 - v2 (2026-12-08) — Respostas do fundador: comprador é o diretor (farmácia é o segmento principal); modelo inclui porcentagem por pedido (principal objeção, junto com medo de ficar fora do ar); IA e criação autônoma só na versão nova; autonomia pós-go-live (banners e landing pages); preços e "+200 lojas" confirmados.
 - v1 (2026-12-08) — Contexto inicial montado a partir da home nova, do site atual da Convertize e das homes da RetailOn e da VTEX; hipóteses marcadas para confirmação.

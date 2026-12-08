@@ -186,6 +186,8 @@ Veja a lista enviada junto desta análise; as respostas desbloqueiam os pontos m
 
 ## 7. A porcentagem por pedido (objeção mais citada)
 
+**Decisão de 08/12/2026: a porcentagem será tratada na venda, não no site.** Por isso a home não cita preço, taxa nem expressões como "preço transparente" ou "sem surpresa". Conferi o texto da home e não há nenhuma. As linhas de argumento abaixo servem de roteiro para o time comercial.
+
 O que você contou: os clientes reclamam da porcentagem por pedido; ela é menor que a da VTEX; a RetailOn não cobra; e a Convertize não pode deixar de cobrar.
 
 **Linhas de argumento para testar** (nenhuma está no site, todas dependem de você confirmar que são verdadeiras):
@@ -198,10 +200,8 @@ O que você contou: os clientes reclamam da porcentagem por pedido; ela é menor
 **Medo de ficar fora do ar:** responda com fato, não com adjetivo. Como a migração é feita (a loja atual segue no ar até o go-live?), infraestrutura em nuvem com Multi CDN, e, se existir, SLA ou disponibilidade medida.
 
 ## 8. Perguntas que restam
-1. **Porcentagem:** qual o valor (ou faixa), o que ela cobre, existe teto ou desconto por volume? Posso mostrar um exemplo em reais?
-2. **RetailOn:** como eles se pagam sem porcentagem (mensalidade maior, implantação cobrada)? Se você souber, o argumento 1 fica forte.
-3. **Nova versão:** quando sai? O site novo entra no ar antes ou junto? Isso define se o selo "Nova versão" some ou fica.
+1. **Nova versão:** quando sai? O site novo entra no ar antes ou junto? Isso define se o selo "Nova versão" some ou fica.
 4. **Criação autônoma da loja** (nova versão): em que formato? Modelos prontos, editor, landing pages? Posso escrever uma seção para quem quer fazer sozinho.
-5. **Fora do ar:** a migração mantém a loja atual no ar até o go-live? Existe SLA ou número de disponibilidade?
-6. **Prazo:** quanto tempo, em média, do contrato ao go-live? É o dado que mais falta no "Como funciona".
-7. **Resultado:** o Felipe, da Amaara, ou outro cliente pode dar um número de resultado depois da migração?
+3. **Fora do ar:** a migração mantém a loja atual no ar até o go-live? Existe SLA ou número de disponibilidade?
+4. **Prazo:** quanto tempo, em média, do contrato ao go-live? É o dado que mais falta no "Como funciona".
+5. **Resultado:** o Felipe, da Amaara, ou outro cliente pode dar um número de resultado depois da migração?
