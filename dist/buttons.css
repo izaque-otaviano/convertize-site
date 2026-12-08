@@ -24,3 +24,41 @@ body .button:focus-visible{outline:2px solid #212324;outline-offset:3px}
 
 /* Em colunas flexíveis o botão não estica: fica com a largura do texto */
 body .capability-body .button{align-self:flex-start}
+
+/* Abas de recursos (Organizar, Vender... e No painel, Na loja...): usam o mesmo botão.
+   Aba ativa = botão cheio; as demais = botão de contorno. As abas do mockup do console não entram. */
+body .preserved .resource-tabs,
+body .preserved .ai-tabs{gap:8px}
+body .preserved .resource-tabs{padding:16px 24px}
+body .preserved .ai-tabs{background:transparent;padding:0;border-radius:0;width:auto;max-width:100%;flex-wrap:wrap}
+
+body .preserved .resource-tabs button,
+body .preserved .ai-tabs button{
+  position:relative;z-index:0;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;
+  height:44px;padding:0 28px;border:0;border-radius:9999px;
+  background:transparent;color:#212324;box-shadow:none;
+  font:400 12px/15.6px var(--ui);letter-spacing:normal;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+body .preserved .resource-tabs button::before,
+body .preserved .ai-tabs button::before{
+  content:"";position:absolute;inset:0;z-index:-1;width:auto;height:auto;
+  border:1px solid currentColor;border-radius:inherit;background:transparent;opacity:1;transition:opacity .3s;
+}
+body .preserved .resource-tabs button:not([aria-selected=true]),
+body .preserved .ai-tabs button:not([aria-selected=true]){color:#212324;background:transparent}
+body .preserved .resource-tabs button:not([aria-selected=true]):hover::before,
+body .preserved .ai-tabs button:not([aria-selected=true]):hover::before{opacity:.2}
+body .preserved .resource-tabs button[aria-selected=true],
+body .preserved .ai-tabs button[aria-selected=true]{background:#212324;color:#fff;box-shadow:none}
+body .preserved .resource-tabs button[aria-selected=true]::before,
+body .preserved .ai-tabs button[aria-selected=true]::before{inset:0;width:auto;height:auto;background:transparent;border-color:transparent;border-radius:inherit}
+body .preserved .resource-tabs button:focus-visible,
+body .preserved .ai-tabs button:focus-visible{outline:2px solid #212324;outline-offset:3px}
+@media(max-width:700px){
+  body .preserved .resource-tabs{justify-content:flex-start;padding:14px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  body .preserved .resource-tabs button::before,body .preserved .ai-tabs button::before{transition:none}
+}
