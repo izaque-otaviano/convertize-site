@@ -201,7 +201,7 @@ O que você contou: os clientes reclamam da porcentagem por pedido; ela é menor
 
 ## 8. Perguntas que restam
 1. **Nova versão:** quando sai? O site novo entra no ar antes ou junto? Isso define se o selo "Nova versão" some ou fica.
-4. **Criação autônoma da loja** (nova versão): em que formato? Modelos prontos, editor, landing pages? Posso escrever uma seção para quem quer fazer sozinho.
+2. **Criação autônoma da loja** (nova versão): em que formato? Modelos prontos, editor, landing pages? Posso escrever uma seção para quem quer fazer sozinho.
 3. **Fora do ar:** a migração mantém a loja atual no ar até o go-live? Existe SLA ou número de disponibilidade?
 4. **Prazo:** quanto tempo, em média, do contrato ao go-live? É o dado que mais falta no "Como funciona".
 5. **Resultado:** o Felipe, da Amaara, ou outro cliente pode dar um número de resultado depois da migração?
