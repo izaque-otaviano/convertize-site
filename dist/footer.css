@@ -41,7 +41,7 @@
 
 /* ---------- Rodapé ---------- */
 .site-footer{padding:88px 0 0;color:var(--site-text,var(--ink));font:400 14px/20px var(--ui)}
-.sf-top{display:grid;grid-template-columns:minmax(220px,1.45fr) repeat(5,minmax(0,1fr));gap:48px 32px}
+.sf-top{display:grid;grid-template-columns:minmax(220px,1.45fr) repeat(4,minmax(0,1fr));gap:48px 32px}
 
 .sf-brand a{display:inline-block}
 .sf-brand img{display:block;height:26px;width:auto}
@@ -66,7 +66,7 @@
 
 /* ---------- Telas menores ---------- */
 @media(max-width:1180px){
-  .sf-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sf-top{grid-template-columns:repeat(4,minmax(0,1fr))}
   .sf-brand{grid-column:1/-1}
   .sf-tag{max-width:420px}
 }
