@@ -3,14 +3,13 @@
 .segments-image{position:relative;min-height:640px;border-radius:12px;background:linear-gradient(170deg,#efe3d2,#e3d3bd);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:24px;overflow:hidden}
 .segments-image span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .segments-image p{font-size:12px;line-height:1.45;color:var(--ink-2);margin:0}
-.segments-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr}
+.segments-main{display:flex;flex-direction:column;gap:40px;min-width:0}
+.segments-more{display:flex;justify-content:flex-start}
+.segments-grid{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr}
 .segment{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 32px 0;border-left:var(--hair) solid var(--line)}
 .segment:nth-child(3n+1){padding-left:0;border-left:0}
-.segment:nth-child(n+4){grid-column:span 3;padding-left:32px;border-left:var(--hair) solid var(--line)}
-.segment:nth-child(4){padding-left:0;border-left:0}
 .segment:nth-child(-n+3){padding-bottom:40px}
 .segment:nth-child(n+4){padding-top:40px}
-.segment:nth-child(4){border-left:0}
 .segment:nth-child(-n+3){border-bottom:0}
 .segment-icon{width:56px;height:56px;border-radius:50%;background:var(--warm);display:grid;place-items:center;color:var(--ink);margin-bottom:28px}
 .segment-icon svg{width:26px;height:26px}
