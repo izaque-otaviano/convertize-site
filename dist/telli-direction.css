@@ -92,3 +92,11 @@ body .preserved .resource-tabs button:not([aria-selected=true]){color:var(--mute
 /* Legendas e numeração: 14/20 em #767676 */
 body .preserved .ai-demo-note,
 body .step-number{font-size:14px;line-height:1.4;color:#767676}
+
+/* Menu: logo da Convertize e ícones Material (search, menu, close) */
+.menu .wordmark{display:flex;justify-content:center;align-items:center;text-transform:none;letter-spacing:0}
+.menu .wordmark img{display:block;height:26px;width:auto}
+.menu .icon-button svg.mi{width:24px;height:24px;fill:var(--ink);stroke:none}
+.menu .burger .mi-close{display:none}
+.menu.open .burger .mi-menu{display:none}
+.menu.open .burger .mi-close{display:block}
