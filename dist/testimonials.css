@@ -62,9 +62,9 @@ body main .tc-field.tc-field.tc-field .tc-title.tc-title{
 /* Foto: ocupa a metade direita no cartão central e o cartão inteiro nas miniaturas */
 .tc-photo{
   --g-a:#EE9C77;--g-b:#D9805C;--g-c:#F5D3BF;
-  --pad:2px;--pl:2px;
+  --pad:0px;--pl:0px;
   position:absolute;top:var(--pad);bottom:var(--pad);right:var(--pad);left:var(--pl);
-  border-radius:calc(var(--r) - 2px);overflow:hidden;isolation:isolate;
+  border-radius:var(--r);overflow:hidden;isolation:isolate;
   background:
     radial-gradient(60% 70% at 15% 20%,var(--g-a) 0,transparent 70%),
     radial-gradient(70% 80% at 90% 85%,var(--g-b) 0,transparent 70%),
@@ -135,10 +135,10 @@ body main .tc-field.tc-field.tc-field .tc-title.tc-title{
   }
   .tc-card[data-pos="0"]{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s .1s var(--tc-ease)}
   .tc-card::after{display:none}
-  .tc-clip{position:relative;inset:auto;display:flex;flex-direction:column;gap:20px;padding:2px}
-  .tc-photo,.tc-card[data-pos="0"] .tc-photo{position:relative;inset:auto;height:clamp(220px,62cqw,320px);border-radius:26px}
+  .tc-clip{position:relative;inset:auto;display:flex;flex-direction:column;gap:20px;padding:0}
+  .tc-photo,.tc-card[data-pos="0"] .tc-photo{position:relative;inset:auto;height:clamp(220px,62cqw,320px);border-radius:28px}
   .tc-ph{opacity:1}
-  .tc-content{position:static;width:auto;opacity:1;gap:28px;padding:4px 22px 24px}
+  .tc-content{position:static;width:auto;opacity:1;gap:28px;padding:4px 24px 24px}
   .tc-headline{font-size:22px}
   .tc-quote blockquote p{font-size:20px}
   .tc-chip{font-size:13px}
