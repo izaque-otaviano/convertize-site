@@ -1,0 +1,47 @@
+{
+  "mars": {
+    "body": "Marte",
+    "sector": "Pedidos",
+    "credit": "NASA/JPL-Caltech/University of Arizona",
+    "mission": "MRO/HiRISE",
+    "id": "PIA25351",
+    "url": "https://www.jpl.nasa.gov/images/pia25351-dunes-in-meridiani-planum/",
+    "accent": "#8A4A2F"
+  },
+  "jupiter": {
+    "body": "Júpiter",
+    "sector": "Catálogo",
+    "credit": "NASA/JPL-Caltech/SwRI/MSSS; Gary Eason, CC BY",
+    "mission": "Juno",
+    "id": "PIA25729",
+    "url": "https://www.jpl.nasa.gov/images/pia25729-nasas-juno-mission-captures-the-colorful-and-chaotic-clouds-of-jupiter/",
+    "accent": "#CBB28C"
+  },
+  "neptune": {
+    "body": "Netuno",
+    "sector": "Integrações",
+    "credit": "NASA/JPL",
+    "mission": "Voyager 2",
+    "id": "PIA00063",
+    "url": "https://science.nasa.gov/photojournal/neptune-true-color-of-clouds/",
+    "accent": "#3D6675"
+  },
+  "saturn": {
+    "body": "Saturno",
+    "sector": "Logística",
+    "credit": "NASA/JPL/Space Science Institute",
+    "mission": "Cassini",
+    "id": "PIA07672",
+    "url": "https://science.nasa.gov/photojournal/deep-clouds/",
+    "accent": "#C2A878"
+  },
+  "venus": {
+    "body": "Vênus",
+    "sector": "Atendimento",
+    "credit": "NASA/JPL-Caltech",
+    "mission": "Mariner 10",
+    "id": "PIA23791",
+    "url": "https://science.nasa.gov/photojournal/venus-from-mariner-10/",
+    "accent": "#D9C9A3"
+  }
+}

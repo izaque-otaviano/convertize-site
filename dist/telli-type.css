@@ -1,0 +1,117 @@
+/* Escala e cores de texto do site; a composição do hero e os mockups mantêm suas regras próprias. */
+:root{
+  --site-text:oklch(.264 0 0);
+  --site-secondary:oklab(.269 0 0 / .7);
+}
+body{color:var(--site-text)}
+body p{color:var(--site-secondary);line-height:1.45}
+.hero h1{color:var(--ink)}
+.hero p{color:var(--muted);line-height:1.55}
+.menu{color:var(--site-text)}
+
+/* Telli: título de seção 36/39.6, bloco 20/25, corpo 16/22.4. */
+main>.section h2,
+.preserved .section-intro h2,
+.preserved .resource-intro h2{
+  font-size:clamp(30px,3vw,36px);
+  line-height:1.1;
+  color:var(--site-text);
+  letter-spacing:-.03em;
+}
+.preserved .feature-intro h2{
+  font-size:clamp(28px,2.8vw,36px);
+  line-height:1.1;
+  color:var(--site-text);
+}
+.problem h2{
+  font-size:clamp(30px,3vw,36px);
+  line-height:1.2;
+  color:var(--site-text);
+}
+.problem h2>span{color:var(--site-secondary)}
+.feature-row h2,
+.explorer h2,
+.infrastructure h2{
+  font-size:clamp(30px,3vw,36px);
+  line-height:1.1;
+  color:var(--site-text);
+  letter-spacing:-.03em;
+}
+.preserved .ai-explanation h3,
+.explorer h3{
+  font-size:clamp(20px,2vw,24px);
+  line-height:1.25;
+  color:var(--site-text);
+}
+.preserved .ai-explanation>p,
+.preserved .resource-copy p,
+.section-intro p,
+.feature-row p,
+.explorer p,
+.infrastructure p,
+.implant-close p{
+  font-size:16px;
+  line-height:1.4;
+  color:var(--site-secondary);
+}
+.preserved .ai-explanation ul{
+  font-size:16px;
+  line-height:1.45;
+  color:var(--site-secondary);
+}
+.preserved .resource-copy h3,
+.segments h3,
+.steps h3{
+  font-size:18px;
+  line-height:1.2;
+  color:var(--site-text);
+}
+.segments p,
+.steps p{
+  font-size:16px;
+  line-height:1.4;
+  color:var(--site-secondary);
+}
+.preserved .resource-tabs button{color:var(--site-secondary)}
+.preserved .resource-tabs button[aria-selected=true]{color:var(--site-text)}
+.preserved .feature-intro>p:last-child{
+  font-size:16px;
+  color:var(--site-secondary);
+}
+.preserved .feature-card:not(.feature-photo):not(.feature-dark){color:var(--site-text)}
+.preserved .feature-card h2{color:inherit}
+.preserved .feature-kicker{color:inherit}
+.preserved .feature-bottom p{color:inherit}
+.preserved .feature-bottom>span{color:inherit}
+.testimonial blockquote{
+  font-size:clamp(20px,2.3vw,28px);
+  line-height:1.28;
+  color:var(--site-text);
+}
+.quote-top,.testimonial figcaption,.testimonial figcaption span{
+  font-size:14px;
+  color:var(--site-secondary);
+}
+.testimonial figcaption strong{color:var(--site-text)}
+.infrastructure li{font-size:16px;color:var(--site-text)}
+.closing h2{
+  font-size:clamp(32px,3.3vw,40px);
+  line-height:1.1;
+  color:#fff;
+}
+.closing p{font-size:18px;line-height:1.4;color:rgba(255,255,255,.8)}
+.footer{color:var(--site-text)}
+.footer p,.footer nav,.footer-bottom{
+  font-size:14px;
+  line-height:1.43;
+}
+.footer p,.footer nav strong,.footer-bottom{color:var(--site-secondary)}
+.footer nav a{color:var(--site-text)}
+@media(max-width:760px){
+  .preserved .section-intro h2,
+  .preserved .resource-intro h2,
+  main>.section h2{font-size:30px}
+  .segments p,.steps p{font-size:16px}
+  .testimonial blockquote{font-size:22px}
+  .closing p{font-size:16px}
+}

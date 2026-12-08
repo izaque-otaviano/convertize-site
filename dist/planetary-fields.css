@@ -1,0 +1,53 @@
+/* Convertize image layer. Sector hues are decorative; interface tokens stay unchanged. */
+.planet-field{
+ --f-a:#8A4A2F;--f-b:#b08b78;--f-d:#573d33;
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;
+ background:
+ repeating-linear-gradient(104deg,rgba(255,255,255,.055) 0 2px,transparent 2px 9px),
+ repeating-linear-gradient(97deg,rgba(0,0,0,.05) 0 3px,transparent 3px 14px),
+ linear-gradient(168deg,var(--f-b) 0%,var(--f-a) 48%,var(--f-d) 100%);
+}
+.planet-field--mars{--f-a:#8A4A2F;--f-b:#b9967e;--f-d:#674337;--planet-photo:url('assets/planetary/mars.jpg');--planet-size:cover;--planet-position:center}
+.planet-field--jupiter{--f-a:#CBB28C;--f-b:#e0cfb5;--f-d:#8d795d;--planet-photo:url('assets/planetary/jupiter.jpg');--planet-size:260% auto;--planet-position:right top}
+.planet-field--neptune{--f-a:#3D6675;--f-b:#8ba6ac;--f-d:#24414c;--planet-photo:url('assets/planetary/neptune.jpg');--planet-size:220% auto;--planet-position:22% 8%}
+.planet-field--saturn{--f-a:#C2A878;--f-b:#ded2b7;--f-d:#8f7c58;--planet-photo:url('assets/planetary/saturn.jpg');--planet-size:340% auto;--planet-position:left top}
+.planet-field--venus{--f-a:#D9C9A3;--f-b:#eae0c8;--f-d:#a99d7c;--planet-photo:url('assets/planetary/venus.jpg');--planet-size:460% auto;--planet-position:82% 48%}
+/* Enlarged, upright photographic crops contain no limb, horizon, sky or stars. */
+.planet-field::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background-image:var(--planet-photo);background-size:var(--planet-size);background-position:var(--planet-position);background-repeat:no-repeat;filter:grayscale(.82) contrast(.68) brightness(1.08);mix-blend-mode:luminosity;opacity:.78}
+.planet-field>.planet-calm{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent 15%,color-mix(in srgb,var(--f-a) 30%,transparent) 38%,var(--f-a) 67%);opacity:.86}
+/* Grain sits above both the photograph and the interface, at four percent. */
+.planet-field::after{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.04;mix-blend-mode:overlay}
+.planet-field>.planet-object{position:relative;z-index:3;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 22px 55px -20px rgba(28,25,23,.32);transform:none;min-width:0}
+.planet-field>.planet-fragment{position:absolute;left:24px;bottom:64px;z-index:4;max-width:70%;padding:13px 17px;border:var(--hair) solid var(--line-soft);border-radius:9px;background:var(--card);color:var(--ink);box-shadow:0 18px 36px -15px rgba(28,25,23,.28);font:400 11px/1.5 var(--ui);text-align:left}
+.planet-fragment>strong,.planet-fragment>span{display:block}.planet-fragment>strong{font-weight:600}.planet-fragment>span{color:var(--muted);font-size:10px;margin-top:2px}
+.planet-field>.planet-credit{position:absolute;left:20px;right:20px;bottom:14px;z-index:5;max-width:none;font:400 10px/1.45 var(--ui);color:var(--ink);text-align:left;text-wrap:pretty}
+.planet-field--mars>.planet-credit,.planet-field--neptune>.planet-credit{color:#fff}
+/* Full-size resource fragments retain the existing component styling. */
+.resources .feature-row>.planet-field{min-height:450px;padding:40px 28px 105px 70px;display:flex;align-items:center;border-radius:var(--r-lg)}
+.resources .planet-field>.ui-fragment{width:100%;padding:20px;flex:1}
+.resources .planet-field>.planet-fragment{bottom:60px}
+.resources .planet-field .channel-strip{gap:14px}
+.preserved .resource-visual.planet-field{height:340px;min-height:340px;padding:30px 26px 80px 60px;align-items:center;justify-content:flex-end}
+.preserved .resource-visual>.planet-object{width:min(100%,330px)}
+.preserved .resource-visual>.resource-flow{padding:22px 18px}
+.preserved .resource-visual .flow-branches span{font-size:10px;padding:10px 5px}
+.preserved .resource-visual>.planet-fragment{bottom:48px;left:22px;padding:9px 13px}
+.preserved .resource-visual>.planet-credit{font-size:9px;bottom:10px;left:15px;right:15px}
+.preserved .ai-stage.planet-field{padding:36px 28px 72px;min-height:455px}
+.preserved .ai-stage>.mcp-demo{background:white;border-radius:12px;padding:24px 20px}
+.preserved .ai-stage>.planet-credit{bottom:17px}
+/* Delivery composition replaces only the image layer of the existing card. */
+.preserved .planet-delivery-card{color:var(--ink);padding-bottom:54px}
+.preserved .planet-delivery-card>div:not(.planet-calm){position:relative;z-index:3}
+.preserved .planet-delivery-card>span:not(.planet-calm){z-index:3}
+.preserved .planet-delivery-card:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");background-color:transparent;opacity:.04;z-index:9}
+.preserved .planet-delivery-card>.delivery-object{position:absolute;top:140px;right:24px;width:190px;padding:15px;border-radius:10px;font-size:11px;background:white;color:var(--ink);box-shadow:0 20px 42px -18px #1c191766}
+.delivery-object>strong,.delivery-object>span{display:block}.delivery-object>span{color:var(--muted)}.delivery-object>div{border-top:var(--hair) solid var(--line);margin-top:10px;padding-top:9px;display:flex;justify-content:space-between;gap:8px}.delivery-object b{font-weight:500;font-size:10px}.delivery-object small{font-size:10px;color:var(--muted)}
+.preserved .planet-delivery-card>.delivery-toast{position:absolute;top:223px;left:24px;border-radius:7px;background:white;padding:10px 14px;color:var(--ink);font-size:10px;box-shadow:0 18px 35px -18px #1c191766}
+.preserved .planet-delivery-card>.planet-credit{font-size:9px;left:18px;right:18px;bottom:12px}
+/* Review sheet: reusable compositions, not new product navigation. */
+.planet-sheet{padding-block:48px 90px}.planet-sheet h1{font:600 clamp(32px,5vw,60px)/1.08 var(--ui);letter-spacing:-2px;max-width:20ch;margin-top:55px}.planet-sheet>.wrap>p{margin-block:24px 56px}.planet-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px 28px}.planet-sheet-grid article>h2{font-size:23px;line-height:1.18;margin-bottom:18px}.planet-sheet-grid .planet-field{min-height:390px;padding:48px 26px 94px 86px;display:flex;align-items:center;border-radius:18px}.planet-sheet-grid .planet-object{width:100%;padding:24px}.plate-ui{font-size:12px}.plate-ui>strong{display:block;font-weight:600;margin-bottom:19px}.plate-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:var(--hair) solid var(--line-soft);font-size:10px}.plate-row b{font-weight:500;white-space:nowrap}.plate-row>span:nth-child(2){color:var(--muted)}.plate-product{display:flex;align-items:center;gap:18px;margin-bottom:18px}.plate-product>div:last-child{display:flex;flex-direction:column;gap:6px}.plate-product span{font-size:10px;color:var(--muted)}.plate-product-label{background:var(--warm);padding:24px 15px;font-size:17px;font-weight:600}.plate-ui p{font-size:12px;color:var(--ink);line-height:1.6}.plate-message{padding:12px;background:var(--warm);border-radius:8px}.source-link{display:inline-block;font-size:12px;text-decoration:underline;text-underline-offset:4px;margin-top:14px;color:var(--muted)}
+@media(max-width:1000px){.resources .feature-row>.planet-field{padding-left:40px;padding-right:22px}.planet-sheet-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.resources .feature-row>.planet-field{min-height:395px;padding:28px 20px 100px 30px}.resources .planet-field>.ui-fragment{padding:18px 14px}.planet-field>.planet-fragment{left:16px;bottom:63px;padding:10px 14px;max-width:80%}.planet-field>.planet-credit{font-size:9px;left:16px;right:16px;bottom:13px}.preserved .ai-stage.planet-field{padding:28px 20px 75px;min-height:390px}.preserved .resource-visual.planet-field{padding:28px 20px 85px 40px;min-height:320px;height:320px}.preserved .planet-delivery-card>.delivery-object{width:160px;right:16px;top:140px}.preserved .planet-delivery-card>.delivery-toast{top:215px;left:18px}.planet-sheet-grid .planet-field{padding:34px 20px 105px 35px;min-height:360px}.planet-sheet-grid .planet-object{padding:20px 16px}.planet-sheet h1{letter-spacing:-1px}.planet-sheet-grid .planet-fragment{max-width:80%;font-size:10px}}
+/* Keep the field background above older stage-specific backgrounds. */
+.preserved .planet-field{background:repeating-linear-gradient(104deg,rgba(255,255,255,.055) 0 2px,transparent 2px 9px),repeating-linear-gradient(97deg,rgba(0,0,0,.05) 0 3px,transparent 3px 14px),linear-gradient(168deg,var(--f-b) 0%,var(--f-a) 48%,var(--f-d) 100%)}
