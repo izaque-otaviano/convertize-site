@@ -15,8 +15,8 @@
 .preserved .feature-track{
   gap:16px;
   align-items:flex-start;
-  padding:0 max(20px,calc((100vw - 1240px)/2)) 8px;
-  scroll-padding-left:max(20px,calc((100vw - 1240px)/2));
+  padding:0 max(20px,calc((100vw - 1256px)/2)) 8px;
+  scroll-padding-left:max(20px,calc((100vw - 1256px)/2));
 }
 .preserved .feature-card{
   padding:24px;

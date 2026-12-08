@@ -1,7 +1,7 @@
 /* Scope: storefront composition through customer logos only.
    Measurements observed on Audienceful: cards 17.6%, console 88.5%,
    console top 43%, agent left 12.5% / width 30% / bottom -13%. */
-.audience-opening{width:min(1280px,calc(100% - 96px));margin:80px auto 0;position:relative;border-inline:var(--hair) solid var(--line-soft)}
+.audience-opening{width:min(1256px,calc(100% - 96px));margin:80px auto 0;position:relative;border-inline:var(--hair) solid var(--line-soft)}
 .audience-composition{padding:0 12px 19%;position:relative}
 .audience-square{position:relative;width:100%;aspect-ratio:1}
 .audience-customer-layer{position:absolute;inset:0}
