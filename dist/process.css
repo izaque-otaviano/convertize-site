@@ -1,73 +1,98 @@
-/* Como funciona: texto à esquerda, etapas em cartões sobre um campo de gradiente à direita.
-   A animação roda uma vez: cada etapa passa de pendente a ativa e a concluída. */
-.how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
-.how-intro{position:sticky;top:110px}
-body #implantacao .how h2{max-width:14em;margin:0 0 20px}
-.how-lead{font-size:16px;line-height:1.4;max-width:42ch;margin:0 0 24px;color:var(--site-secondary)}
-.how-points{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:10px}
-.how-points li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4;color:var(--ink)}
-.how-points .chk{flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--ink);fill:#fff}
-
-/* Palco em gradiente com grão */
-.how-stage{--g-a:#F0D3A0;--g-b:#D9A860;--g-c:#F8EBD3;position:relative;isolation:isolate;overflow:hidden;border-radius:16px;padding:32px 28px 32px 24px;
-  background:radial-gradient(60% 70% at 12% 15%,var(--g-a) 0,transparent 70%),radial-gradient(70% 80% at 92% 90%,var(--g-b) 0,transparent 70%),radial-gradient(60% 60% at 75% 8%,var(--g-c) 0,transparent 75%),var(--g-c)}
-.how-stage::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:var(--grain);opacity:.45;mix-blend-mode:overlay}
-
-.how-steps{list-style:none;margin:0;padding:0;position:relative;z-index:1;display:grid;gap:12px}
-.how-steps::before,.how-steps::after{content:"";position:absolute;left:15px;top:30px;bottom:30px;width:2px;border-radius:2px}
-.how-steps::before{background:rgb(37 37 37 / .14)}
-.how-steps::after{background:var(--ink);transform-origin:top}
-
-.how-step{position:relative;padding-left:48px}
-.node{position:absolute;left:0;top:18px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);border:2px solid var(--ink);color:#fff;font:500 13px/1 var(--ui);z-index:1}
-.node .n{grid-area:1/1;opacity:0}
-.node .chk{grid-area:1/1;width:16px;height:16px;fill:#fff}
-
-.how-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:var(--hair) solid var(--line);border-radius:14px;padding:18px 18px 18px 22px;box-shadow:0 1px 2px rgba(37,37,37,.04)}
-.how-copy{min-width:0}
-.how-card h3{font:500 18px/21.6px var(--ui);letter-spacing:0;color:var(--ink);margin:0 0 6px}
-.how-card p{font-size:15px;line-height:1.45;color:var(--site-secondary);margin:0;max-width:46ch}
-.slab{flex:none;width:92px;height:auto;display:block}
-
-/* Estado padrão (sem JS ou movimento reduzido): tudo concluído */
-.slab .L-pending,.slab .L-active{opacity:0}
-.slab .L-done{opacity:1}
-
-/* Animação */
-@keyframes st-node{0%{background:#fff;border-color:#C9C5BD;color:#8B877F;box-shadow:0 0 0 0 transparent}
-  22%,62%{background:#fff;border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 6px rgb(241 90 36 / .16)}
-  100%{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 0 0 0 transparent}}
-@keyframes st-n{0%,62%{opacity:1}74%,100%{opacity:0}}
-@keyframes st-chk{0%,62%{opacity:0;transform:scale(.6)}80%,100%{opacity:1;transform:none}}
-@keyframes st-card{0%{opacity:.5;transform:none;border-color:var(--line)}
-  22%,62%{opacity:1;transform:translateX(6px);border-color:rgb(241 90 36 / .45);box-shadow:0 16px 32px -18px rgba(28,25,23,.32)}
-  100%{opacity:1;transform:none;border-color:var(--line);box-shadow:0 1px 2px rgba(37,37,37,.04)}}
-@keyframes st-pend{0%{opacity:1}22%,100%{opacity:0}}
-@keyframes st-act{0%{opacity:0}22%,62%{opacity:1}100%{opacity:0}}
-@keyframes st-done{0%,62%{opacity:0}100%{opacity:1}}
-@keyframes st-line{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-
-.how-stage.will-animate .node{animation:st-node 1.7s both paused}
-.how-stage.will-animate .node .n{animation:st-n 1.7s both paused}
-.how-stage.will-animate .node .chk{animation:st-chk 1.7s both paused}
-.how-stage.will-animate .how-card{animation:st-card 1.7s ease both paused}
-.how-stage.will-animate .slab .L-pending{opacity:1;animation:st-pend 1.7s both paused}
-.how-stage.will-animate .slab .L-active{opacity:0;animation:st-act 1.7s both paused}
-.how-stage.will-animate .slab .L-done{opacity:0;animation:st-done 1.7s both paused}
-.how-stage.will-animate .how-step *{animation-delay:calc(var(--i) * 1.3s + .4s)}
-.how-stage.will-animate .how-steps::after{transform:scaleY(0);animation:st-line 5.2s linear .5s forwards paused}
-.how-stage.will-animate.is-in .how-step *,
-.how-stage.will-animate.is-in .how-steps::after{animation-play-state:running}
-
-@media(max-width:1000px){
-  .how{grid-template-columns:1fr}
-  .how-intro{position:static}
-}
-@media(max-width:560px){
-  .how-stage{padding:20px 14px 20px 12px}
-  .how-step{padding-left:42px}
-  .how-card{padding:16px}
-  .slab{display:none}
-}
+/* Como funciona: linha central que se preenche conforme o scroll.
+   Quatro etapas alternam entre a esquerda e a direita da linha; cada ponto escurece quando a linha o alcança
+   (o preenchimento chega até o centro da tela). A figura de cada etapa fica sempre na coluna da direita. */
 
 .nowrap{white-space:nowrap}
+
+/* Cabeçalho centralizado: título em dois tons, apoio, pontos de confiança e botões */
+#implantacao .flow-head{max-width:920px;margin:0 auto clamp(56px,7vw,96px);text-align:center}
+#implantacao .flow-title{margin:0;max-width:none;font:400 clamp(28px,2.5vw,36px)/1.12 var(--ed);letter-spacing:-.03em;color:var(--site-text,var(--ink))}
+#implantacao .flow-dim{display:block;color:rgba(37,37,37,.56)}
+#implantacao .flow-lead{margin:20px auto 0;max-width:560px;font:400 16px/1.5 var(--ui);color:var(--site-secondary,var(--muted))}
+#implantacao .flow-points{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font:500 14px/1.4 var(--ui);color:var(--ink)}
+#implantacao .flow-points li{display:inline-flex;align-items:center;gap:8px}
+#implantacao .chk{width:18px;height:18px;flex:none;fill:currentColor}
+#implantacao .flow-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
+#implantacao .flow-secondary{display:inline-flex;align-items:center;height:44px;padding:0 26px;border-radius:999px;background:rgba(37,37,37,.07);color:var(--ink);font:500 16px/1 var(--ui);letter-spacing:.01em;text-decoration:none;transition:background-color .2s}
+#implantacao .flow-secondary:hover{background:rgba(37,37,37,.12)}
+#implantacao .flow-secondary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Linha, preenchimento e pontos */
+.flow{--off:#D3CEC4;position:relative}
+.flow-line{position:absolute;left:50%;top:12px;bottom:0;width:2px;margin-left:-1px;border-radius:1px;background:rgba(37,37,37,.14)}
+.flow-fill{position:absolute;left:0;top:0;width:100%;height:0;border-radius:1px;background:var(--ink)}
+.flow:not(.is-js) .flow-fill{height:100%}
+
+.flow-steps{list-style:none;margin:0;padding:0}
+.flow-step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:88px;row-gap:32px;padding-bottom:clamp(64px,8vw,112px)}
+.flow-step:last-child{padding-bottom:0}
+
+.flow-dot{position:absolute;left:50%;top:8px;z-index:2;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--off);box-shadow:0 0 0 5px var(--warm,#F1EFE9);transition:background-color .3s ease}
+.flow-step.is-on .flow-dot,.flow:not(.is-js) .flow-dot{background:var(--ink)}
+
+/* Texto: à direita da linha nas etapas ímpares, à esquerda nas pares */
+.flow-text{max-width:480px}
+.flow-step[data-side="right"] .flow-text{grid-column:2;grid-row:1}
+.flow-step[data-side="left"] .flow-text{grid-column:1;grid-row:1;justify-self:end;text-align:right}
+#implantacao .flow-text h3{margin:0 0 12px;font:500 20px/25px var(--ui);letter-spacing:-.02em;color:var(--ink)}
+#implantacao .flow-text p{margin:0;font:400 16px/1.45 var(--ui);color:var(--site-secondary,var(--muted))}
+
+/* Figura: campo de gradiente com grão e um cartão que ilustra a etapa */
+.flow-media{
+  --g-a:#EDC987;--g-b:#C28A3C;--g-c:#F6E8C8;
+  grid-column:2;grid-row:2;
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(100%,520px);min-height:280px;padding:28px;border-radius:16px;
+  display:grid;place-items:center;
+  background:
+    radial-gradient(60% 70% at 15% 20%,var(--g-a) 0,transparent 70%),
+    radial-gradient(70% 80% at 90% 85%,var(--g-b) 0,transparent 70%),
+    radial-gradient(60% 60% at 70% 10%,var(--g-c) 0,transparent 75%),
+    var(--g-c);
+}
+.flow-media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:var(--grain);opacity:.5;mix-blend-mode:overlay}
+.flow-media>*{position:relative;z-index:2}
+.flow-media[data-tone="terra"]{--g-a:#EE9C77;--g-b:#A84B31;--g-c:#F5D3BF}
+.flow-media[data-tone="oliva"]{--g-a:#B5BC94;--g-b:#66724A;--g-c:#E3E6CE}
+.flow-media[data-tone="areia"]{--g-a:#EADFCB;--g-b:#C9B28E;--g-c:#F7F0E4}
+
+/* A figura acende quando a linha chega ao ponto da etapa */
+.flow.is-js .flow-media{opacity:.5;transform:translateY(12px);transition:opacity .6s cubic-bezier(.215,.61,.355,1),transform .6s cubic-bezier(.215,.61,.355,1)}
+.flow.is-js .flow-step.is-on .flow-media{opacity:1;transform:none}
+
+/* Cartões das figuras */
+.flow-card{width:min(100%,300px);padding:16px 18px;border-radius:14px;background:#fff;box-shadow:0 22px 44px -24px rgba(60,30,10,.4),0 0 0 1px rgba(37,37,37,.04);font:400 13px/1.3 var(--ui);color:var(--ink)}
+.flow-card p{margin:0}
+.fc-head{font:500 13px/1.3 var(--ui);margin-bottom:12px!important}
+.fc-list,.fc-rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fc-list li{display:flex;align-items:center;gap:10px}
+.fc-ok{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;flex:none}
+.fc-ok .chk{width:12px;height:12px}
+.fc-rows li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid #EFEDEA}
+.fc-rows li:last-child{padding-bottom:0;border-bottom:0}
+.fc-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:#EEF2E3;color:#4b5d20;font:500 11px/1.3 var(--ui)}
+.fc-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#4b5d20}
+.fc-swatches{display:flex;gap:8px;margin-bottom:14px}
+.fc-swatches i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(37,37,37,.1)}
+.fc-type{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--site-secondary,#555)}
+.fc-aa{font:400 26px/1 var(--ed);color:var(--ink)}
+.fc-wire{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}
+.fc-wire i{height:34px;border-radius:6px;background:#F1EFE9}
+.fc-wire i:first-child{background:#F6E8C8}
+.fc-live{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fc-live b{font:500 15px/1.2 var(--ui)}
+.fc-pulse{width:10px;height:10px;border-radius:50%;background:#4b8f2a;box-shadow:0 0 0 4px rgba(75,143,42,.18);flex:none}
+
+/* Tablet e celular: linha à esquerda, tudo em uma coluna */
+@media(max-width:899px){
+  .flow-line{left:3px;margin-left:0}
+  .flow-step{grid-template-columns:minmax(0,1fr);padding-left:36px;row-gap:24px}
+  .flow-step[data-side] .flow-text{grid-column:1;grid-row:1;justify-self:start;text-align:left}
+  .flow-media{grid-column:1;grid-row:2;width:100%;min-height:240px;padding:20px}
+  .flow-dot{left:0;margin-left:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .flow-dot,.flow.is-js .flow-media{transition:none}
+  .flow.is-js .flow-media{transform:none}
+}
