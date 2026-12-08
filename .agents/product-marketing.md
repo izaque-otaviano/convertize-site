@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v4
+**Document version:** v5
 **Last updated:** 2026-12-08
 
 > Rascunho V1 montado a partir da home nova (`dist/index.html`), do site atual (convertize.com.br: home, planos, empresa, clientes), da home da RetailOn e da home da VTEX. Tudo marcado **[confirmar]** é hipótese e precisa da sua validação antes de virar texto público.
@@ -56,6 +56,7 @@
 - Preço de entrada público (Gold R$ 1.399/mês com implantação inclusa), mas o percentual por pedido não é divulgado. **[confirmar]**
 - **Prazo médio de 90 dias do contrato ao go-live (confirmado).**
 - **A loja atual do cliente segue no ar até o go-live (confirmado)**: resposta direta ao medo de ficar fora do ar.
+- **SEO mantido na migração (confirmado):** redirecionamento de todas as URLs da loja atual para as novas.
 - **Autonomia depois do go-live (confirmado):** o cliente pode criar mais áreas de banner e landing pages.
 - Cobertura B2C, B2B, marketplace e omnichannel na mesma plataforma.
 - IA no painel, na loja e conectada por MCP: parte da versão nova, que **entra junto com o site**; por isso a home fala no presente. Não publicar o site antes da versão. **[confirmar]** o que está pronto no dia do lançamento.
@@ -70,7 +71,7 @@
 | "Por que pago uma porcentagem por pedido?" (**objeção mais frequente**, confirmada) | **Tratada na venda, não no site (decisão do fundador).** Tese a validar: a mensalidade inclui layout, configuração e go-live, e a porcentagem [financia infraestrutura, evolução e suporte]. Nossa taxa é menor que a da VTEX (afirmação do fundador). A RetailOn não cobra porcentagem. **[confirmar o argumento e o número]** |
 | "Quanto custa?" | Gold R$ 1.399/mês, com layout, configuração e go-live, mais a porcentagem por pedido. Platinum e Black sob consulta. |
 | "E se minha loja ficar fora do ar?" (**medo mais citado**, confirmado) | **Sua loja atual segue no ar até o go-live** (confirmado). Complementar com infraestrutura em nuvem, Multi CDN e PCI DSS. **[confirmar]** se há SLA ou número de disponibilidade. |
-| "E se eu já tenho loja? Vou perder SEO e vendas na migração?" **[confirmar]** | Migração conduzida pela Convertize; detalhar processo e garantia. |
+| "Vou perder SEO e vendas na migração?" | **Confirmado:** o SEO é mantido porque a Convertize faz o redirecionamento de todas as URLs da loja atual para as novas. A loja atual segue no ar até o go-live. Evitar prometer posição no Google. |
 | "Quanto tempo leva para entrar no ar?" | Em média, 90 dias do contrato ao go-live (confirmado). |
 | "Já tenho agência." | Pode continuar: a plataforma permite que uma agência desenvolva a loja (versão nova). **[confirmar]** restrições por plano (Gold: APIs via parceiros autorizados). |
 | "Já tenho ERP." **[confirmar]** | Integramos ao ERP existente como parte do projeto. |
@@ -136,12 +137,14 @@ Extraído do texto atual da home (frases curtas, calmas, sem números).
 |------|----------|----------|------------|--------|
 | 2026-12-08 | O cliente da Convertize não cria a loja sozinho: o texto não pode sugerir autoatendimento ("crie", "construa", "monte") | Decisão do fundador | Todo texto do site e anúncios | active |
 | 2026-12-08 | A versão nova (IA, MCP, criação autônoma) entra junto com o site: a home fala no presente, com selo "Novo". Não publicar antes da versão | Fundador | Home, anúncios | active |
+| 2026-12-08 | Na migração, todas as URLs são redirecionadas para manter o SEO (dizer "redirecionamos todas as URLs"; não garantir posição no Google) | Fundador | Home, vendas, migração | active |
 | 2026-12-08 | Três jeitos de montar a loja: Convertize (projeto completo), sua IA por MCP, ou uma agência | Fundador | Home, vendas, parceiros | active |
 | 2026-12-08 | A porcentagem por pedido é explicada na conversa de venda, não na home. A home não cita preço, taxa nem "preço transparente" | Decisão do fundador | Home, anúncios, páginas de venda | active |
 | 2026-12-08 | Botões seguem o padrão do WePresent (44px, 12px/400) | Decisão do fundador | Design do site | active |
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v5 (2026-12-08) — SEO confirmado: redirecionamento de todas as URLs na migração; objeção de SEO respondida.
 - v4 (2026-12-08) — Respostas finais: versão nova entra junto com o site; criação autônoma via MCP de IA ou outra agência; prazo médio de 90 dias; loja atual segue no ar até o go-live; resultado em número a vir depois.
 - v3 (2026-12-08) — Decisão do fundador: a porcentagem por pedido será tratada na venda, não no site; a home não cita preço nem taxa.
 - v2 (2026-12-08) — Respostas do fundador: comprador é o diretor (farmácia é o segmento principal); modelo inclui porcentagem por pedido (principal objeção, junto com medo de ficar fora do ar); IA e criação autônoma só na versão nova; autonomia pós-go-live (banners e landing pages); preços e "+200 lojas" confirmados.
