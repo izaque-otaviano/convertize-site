@@ -103,7 +103,7 @@ Menu: **Product** (Overview, AI Agents, Charlie, Platform, Infrastructure) · **
 ## 9. Decisões tomadas e o que foi aplicado
 
 1. **Largura:** mantida em 1256px de conteúdo.
-2. **Títulos:** como na Telli. H1 e CTA final em Tenor Sans; H2 e H3 em Inter.
+2. **Títulos:** H1, H2 de seção e CTA final em Tenor Sans (400, 36/39,6 nos H2); H3 de card em Inter 500. Ajustado em 08/12: o usuário preferiu Tenor Sans também nos H2, em vez de Inter como na Telli.
 3. **Botão principal:** continua escuro (`#252525`). O laranja fica só para detalhes.
 4. **Escopo:** apenas tipografia e cores. Moldura, cantos e imagens não mudaram.
 5. **Campos de gradiente com grão:** aprovado para todas as áreas de imagem (`dist/gradient-fields.css`). As fotos dos planetas e seus créditos saíram. Para trocar uma área por foto, remova a classe `planet-field` (ou o campo) e use `background-image`.
