@@ -109,6 +109,7 @@ Menu: **Product** (Overview, AI Agents, Charlie, Platform, Infrastructure) · **
 5. **Campos de gradiente com grão:** aprovado para todas as áreas de imagem (`dist/gradient-fields.css`). As fotos dos planetas e seus créditos saíram. Para trocar uma área por foto, remova a classe `planet-field` (ou o campo) e use `background-image`.
 
 Aplicado em `dist/telli-direction.css` (último CSS carregado, fácil de desligar): paleta (`#FCFAF5`, `#F1EFE9`, `#E9E4DD`, `#252525`), H1 48/50,4 em Tenor Sans, H2 36/39,6 em Inter 400, H3 de destaque 26/31,2 e de card 20/25 em Inter 500, CTA final 40/44 em Tenor Sans, eyebrow, botões em 500 e texto de apoio a 70%.
+Segunda passada (mesmo arquivo): `--muted` passou a `#656565` (apoio a 70%), citação em Tenor Sans 24/33,6, itens de 18px em 500, abas em 14/500, legendas e numeração em 14/20 `#767676`, corpo em 16/22,4 e pesos 600/700 trocados por 500.
 Observação: o eyebrow usa `#767676` e não `#858585`, para manter contraste legível em 12px.
 
 ## 10. Tokens propostos (não aplicados)

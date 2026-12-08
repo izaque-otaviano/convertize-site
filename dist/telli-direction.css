@@ -58,3 +58,37 @@ body .capability-btn{font:500 14px/1 var(--ui);letter-spacing:.01em}
 
 /* Texto de apoio a 70% */
 body .segment p{color:var(--site-secondary)}
+
+/* ---- Segunda passada: tamanhos e cores de texto restantes (fontes não mudam) ---- */
+
+/* Texto de apoio: 70% da cor do texto, no lugar dos cinzas quentes soltos */
+:root{--muted:#656565}
+body .hero p,
+body .hero p.lead{color:var(--site-secondary)}
+
+/* Corpo: 16/22,4 */
+body .capability-body p,
+body .section-intro p,
+body .feature-intro p,
+body .infrastructure li{font-size:16px;line-height:1.4}
+
+/* Título de item: 18/21,6, 500, sem espaçamento */
+body .preserved .resource-copy h3,
+body .integration-grid>div,
+body .system-core{font-size:18px;line-height:1.2;font-weight:500;letter-spacing:0}
+
+/* Citação: serifada 24/33,6, -1% */
+body .testimonial blockquote{font-size:24px;line-height:1.4;letter-spacing:-.01em}
+
+/* Pesos: nada de 600/700 fora dos logotipos */
+body .testimonial figcaption strong{font-weight:500}
+
+/* Abas: 14/500; inativas em apoio, ativa em texto principal */
+body .preserved .ai-tabs button,
+body .preserved .resource-tabs button{font-size:14px;font-weight:500;line-height:1.4;letter-spacing:0}
+body .preserved .ai-tabs button:not([aria-selected=true]),
+body .preserved .resource-tabs button:not([aria-selected=true]){color:var(--muted)}
+
+/* Legendas e numeração: 14/20 em #767676 */
+body .preserved .ai-demo-note,
+body .step-number{font-size:14px;line-height:1.4;color:#767676}
