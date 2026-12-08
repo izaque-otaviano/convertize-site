@@ -13,9 +13,6 @@
 #implantacao .flow-points li{display:inline-flex;align-items:center;gap:8px}
 #implantacao .chk{width:18px;height:18px;flex:none;fill:currentColor}
 #implantacao .flow-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
-#implantacao .flow-secondary{display:inline-flex;align-items:center;height:44px;padding:0 26px;border-radius:999px;background:rgba(37,37,37,.07);color:var(--ink);font:500 16px/1 var(--ui);letter-spacing:.01em;text-decoration:none;transition:background-color .2s}
-#implantacao .flow-secondary:hover{background:rgba(37,37,37,.12)}
-#implantacao .flow-secondary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* Linha, preenchimento e pontos */
 .flow{--off:#D3CEC4;position:relative}
