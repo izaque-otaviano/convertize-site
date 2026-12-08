@@ -1,5 +1,15 @@
 'use strict';
-document.querySelector('.audience-review-offer')?.addEventListener('click',()=>{
-  const tab=document.getElementById('tab-offers');
-  if(tab){tab.click();tab.focus({preventScroll:true});}
+/* Painel do topo: a janela é desenhada em 1440px e reduzida para caber na largura do quadro. */
+(() => {
+  const frame = document.querySelector('.audience-console-mount .cm-frame');
+  if (!frame) return;
+  const fit = () => frame.style.setProperty('--k', (frame.clientWidth / 1440).toFixed(4));
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(frame);
+  else addEventListener('resize', fit);
+})();
+
+/* "Revisar oferta" no cartão do assistente leva à linha de campanhas. */
+document.querySelector('.audience-review-offer')?.addEventListener('click', () => {
+  document.getElementById('recursos')?.scrollIntoView({ behavior: 'smooth' });
 });
