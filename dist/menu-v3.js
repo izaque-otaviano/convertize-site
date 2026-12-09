@@ -164,7 +164,7 @@
     if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
   });
 
-  const item = (t, d) => `<button type="button"><span class="xm-txt"><span class="xm-t">${esc(t)}</span><span class="xm-d">${esc(d)}</span></span>${chev}</button>`;
+  const item = (t, d) => `<button type="button"><span class="xm-txt"><span class="xm-t">${esc(t)}</span></span>${chev}</button>`;
 
   const montarL2 = () => {
     l2.innerHTML = MENU[s1].g.map((g) => item(g.t, g.s)).join('');
