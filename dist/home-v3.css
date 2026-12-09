@@ -222,7 +222,7 @@ body{background:var(--offwhite)}
 .xm-list{display:flex;flex-direction:column;gap:2px}
 .xm-list [role="tab"],.xm-direct{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:38px;padding:6px 12px;border:0;border-radius:12px;background:transparent;color:var(--brandblack);text-align:left;font:500 16px/24px var(--font-body);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease)}
 .xm-list [role="tab"]:hover,.xm-direct:hover{background:rgba(37,37,37,.05)}
-.xm-list [role="tab"][aria-selected="true"]{background:rgba(37,37,37,.08);box-shadow:inset 3px 0 0 var(--brandblack)}
+.xm-list [role="tab"][aria-selected="true"]{background:rgba(37,37,37,.08)}
 .xm-list [role="tab"] .cv-ic,.xm-direct .cv-ic{flex:none;color:rgba(37,37,37,.5)}
 .xm-direct{margin-top:6px;border-top:1px solid rgba(37,37,37,.1);border-radius:0 0 12px 12px;padding-top:10px;min-height:46px}
 .xm :is(.xm-list [role="tab"],.xm-direct,.xm-i,.xm-feat,.xm-tabs [role="tab"],.xm-back):focus-visible{outline:2px solid var(--heroblue);outline-offset:-2px}
