@@ -10,7 +10,7 @@
   const MENU = [
     {
       t: 'Plataforma',
-      feature: ['Conheça a plataforma', 'Da vitrine à expedição, em um só lugar.', '#plataforma'],
+      feature: ['Conheça a plataforma', 'Da vitrine à expedição.', '#plataforma'],
       groups: [
         { t: 'Experiência de compra', i: [
           ['Loja virtual', '', C + 'store-framework/'],
@@ -31,69 +31,63 @@
       ],
       ed: [
         { t: 'Aplicativo próprio', d: 'A loja da sua marca na App Store e no Google Play, publicada em seu nome.', h: C + 'aplicativo/', img: 'lojinha-editorial-v2.webp', cta: 'Conhecer o aplicativo' },
-        { t: 'Sua loja dentro do WhatsApp.', d: 'Uma versão simplificada do e-commerce, aberta no navegador interno do aplicativo.', h: '#novidades', img: 'amaara.webp', pos: 'top', cta: 'Conhecer a Loja WhatsApp' },
+        { t: 'Sua loja dentro do WhatsApp.', d: '', h: '#novidades', img: 'amaara.webp', pos: 'top', cta: 'Conhecer a Loja WhatsApp' },
       ],
     },
     {
       t: 'Soluções',
-      tabs: [
-        {
-          t: 'Por modelo de negócio',
-          groups: [{ i: [
-            ['E-commerce B2C', 'Loja personalizada que converte mais.', C + 'b2c/'],
-            ['E-commerce B2B', 'Tabela de preço, catálogo exclusivo e pedido mínimo.', C + 'b2b/'],
-            ['Redes e multilojas', 'Loja física e digital operando como um negócio só.', C + 'omnichannel/'],
-            ['Marketplace próprio', 'Gestão de sellers, comissão e catálogo em um só painel.', C + 'marketplace/'],
-          ] }],
-          ed: [{ t: 'Redes e multilojas', d: 'Loja física, e-commerce e app operando como um negócio só.', h: C + 'omnichannel/', img: 'filiais-editorial-v1.webp', cta: 'Conhecer o omnichannel' }],
-        },
-        {
-          t: 'Por segmento',
-          groups: [{ i: [
-            ['Farmácias', 'Busca por princípio ativo, receita digital e retirada em loja.', C + 'farmacia/'],
-            ['Petshops', 'Recompra facilitada e recomendação por porte e espécie.', C + 'petshop/'],
-            ['Moda e vestuário', 'Grade de tamanho, cor e coleção sem complicação.', C + 'moda/'],
-            ['Cosméticos e beleza', 'Vitrine visual e conteúdo que vende tanto quanto o produto.', C + 'cosmeticos/'],
-            ['Supermercados', '', C + 'supermercados/'],
-          ] }],
-          ed: [{ t: 'Farmácias', d: 'Busca por princípio ativo, receita digital e retirada em loja.', h: C + 'farmacia/', img: 'pharmacy-editorial.jpg', cta: 'Ver a solução para farmácias' }],
-        },
+      preview: true, /* o destaque à direita acompanha o item sob o cursor ou com foco */
+      groups: [
+        { t: 'Por modelo de negócio', i: [
+          ['E-commerce B2C', 'Loja personalizada que converte mais.', C + 'b2c/', 'shopping--cart', 'lojinha-editorial-v2.webp'],
+          ['E-commerce B2B', 'Tabela de preço, catálogo exclusivo e pedido mínimo.', C + 'b2b/', 'enterprise', '../expedicao.webp'],
+          ['Redes e multilojas', 'Loja física e digital operando como um negócio só.', C + 'omnichannel/', 'store', 'filiais-editorial-v1.webp'],
+          ['Marketplace próprio', 'Gestão de sellers, comissão e catálogo em um só painel.', C + 'marketplace/', 'shopping--catalog', 'casa.jpg'],
+        ] },
+        { t: 'Por segmento', i: [
+          ['Farmácias', 'Busca por princípio ativo, receita digital e retirada em loja.', C + 'farmacia/', 'pills', 'pharmacy-editorial.jpg'],
+          ['Petshops', 'Recompra facilitada e recomendação por porte e espécie.', C + 'petshop/', 'dog-walker', 'pet.jpg'],
+          ['Moda e vestuário', 'Grade de tamanho, cor e coleção sem complicação.', C + 'moda/', 'shopping--bag', 'moda.jpg'],
+          ['Cosméticos e beleza', 'Vitrine visual e conteúdo que vende tanto quanto o produto.', C + 'cosmeticos/', 'color-palette', 'beleza.jpg'],
+          ['Supermercados', 'Click & Retire e recompra da lista de sempre.', C + 'supermercados/', 'fruit-bowl', 'mercado.jpg'],
+        ] },
       ],
+      ed: [],
     },
     {
       t: 'Do layout ao go-live',
       groups: [{ i: [
-        ['Como funciona', 'A entrega do projeto, do primeiro layout à loja no ar.', '#implantacao'],
-        ['Layout personalizado', 'Criação da experiência da marca.', '#etapa-layout'],
-        ['Migração de plataforma', 'Planejamento da mudança.', C + '#migracao'],
-        ['Integrações e implantação', 'Preparação da operação.', '#etapa-operacao'],
-        ['Go-live e acompanhamento', 'Lançamento e próximos passos.', '#etapa-golive'],
+        ['Como funciona', '', '#implantacao'],
+        ['Layout personalizado', '', '#etapa-layout'],
+        ['Migração de plataforma', '', C + '#migracao'],
+        ['Integrações e implantação', '', '#etapa-operacao'],
+        ['Go-live e acompanhamento', '', '#etapa-golive'],
       ] }],
       ed: [{ t: 'Sua loja, do projeto à operação.', d: 'Conheça a entrega da Convertize, do layout ao go-live.', h: '#contato', img: 'casa-affonso.webp', pos: 'top', cta: 'Conversar sobre meu projeto' }],
     },
     {
       t: 'Clientes',
       groups: [{ i: [
-        ['Conheça nossos clientes', 'As marcas que já estão no ar, por departamento.', C + 'clientes/'],
-        ['Projeto publicado', 'Uma loja no ar, do layout às integrações.', '#caso'],
+        ['Conheça nossos clientes', '', C + 'clientes/'],
+        ['Projeto publicado', '', '#caso'],
       ] }],
       ed: [{ t: 'Farma Ponte', d: 'Loja publicada com a Convertize.', h: C + 'clientes/', img: 'farmaponte.webp', pos: 'top', cta: 'Conhecer os clientes' }],
     },
     {
       t: 'Parceiros',
       groups: [{ i: [
-        ['Encontre um parceiro', 'Descubra o parceiro ideal para sua operação.', C + 'encontre-parceiro/'],
-        ['Seja um parceiro', 'Entre para o ecossistema e escale suas soluções.', C + 'seja-parceiro/'],
-        ['Desenvolvedores e documentação', 'Portal para integrar com a plataforma.', C + 'developer-portal/'],
+        ['Encontre um parceiro', '', C + 'encontre-parceiro/'],
+        ['Seja um parceiro', '', C + 'seja-parceiro/'],
+        ['Desenvolvedores e documentação', '', C + 'developer-portal/'],
       ] }],
       ed: [{ t: 'Seja um parceiro', d: 'Entre para o ecossistema e escale suas soluções.', h: C + 'seja-parceiro/', img: 'ia-operacao-editorial-v1.webp', cta: 'Quero ser parceiro' }],
     },
     {
       t: 'Empresa',
       groups: [{ i: [
-        ['Sobre a Convertize', 'Prontos para o futuro do comércio.', C + 'empresa/'],
-        ['Novidades da plataforma', 'O que chegou de novo para a sua loja.', '#novidades'],
-        ['Fale conosco', 'Conte sobre a sua operação.', '#contato'],
+        ['Sobre a Convertize', '', C + 'empresa/'],
+        ['Novidades da plataforma', '', '#novidades'],
+        ['Fale conosco', '', '#contato'],
       ] }],
       ed: [{ t: 'Prontos para o futuro do comércio.', d: 'Conheça a Convertize.', h: C + 'empresa/', img: 'footer-landscape.webp', cta: 'Sobre a Convertize' }],
     },
@@ -110,13 +104,30 @@
   const DESKTOP = matchMedia('(min-width:1240px)');
   const esc = (s) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const chev = '<span class="cv-ic" style="--i:var(--ic-chevron--right);--s:16px" aria-hidden="true"></span>';
-  const state = { c: -1, tab: 0, ed: 0 };
+  const state = { c: -1, tab: 0, ed: 0, p: [0, 0] };
   const corpo = () => { const m = MENU[state.c]; return m.tabs ? m.tabs[state.tab] : m; };
 
-  /* ---------- destaque editorial ---------- */
+  const itemPrevia = () => { const g = MENU[state.c].groups[state.p[0]]; return g.i[state.p[1]]; };
+  const destaques = () => {
+    const m = MENU[state.c];
+    if (!m.preview) return corpo().ed;
+    const it = itemPrevia();
+    return [{ t: it[0], d: it[1], h: it[2], img: it[4], pos: it[5], cta: 'Explorar a solução' }];
+  };
+
+  /* ---------- destaque editorial ----------
+     Um card: imagem livre, título e link embaixo. Mais de um: o card da frente com os outros
+     aparecendo atrás, setas manuais e contador ao lado do rótulo. Sem rotação automática. */
+  const textoDestaque = () => {
+    const e = destaques()[state.ed];
+    const t = l3.querySelector('.xm-ed-t'), l = l3.querySelector('.xm-ed-l');
+    t.textContent = e.t;
+    l.firstChild.textContent = e.cta;
+    t.href = l.href = e.h;
+  };
+
   const pintar = (trocou) => {
-    const lista = corpo().ed;
-    const cards = [...l3.querySelectorAll('.xm-card')];
+    const cards = [...l3.querySelectorAll('.xm-fc')];
     const n = cards.length;
     cards.forEach((el, i) => {
       let d = (i - state.ed + n) % n;
@@ -132,33 +143,46 @@
     });
     const conta = l3.querySelector('.xm-conta');
     if (conta) conta.textContent = `${state.ed + 1} / ${n}`;
+    textoDestaque();
+    if (trocou) { const t = l3.querySelector('.xm-ed-txt'); t.classList.remove('is-new'); void t.offsetWidth; t.classList.add('is-new'); }
   };
 
   const montarDestaque = () => {
-    const lista = corpo().ed;
+    const lista = destaques();
     const varios = lista.length > 1;
     state.ed = 0;
-    l3.innerHTML = `<div class="xm-l3-head"><span>Em destaque</span>${varios ? '<span class="xm-conta" aria-live="polite"></span>' : ''}</div>
-      <div class="xm-art">
-        <div class="xm-stage${varios ? '' : ' is-solo'}" role="group" aria-label="Em destaque">
-          ${lista.map((e, i) => `<a class="xm-card" href="${e.h}" data-i="${i}" tabindex="${i ? -1 : 0}" aria-label="${esc(e.t)}" style="--d:0;--a:0${e.pos ? ';--pos:' + e.pos : ''}"><img src="assets/${e.img}" alt="" loading="lazy"><span class="xm-card-ov"><strong>${esc(e.t)}</strong><span class="xm-pill">${esc(e.cta)}</span></span></a>`).join('')}
-        </div>
-        ${varios ? `<button class="xm-arr l" type="button" data-passo="-1" aria-label="Destaque anterior"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span></button>
-        <button class="xm-arr r" type="button" data-passo="1" aria-label="Próximo destaque"><span class="cv-ic" style="--i:var(--ic-chevron--right);--s:16px" aria-hidden="true"></span></button>` : ''}
-      </div>`;
-    pintar(false);
-    const stage = l3.querySelector('.xm-stage');
-    requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('is-in')));
+    const img = (e) => `<img src="assets/${e.img}" alt=""${e.pos ? ` style="object-position:${e.pos}"` : ''} loading="lazy">`;
+    const e0 = lista[0];
+    l3.classList.toggle('is-preview', !!MENU[state.c].preview);
+    l3.innerHTML = `<div class="xm-l3-head"><span>Em destaque</span>${varios ? '<span class="xm-conta" aria-live="polite"></span>' : ''}</div>` + (varios
+      ? `<div class="xm-ed is-multi">
+          <div class="xm-fan" role="group" aria-label="Em destaque">
+            ${lista.map((e, i) => `<a class="xm-fc" href="${e.h}" data-i="${i}" aria-label="${esc(e.t)}" style="--d:0;--a:0">${img(e)}</a>`).join('')}
+            <button class="xm-arr l" type="button" data-passo="-1" aria-label="Destaque anterior"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span></button>
+            <button class="xm-arr r" type="button" data-passo="1" aria-label="Próximo destaque"><span class="cv-ic" style="--i:var(--ic-chevron--right);--s:16px" aria-hidden="true"></span></button>
+          </div>
+          <div class="xm-ed-txt"><a class="xm-ed-t" href="${e0.h}">${esc(e0.t)}</a><a class="xm-ed-l" href="${e0.h}">${esc(e0.cta)}<span class="cv-ic" style="--i:var(--ic-arrow--right);--s:16px" aria-hidden="true"></span></a></div>
+        </div>`
+      : `<a class="xm-ed" href="${e0.h}">
+          <span class="xm-ed-img">${img(e0)}</span>
+          <strong class="xm-ed-t">${esc(e0.t)}</strong>
+          <span class="xm-ed-d">${MENU[state.c].preview ? esc(e0.d) : ''}</span>
+          <span class="xm-ed-l">${esc(e0.cta)}<span class="cv-ic" style="--i:var(--ic-arrow--right);--s:16px" aria-hidden="true"></span></span>
+        </a>`);
+    const ed = l3.querySelector('.xm-ed');
+    ed.classList.remove('is-new'); void ed.offsetWidth; ed.classList.add('is-new');
+    if (varios) {
+      pintar(false);
+      const fan = l3.querySelector('.xm-fan');
+      requestAnimationFrame(() => requestAnimationFrame(() => fan.classList.add('is-in')));
+    }
   };
 
   l3.addEventListener('click', (e) => {
+    const n = destaques().length;
     const seta = e.target.closest('.xm-arr');
-    if (seta) {
-      const n = corpo().ed.length;
-      state.ed = (state.ed + Number(seta.dataset.passo) + n) % n;
-      return pintar(true);
-    }
-    const card = e.target.closest('.xm-card');
+    if (seta) { state.ed = (state.ed + Number(seta.dataset.passo) + n) % n; return pintar(true); }
+    const card = e.target.closest('.xm-fc');
     if (card && !card.classList.contains('is-active')) {
       e.preventDefault();
       e.stopPropagation();
@@ -167,17 +191,19 @@
     }
   }, true);
   l3.addEventListener('keydown', (e) => {
-    const n = corpo().ed.length;
-    if (n < 2 || !e.target.closest('.xm-art')) return;
+    const n = destaques().length;
+    if (n < 2 || !e.target.closest('.xm-fan')) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       state.ed = (state.ed + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
       pintar(true);
-      l3.querySelector('.xm-card.is-active')?.focus();
+      l3.querySelector('.xm-fc.is-active')?.focus();
     }
   });
 
   /* ---------- área central: grupos e destinos ---------- */
-  const linkItem = (it) => `<a class="xm-i" href="${it[2]}"><b>${esc(it[0])}</b>${it[1] ? `<span>${esc(it[1])}</span>` : ''}</a>`;
+  const linkItem = (it, p) => p
+    ? `<a class="xm-i is-tile${p === state.p.join('-') ? ' is-on' : ''}" href="${it[2]}" data-p="${p}"><span class="xm-tile"><span class="cv-ic" style="--i:var(--ic-${it[3]});--s:20px" aria-hidden="true"></span></span><span class="xm-i-tx"><b>${esc(it[0])}</b></span></a>`
+    : `<a class="xm-i" href="${it[2]}"><span class="xm-i-tx"><b>${esc(it[0])}</b>${it[1] ? `<span>${esc(it[1])}</span>` : ''}</span></a>`;
 
   const montarCentro = () => {
     const m = MENU[state.c];
@@ -185,10 +211,37 @@
     const abas = m.tabs ? `<div class="xm-tabs" role="tablist" aria-label="${esc(m.t)}">${m.tabs.map((t, i) =>
       `<button type="button" role="tab" id="xm-st-${i}" aria-selected="${i === state.tab}" tabindex="${i === state.tab ? 0 : -1}">${esc(t.t)}</button>`).join('')}</div>` : '';
     const dest = b.feature ? `<a class="xm-feat" href="${b.feature[2]}"><span><b>${esc(b.feature[0])}</b><span>${esc(b.feature[1])}</span></span><span class="cv-ic" style="--i:var(--ic-arrow--right);--s:18px" aria-hidden="true"></span></a>` : '';
-    const grupos = b.groups.map((g) => `<section class="xm-g"${g.t ? ` aria-label="${esc(g.t)}"` : ''}>${g.t ? `<h3 class="xm-g-t">${esc(g.t)}</h3>` : ''}${g.i.map(linkItem).join('')}</section>`).join('');
-    cEl.innerHTML = `<h2 class="xm-c-t">${esc(m.t)}</h2>${abas}${dest}<div class="xm-gs${b.groups.length > 1 ? ' is-multi' : ''}">${grupos}</div>`;
+    const grupos = b.groups.map((g, gi) => `<section class="xm-g"${g.t ? ` aria-label="${esc(g.t)}"` : ''}>${g.t ? `<h3 class="xm-g-t">${esc(g.t)}</h3>` : ''}${g.i.map((it, ii) => linkItem(it, m.preview ? `${gi}-${ii}` : '')).join('')}</section>`).join('');
+    cEl.innerHTML = `<h2 class="xm-c-t">${esc(m.t)}</h2>${abas}${dest}<div class="xm-gs${b.groups.length > 1 ? ' is-multi' : ''}${m.preview ? ' is-tiles' : ''}">${grupos}</div>`;
     cEl.classList.remove('is-new'); void cEl.offsetWidth; cEl.classList.add('is-new');
   };
+
+  let esperaPrevia = null;
+  const previa = (a) => {
+    const p = a.dataset.p.split('-').map(Number);
+    if (p[0] === state.p[0] && p[1] === state.p[1]) return;
+    state.p = p;
+    cEl.querySelectorAll('.xm-i.is-on').forEach((x) => x.classList.remove('is-on'));
+    a.classList.add('is-on');
+    const e = destaques()[0];
+    const ed = l3.querySelector('.xm-ed');
+    if (!ed) return;
+    ed.href = e.h;
+    const im = ed.querySelector('img');
+    im.src = `assets/${e.img}`;
+    im.style.objectPosition = e.pos || '';
+    ed.querySelector('.xm-ed-t').textContent = e.t;
+    ed.querySelector('.xm-ed-d').textContent = e.d;
+    ed.classList.remove('is-new'); void ed.offsetWidth; ed.classList.add('is-new');
+  };
+  cEl.addEventListener('mouseover', (e) => {
+    const a = e.target.closest('.xm-i[data-p]');
+    if (!a) return;
+    clearTimeout(esperaPrevia);
+    esperaPrevia = setTimeout(() => previa(a), 70);
+  });
+  cEl.addEventListener('mouseleave', () => clearTimeout(esperaPrevia));
+  cEl.addEventListener('focusin', (e) => { const a = e.target.closest('.xm-i[data-p]'); if (a) previa(a); });
 
   cEl.addEventListener('click', (e) => {
     const t = e.target.closest('.xm-tabs [role="tab"]');
@@ -226,6 +279,7 @@
     if (i !== state.c) {
       state.c = i;
       state.tab = 0;
+      state.p = [0, 0];
       marcar();
       montarCentro();
       montarDestaque();
@@ -334,6 +388,8 @@
   document.getElementById('xm-form').addEventListener('submit', (e) => { e.preventDefault(); res.querySelector('a')?.focus(); });
   toggle.addEventListener('click', sairDaBusca);
   new MutationObserver(() => { if (!xm.classList.contains('is-open') && xm.classList.contains('is-search')) sairDaBusca(); }).observe(xm, { attributes: true, attributeFilter: ['class'] });
+
+  MENU.filter((x) => x.preview).forEach((x) => x.groups.forEach((g) => g.i.forEach((it) => { new Image().src = `assets/${it[4]}`; })));
 
   escolher(0);
 })();
