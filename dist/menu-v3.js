@@ -226,6 +226,40 @@
   document.getElementById('xm-back').addEventListener('click', () => { elIn.dataset.view = '1'; l1.querySelector('[aria-current]')?.focus(); });
   document.getElementById('xm-toggle').addEventListener('click', () => { elIn.dataset.view = '1'; });
 
+  /* ---- busca nos itens do menu ---- */
+  const campo = document.getElementById('xm-q');
+  const res = document.getElementById('xm-res');
+  const info = document.getElementById('xm-res-info');
+  const toggle = document.getElementById('xm-toggle');
+  const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const INDICE = [];
+  MENU.forEach((m) => m.g.forEach((g) => g.c.forEach((c) => {
+    if (!INDICE.some((x) => x.t === c[0] && x.h === c[2])) INDICE.push({ t: c[0], d: c[1], h: c[2], onde: m.t, chave: semAcento(c[0] + ' ' + c[1] + ' ' + g.t + ' ' + m.t) });
+  })));
+
+  const buscar = () => {
+    const q = semAcento(campo.value.trim());
+    if (!q) { res.innerHTML = ''; info.textContent = 'Digite para buscar em soluções, segmentos e planos.'; return; }
+    const achados = INDICE.filter((x) => q.split(/\s+/).every((p) => x.chave.includes(p)));
+    info.textContent = achados.length
+      ? `${achados.length} ${achados.length === 1 ? 'resultado' : 'resultados'}`
+      : `Nada encontrado para “${campo.value.trim()}”. Tente outro termo ou fale com um especialista.`;
+    res.innerHTML = achados.map((x) => `<a href="${x.h}"><small>${esc(x.onde)}</small><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('');
+  };
+  const sairDaBusca = () => { xm.classList.remove('is-search'); campo.value = ''; res.innerHTML = ''; };
+
+  document.getElementById('xm-search').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!xm.classList.contains('is-open')) toggle.click();
+    xm.classList.add('is-search');
+    buscar();
+    setTimeout(() => campo.focus(), 60);
+  });
+  campo.addEventListener('input', buscar);
+  document.getElementById('xm-form').addEventListener('submit', (e) => { e.preventDefault(); res.querySelector('a')?.focus(); });
+  toggle.addEventListener('click', sairDaBusca);
+  new MutationObserver(() => { if (!xm.classList.contains('is-open')) sairDaBusca(); }).observe(xm, { attributes: true, attributeFilter: ['class'] });
+
   marcar(l1, 0);
   montarL2();
 })();

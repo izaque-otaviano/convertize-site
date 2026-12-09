@@ -18,16 +18,25 @@
 
 <div class="xm" id="xm">
   <div class="xm-bar">
-    <span aria-hidden="true"></span>
+    <button class="xm-ib" type="button" id="xm-search" aria-label="Buscar">
+      <span class="cv-ic" style="--i:var(--ic-search);--s:22px" aria-hidden="true"></span>
+    </button>
     <a class="xm-logo" href="#inicio" aria-label="Convertize, página inicial">
-      <img src="assets/logo/logo-principal.svg" alt="Convertize" width="110" height="28">
+      <img src="assets/logo/logo-principal.svg" alt="Convertize" width="150" height="38">
     </a>
     <button class="xm-ib" type="button" id="xm-toggle" aria-expanded="false" aria-controls="xm-panel" aria-label="Abrir menu">
-      <span class="cv-ic xm-burger" style="--i:var(--ic-menu);--s:22px" aria-hidden="true"></span>
-      <span class="cv-ic xm-x" style="--i:var(--ic-close);--s:22px" aria-hidden="true"></span>
+      <span class="xm-lines" aria-hidden="true"></span>
     </button>
   </div>
   <div class="xm-panel" id="xm-panel">
+    <div class="xm-find">
+      <form class="xm-q" role="search" id="xm-form">
+        <span class="cv-ic" style="--i:var(--ic-search);--s:20px" aria-hidden="true"></span>
+        <input type="search" id="xm-q" placeholder="Buscar soluções, segmentos e planos" aria-label="Buscar no site" autocomplete="off">
+      </form>
+      <p class="xm-res-info" id="xm-res-info" aria-live="polite"></p>
+      <div class="xm-res" id="xm-res"></div>
+    </div>
     <div class="xm-in" data-view="1">
       <div class="xm-l1">
         <span class="xm-label">Explore</span>
