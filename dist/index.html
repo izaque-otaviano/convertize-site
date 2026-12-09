@@ -8,10 +8,10 @@
 <link rel="icon" href="assets/convertize-logo.svg">
 <link rel="stylesheet" href="cv3.css?v=1796844944">
 <link rel="stylesheet" href="console-mock.css?v=1796844944">
-<link rel="stylesheet" href="home-v3.css?v=1796847570">
+<link rel="stylesheet" href="home-v3.css?v=1796848296">
 <script defer src="cv3.js?v=1796844944"></script>
 <script defer src="home-v3.js?v=1796844944"></script>
-<script defer src="menu-v3.js?v=1796847570"></script>
+<script defer src="menu-v3.js?v=1796848296"></script>
 </head>
 <body>
 <a class="cv-skip" href="#conteudo">Ir para o conteúdo</a>
@@ -30,16 +30,19 @@
   </div>
   <div class="xm-panel" id="xm-panel" inert>
     <div class="xm-find">
-      <div class="xm-find-main">
+      <div class="xm-find-wrap">
         <form class="xm-q" role="search" id="xm-form">
           <span class="cv-ic" style="--i:var(--ic-search);--s:20px" aria-hidden="true"></span>
           <input type="search" id="xm-q" placeholder="O que você procura?" aria-label="Buscar no site" autocomplete="off">
         </form>
+        <p class="xm-trend" id="xm-trend"></p>
+        <div class="xm-find-body" id="xm-find-body">
+          <nav class="xm-find-side" id="xm-sug" aria-label="Acessos rápidos"></nav>
+          <section id="xm-vit" aria-label="Novidade"></section>
+        </div>
         <p class="xm-res-info" id="xm-res-info" aria-live="polite"></p>
-        <div class="xm-sug" id="xm-sug"></div>
         <div class="xm-res" id="xm-res"></div>
       </div>
-      <aside class="xm-l3" id="xm-find-ed" aria-label="Novidades"></aside>
     </div>
     <div class="xm-in" data-view="1">
       <div class="xm-l1">
