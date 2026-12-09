@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="home-v3.css">
 <script defer src="cv3.js"></script>
 <script defer src="home-v3.js"></script>
+<script defer src="menu-v3.js"></script>
 </head>
 <body>
 <a class="cv-skip" href="#conteudo">Ir para o conteúdo</a>
@@ -27,47 +28,17 @@
     </button>
   </div>
   <div class="xm-panel" id="xm-panel">
-    <div class="xm-in">
-      <div class="xm-col">
-        <span class="xm-label">Navegar por</span>
-        <nav class="xm-nav" aria-label="Navegação principal">
-          <a href="#plataforma">Plataforma</a>
-          <a href="#implantacao">Implantação</a>
-          <a href="#clientes">Clientes</a>
-          <a href="#novidades">Novidades</a>
-        </nav>
+    <div class="xm-in" data-view="1">
+      <div class="xm-l1">
+        <span class="xm-label">Explore</span>
+        <nav class="xm-list" id="xm-l1" aria-label="Navegação principal"></nav>
         <a class="cv-btn primary" href="#contato">Falar com um especialista</a>
       </div>
-      <div class="xm-col">
-        <span class="xm-label">Em destaque</span>
-        <div class="xm-car">
-          <article class="xm-slide is-active" style="--d:0">
-            <div class="xm-frame"><div class="xm-media">
-              <img src="assets/farmaponte.webp" alt="Loja da Farma Ponte publicada com a Convertize." loading="lazy" width="1348" height="5657">
-              <div class="xm-ov"><h3>A loja da Farma Ponte no ar, do layout às integrações</h3><span class="xm-pill">Projeto</span></div>
-            </div></div>
-          </article>
-          <article class="xm-slide" style="--d:1">
-            <div class="xm-frame"><div class="xm-media" style="background:var(--support-lavender)">
-              <div class="xm-ov"><h3>Sua loja dentro do WhatsApp</h3><span class="xm-pill">Novidade</span></div>
-            </div></div>
-          </article>
-          <article class="xm-slide" style="--d:-1">
-            <div class="xm-frame"><div class="xm-media" style="background:var(--support-lime)">
-              <div class="xm-ov"><h3>Conecte sua IA. Transforme o front.</h3><span class="xm-pill">Novidade</span></div>
-            </div></div>
-          </article>
-          <button class="xm-arr l" type="button" data-xm="-1" aria-label="Anterior"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span></button>
-          <button class="xm-arr r" type="button" data-xm="1" aria-label="Próximo"><span class="cv-ic" style="--i:var(--ic-chevron--right);--s:16px" aria-hidden="true"></span></button>
-        </div>
+      <div class="xm-l2">
+        <button class="xm-back" type="button" id="xm-back"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span><span id="xm-back-t">Voltar</span></button>
+        <div class="xm-list" id="xm-l2" role="group" aria-label="Subseções"></div>
       </div>
-      <div class="xm-col">
-        <span class="xm-label">Convertize</span>
-        <div class="xm-about">
-          <p>A Convertize é plataforma de e-commerce e parceira de implantação: layout, integrações e go-live conduzidos pelo mesmo time.</p>
-          <p>Fale com a gente sobre lançar, migrar ou evoluir a sua operação.</p>
-        </div>
-      </div>
+      <div class="xm-l3" id="xm-l3"></div>
     </div>
   </div>
 </div>
