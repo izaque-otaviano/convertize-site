@@ -189,33 +189,49 @@ body{background:var(--offwhite)}
 @media(min-width:992px){.hz-bar{display:none}}
 @media(max-width:991px){.hz-wrap{padding-bottom:72px}}
 
-/* ---------- cabeçalho: Navigation Menu do brand book ----------
-   Logo à esquerda, itens de 14px em pílula no hover, submenu em popover de raio 12,
-   ação à direita. Abaixo de 992 o menu vira painel (Sheet) deslizando da direita. */
-.cv-header .cv-nav{display:none}
-.hz-nm{display:none;gap:2px;position:relative;margin:0 auto}
-.hz-nm button,.hz-nml{display:inline-flex;align-items:center;gap:4px;height:36px;padding:8px 10px;border:0;background:transparent;border-radius:9999px;font:400 14px/20px var(--font-body);color:var(--brandblack);cursor:pointer;text-decoration:none}
-.hz-nm button:hover,.hz-nml:hover,.hz-nm button[aria-expanded="true"]{background:var(--tan)}
-.hz-chev{display:inline-block;font-size:12px;transition:transform var(--dur-base) var(--ease)}
-.hz-nm button[aria-expanded="true"] .hz-chev{transform:rotate(180deg)}
-.hz-nmi{position:relative}
-.hz-nmp{position:absolute;top:44px;left:0;z-index:10;width:320px;padding:8px;background:var(--white);border-radius:var(--radius-popover);box-shadow:var(--shadow-popover);display:grid}
-.hz-nmp a{display:grid;gap:2px;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--brandblack)}
-.hz-nmp a:hover{background:var(--tan)}
-.hz-nmp b{font-weight:500;font-size:14px;line-height:20px}
-.hz-nmp span{font-size:13px;line-height:18px;color:var(--muted-foreground)}
-@media(min-width:992px){.hz-nm{display:flex}}
+/* ---------- cabeçalho: Expanding Menu (porte do WePresent, brand book) ----------
+   Barra flutuante de 76px e raio 16, no máximo 412px: logo ao centro e ícone à direita.
+   O painel abre para baixo dentro do mesmo container, com os links em Tenor Sans 36. */
+.xm{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;
+  width:min(412px,calc(100% - 32px));background:var(--white);border-radius:16px;overflow:hidden;
+  display:grid;grid-template-rows:76px 0fr;transition:grid-template-rows .55s var(--ease-out-long);
+  color:var(--brandblack);box-shadow:var(--shadow-chip);max-height:calc(100dvh - 32px)}
+.xm.is-open{grid-template-rows:76px 1fr;overflow-y:auto}
+.xm-bar{height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px}
+.xm-bar>.xm-ib:last-child{justify-self:end}
+.xm-ib{background:none;border:0;color:inherit;cursor:pointer;padding:8px;display:inline-flex;border-radius:50%}
+.xm-ib:hover{background:var(--tan)}
+.xm-ib .xm-x{display:none}
+.xm-ib[aria-expanded="true"] .xm-x{display:inline-block}
+.xm-ib[aria-expanded="true"] .xm-burger{display:none}
+.xm-logo{display:block;text-decoration:none}
+.xm-logo img{height:28px;width:auto}
+.xm-panel{min-height:0;overflow:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s ease .1s,transform .45s ease .1s;pointer-events:none}
+.xm.is-open .xm-panel{opacity:1;transform:none;pointer-events:auto}
+.xm-in{display:flex;flex-direction:column;gap:42px;padding:32px 24px 40px}
+.xm-col{display:flex;flex-direction:column;gap:22px}
+.xm-label{font-size:12px;line-height:16px;color:var(--muted-foreground)}
+.xm-nav{display:flex;flex-direction:column}
+.xm-nav a{font:400 36px/1.2 var(--font-accent);letter-spacing:-.02em;color:var(--brandblack);text-decoration:none;width:fit-content;transition:opacity var(--dur-base) var(--ease)}
+.xm-nav a:hover{opacity:.55}
+.xm-col .cv-btn{width:100%}
+.xm-car{position:relative;height:400px}
+.xm-slide{position:absolute;inset:0;transition:transform .5s var(--ease-out-long),opacity .3s;pointer-events:none;transform:translateX(calc(var(--d) * 46%)) scale(.825);z-index:1}
+.xm-slide.is-active{transform:none;z-index:2;pointer-events:auto}
+.xm-slide.is-far{opacity:0}
+.xm-frame{width:100%;height:100%;background:var(--charcoal);border-radius:16px;padding:20px 20px 30px}
+.xm-media{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden}
+.xm-media img{width:100%;height:100%;object-fit:cover;object-position:top}
+.xm-media:has(img) .xm-ov{background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.25))}
+.xm-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:16px;padding:24px 16px;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.xm-ov h3{font:400 18px/1.4 var(--font-accent);color:#fff;text-align:center;max-width:90%;margin:0}
+.xm-pill{font:400 12px/1 var(--font-body);color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:9px 22px;margin-bottom:6px}
+.xm-arr{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:var(--brandblack);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.14);z-index:10}
+.xm-arr.l{left:-10px}.xm-arr.r{right:-10px}
+.xm-about{background:var(--offwhite);border-radius:12px;padding:28px;font:400 16px/1.5 var(--font-accent);display:flex;flex-direction:column;gap:18px}
+.xm-about p{margin:0}
 
-.hz-veil{position:fixed;inset:0;background:rgba(37,37,37,.4);z-index:40}
-.hz-sheet{position:fixed;top:0;right:0;bottom:0;width:min(320px,100%);background:var(--offwhite);z-index:41;display:grid;grid-template-rows:auto 1fr auto;padding:0 24px 24px;box-shadow:var(--shadow-popover)}
-.hz-sheet-h{height:var(--header-height);display:flex;align-items:center;justify-content:space-between}
-.hz-sheet-h img{height:26px;width:auto}
-.hz-sheet-n{display:grid;align-content:start;gap:4px;padding-top:16px}
-.hz-sheet-n a{font:500 20px/1.25 var(--font-body);letter-spacing:-.02em;color:var(--brandblack);text-decoration:none;padding:12px 0;border-bottom:var(--rule)}
-.hz-sheet-f{display:grid;gap:10px}
-.hz-sheet-f .cv-btn{width:100%}
-.hz-x{width:36px;height:36px;border:1px solid var(--brandblack);border-radius:50%;background:transparent;font:400 20px/1 var(--font-body);cursor:pointer;color:var(--brandblack)}
-.hz-x:hover{background:var(--brandblack);color:#fff}
-.cv-header .cv-actions .hz-head-cta{display:none}
-@media(min-width:992px){.cv-header .cv-actions .hz-head-cta{display:inline-flex}}
-.hz-nmp[hidden],.hz-sheet[hidden],.hz-veil[hidden]{display:none}
+/* a barra flutua sobre a página: a folha começa abaixo dela */
+.hz-wrap{padding-top:92px}
+.cv-hero{padding-top:40px}
+@media(min-width:768px){.cv-hero{padding-top:64px}}

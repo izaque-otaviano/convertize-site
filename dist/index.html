@@ -15,51 +15,62 @@
 <body>
 <a class="cv-skip" href="#conteudo">Ir para o conteúdo</a>
 
-<header class="cv-header">
-  <div>
-    <a class="cv-logo" href="#inicio" aria-label="Convertize, página inicial">
-      <img src="assets/logo/logo-principal.svg" alt="Convertize" width="150" height="34">
+<div class="xm" id="xm">
+  <div class="xm-bar">
+    <span aria-hidden="true"></span>
+    <a class="xm-logo" href="#inicio" aria-label="Convertize, página inicial">
+      <img src="assets/logo/logo-principal.svg" alt="Convertize" width="110" height="28">
     </a>
-    <nav class="hz-nm" aria-label="Navegação principal">
-      <div class="hz-nmi">
-        <button type="button" aria-expanded="false" aria-controls="nm-plataforma">Plataforma <span class="hz-chev" aria-hidden="true">⌄</span></button>
-        <div class="hz-nmp" id="nm-plataforma" hidden>
-          <a href="#plataforma"><b>Visão geral</b><span>A plataforma em uma página</span></a>
-          <a href="https://convertize.com.br/store-framework/"><b>Store Framework</b><span>A vitrine com o layout da sua marca</span></a>
-          <a href="https://convertize.com.br/intelligent-search/"><b>Busca inteligente</b><span>Busca e vitrines dentro da loja</span></a>
-          <a href="https://convertize.com.br/aplicativo/"><b>Aplicativo</b><span>A loja na mão do cliente</span></a>
-          <a href="https://convertize.com.br/omnichannel/"><b>Omnichannel</b><span>Loja física, e-commerce e WhatsApp</span></a>
+    <button class="xm-ib" type="button" id="xm-toggle" aria-expanded="false" aria-controls="xm-panel" aria-label="Abrir menu">
+      <span class="cv-ic xm-burger" style="--i:var(--ic-menu);--s:22px" aria-hidden="true"></span>
+      <span class="cv-ic xm-x" style="--i:var(--ic-close);--s:22px" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="xm-panel" id="xm-panel">
+    <div class="xm-in">
+      <div class="xm-col">
+        <span class="xm-label">Navegar por</span>
+        <nav class="xm-nav" aria-label="Navegação principal">
+          <a href="#plataforma">Plataforma</a>
+          <a href="#implantacao">Implantação</a>
+          <a href="#clientes">Clientes</a>
+          <a href="#novidades">Novidades</a>
+        </nav>
+        <a class="cv-btn primary" href="#contato">Falar com um especialista</a>
+      </div>
+      <div class="xm-col">
+        <span class="xm-label">Em destaque</span>
+        <div class="xm-car">
+          <article class="xm-slide is-active" style="--d:0">
+            <div class="xm-frame"><div class="xm-media">
+              <img src="assets/farmaponte.webp" alt="Loja da Farma Ponte publicada com a Convertize." loading="lazy" width="1348" height="5657">
+              <div class="xm-ov"><h3>A loja da Farma Ponte no ar, do layout às integrações</h3><span class="xm-pill">Projeto</span></div>
+            </div></div>
+          </article>
+          <article class="xm-slide" style="--d:1">
+            <div class="xm-frame"><div class="xm-media" style="background:var(--support-lavender)">
+              <div class="xm-ov"><h3>Sua loja dentro do WhatsApp</h3><span class="xm-pill">Novidade</span></div>
+            </div></div>
+          </article>
+          <article class="xm-slide" style="--d:-1">
+            <div class="xm-frame"><div class="xm-media" style="background:var(--support-lime)">
+              <div class="xm-ov"><h3>Conecte sua IA. Transforme o front.</h3><span class="xm-pill">Novidade</span></div>
+            </div></div>
+          </article>
+          <button class="xm-arr l" type="button" data-xm="-1" aria-label="Anterior"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span></button>
+          <button class="xm-arr r" type="button" data-xm="1" aria-label="Próximo"><span class="cv-ic" style="--i:var(--ic-chevron--right);--s:16px" aria-hidden="true"></span></button>
         </div>
       </div>
-      <a class="hz-nml" href="#implantacao">Implantação</a>
-      <a class="hz-nml" href="#clientes">Clientes</a>
-      <a class="hz-nml" href="#novidades">Novidades</a>
-    </nav>
-    <div class="cv-actions">
-      <a class="cv-btn primary sm hz-head-cta" href="#contato">Falar com um especialista</a>
-      <button class="cv-burger" type="button" data-sheet="abrir" aria-haspopup="dialog" aria-label="Abrir menu">
-        <span class="cv-ic" style="--i:var(--ic-menu);--s:24px"></span>
-      </button>
+      <div class="xm-col">
+        <span class="xm-label">Convertize</span>
+        <div class="xm-about">
+          <p>A Convertize é plataforma de e-commerce e parceira de implantação: layout, integrações e go-live conduzidos pelo mesmo time.</p>
+          <p>Fale com a gente sobre lançar, migrar ou evoluir a sua operação.</p>
+        </div>
+      </div>
     </div>
   </div>
-</header>
-
-<div class="hz-veil" id="hz-veil" hidden></div>
-<aside class="hz-sheet" id="hz-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <div class="hz-sheet-h">
-    <img src="assets/logo/logo-principal.svg" alt="Convertize" width="115" height="26">
-    <button class="hz-x" type="button" data-sheet="fechar" aria-label="Fechar menu">&times;</button>
-  </div>
-  <nav class="hz-sheet-n" aria-label="Navegação do menu">
-    <a href="#plataforma">Plataforma</a>
-    <a href="#implantacao">Implantação</a>
-    <a href="#clientes">Clientes</a>
-    <a href="#novidades">Novidades</a>
-  </nav>
-  <div class="hz-sheet-f">
-    <a class="cv-btn primary" href="#contato">Falar com um especialista</a>
-  </div>
-</aside>
+</div>
 
 <div class="hz-wrap">
 <main id="conteudo">

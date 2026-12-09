@@ -70,53 +70,35 @@
   });
 })();
 
-/* Cabeçalho: submenu em popover (fecha com Esc ou clique fora). */
+/* Cabeçalho: Expanding Menu. O ícone à direita abre o painel; carrossel com zoom nos vizinhos. */
 (() => {
-  const botoes = [...document.querySelectorAll('.hz-nm button[aria-expanded]')];
-  if (!botoes.length) return;
-  const fechar = () => botoes.forEach((b) => {
-    b.setAttribute('aria-expanded', 'false');
-    document.getElementById(b.getAttribute('aria-controls')).hidden = true;
-  });
-  botoes.forEach((b) => b.addEventListener('click', (e) => {
-    const aberto = b.getAttribute('aria-expanded') === 'true';
-    fechar();
-    if (!aberto) {
-      b.setAttribute('aria-expanded', 'true');
-      document.getElementById(b.getAttribute('aria-controls')).hidden = false;
-    }
-    e.stopPropagation();
-  }));
-  document.addEventListener('click', (e) => { if (!e.target.closest('.hz-nmp')) fechar(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
-})();
+  const xm = document.getElementById('xm');
+  const botao = document.getElementById('xm-toggle');
+  if (!xm || !botao) return;
 
-/* Menu do celular: painel que desliza da direita, com foco preso enquanto está aberto. */
-(() => {
-  const painel = document.getElementById('hz-sheet');
-  const veu = document.getElementById('hz-veil');
-  const abrir = document.querySelector('[data-sheet="abrir"]');
-  if (!painel || !veu || !abrir) return;
-
-  const mostrar = (on) => {
-    painel.hidden = !on;
-    veu.hidden = !on;
-    document.body.style.overflow = on ? 'hidden' : '';
-    if (on) painel.querySelector('a, button')?.focus();
-    else abrir.focus();
+  const abrir = (on) => {
+    xm.classList.toggle('is-open', on);
+    botao.setAttribute('aria-expanded', String(on));
+    botao.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu');
   };
+  botao.addEventListener('click', () => abrir(!xm.classList.contains('is-open')));
+  xm.addEventListener('click', (e) => { if (e.target.closest('.xm-nav a, .xm-col > .cv-btn')) abrir(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#xm')) abrir(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && xm.classList.contains('is-open')) { abrir(false); botao.focus(); } });
 
-  abrir.addEventListener('click', () => mostrar(true));
-  veu.addEventListener('click', () => mostrar(false));
-  painel.addEventListener('click', (e) => { if (e.target.closest('a, [data-sheet="fechar"]')) mostrar(false); });
-  document.addEventListener('keydown', (e) => {
-    if (painel.hidden) return;
-    if (e.key === 'Escape') return mostrar(false);
-    if (e.key !== 'Tab') return;
-    const f = painel.querySelectorAll('a, button');
-    const [primeiro, ultimo] = [f[0], f[f.length - 1]];
-    if (e.shiftKey && document.activeElement === primeiro) { ultimo.focus(); e.preventDefault(); }
-    else if (!e.shiftKey && document.activeElement === ultimo) { primeiro.focus(); e.preventDefault(); }
+  const slides = [...xm.querySelectorAll('.xm-slide')];
+  let atual = 0;
+  const pintar = () => slides.forEach((el, i) => {
+    let d = (i - atual + slides.length) % slides.length;
+    if (d > slides.length / 2) d -= slides.length;
+    el.style.setProperty('--d', d);
+    el.classList.toggle('is-active', d === 0);
+    el.classList.toggle('is-far', Math.abs(d) > 1);
+    el.setAttribute('aria-hidden', String(d !== 0));
   });
-  matchMedia('(min-width:992px)').addEventListener('change', (e) => { if (e.matches && !painel.hidden) mostrar(false); });
+  xm.querySelectorAll('[data-xm]').forEach((b) => b.addEventListener('click', () => {
+    atual = (atual + Number(b.dataset.xm) + slides.length) % slides.length;
+    pintar();
+  }));
+  pintar();
 })();
