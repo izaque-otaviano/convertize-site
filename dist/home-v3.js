@@ -80,6 +80,7 @@
     xm.classList.toggle('is-open', on);
     botao.setAttribute('aria-expanded', String(on));
     botao.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu');
+    document.getElementById('xm-panel').inert = !on;
   };
   botao.addEventListener('click', () => abrir(!xm.classList.contains('is-open')));
   xm.addEventListener('click', (e) => { if (e.target.closest('.xm-panel a')) abrir(false); });
