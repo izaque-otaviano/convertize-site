@@ -249,7 +249,11 @@
       : `Nada encontrado para “${campo.value.trim()}”. Tente outro termo ou fale com um especialista.`;
     res.innerHTML = achados.map((x) => `<a href="${x.h}"><small>${esc(x.onde)}</small><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join('');
   };
-  const sairDaBusca = () => { xm.classList.remove('is-search'); campo.value = ''; res.innerHTML = ''; };
+  const sairDaBusca = () => {
+    if (xm.classList.contains('is-search')) xm.classList.remove('is-search');
+    if (campo.value) campo.value = '';
+    if (res.innerHTML) res.innerHTML = '';
+  };
 
   document.getElementById('xm-search').addEventListener('click', (e) => {
     e.stopPropagation();
@@ -261,7 +265,7 @@
   campo.addEventListener('input', buscar);
   document.getElementById('xm-form').addEventListener('submit', (e) => { e.preventDefault(); res.querySelector('a')?.focus(); });
   toggle.addEventListener('click', sairDaBusca);
-  new MutationObserver(() => { if (!xm.classList.contains('is-open')) sairDaBusca(); }).observe(xm, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { if (!xm.classList.contains('is-open') && xm.classList.contains('is-search')) sairDaBusca(); }).observe(xm, { attributes: true, attributeFilter: ['class'] });
 
   marcar(l1, 0);
   montarL2();
