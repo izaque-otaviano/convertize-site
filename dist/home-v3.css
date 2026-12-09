@@ -195,7 +195,7 @@ body{background:var(--offwhite)}
 .xm{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;
   width:min(412px,calc(100% - 32px));background:var(--white);border-radius:16px;overflow:hidden;
   display:grid;grid-template-rows:76px 0fr;transition:grid-template-rows .55s var(--ease-out-long),width .55s var(--ease-out-long);
-  color:var(--brandblack);box-shadow:var(--shadow-chip);max-height:calc(100dvh - 32px)}
+  color:var(--brandblack);box-shadow:var(--xm-shadow);max-height:calc(100dvh - 32px)}
 .xm.is-open{grid-template-rows:76px 1fr;overflow-y:auto}
 .xm-bar{height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px}
 .xm-bar>.xm-ib:last-child{justify-self:end}
@@ -213,7 +213,7 @@ body{background:var(--offwhite)}
 .xm.is-open .xm-panel{opacity:1;transform:none;pointer-events:auto}
 /* Painel do menu em três áreas (desktop): primeiro nível ~22%, grupos e destinos ~48%, destaque editorial ~30%.
    Abaixo de 1100px a navegação é progressiva: categorias, depois destinos, com retorno e contato fixos. */
-.xm{--xm-h:min(440px,calc(100dvh - 124px))}
+.xm{--xm-h:min(440px,calc(100dvh - 124px));--xm-shadow:0 8px 24px -10px rgba(37,37,37,.16)}
 .xm-in{display:flex;flex-direction:column;padding:0}
 .xm-l1,.xm-l2{display:flex;flex-direction:column;min-width:0}
 .xm-l1{padding:20px 16px}
@@ -342,9 +342,9 @@ body{background:var(--offwhite)}
    Uma curva só: (.625,.05,0,1). Abrir: a largura cresce em 500ms; a altura vem 250ms depois, em 750ms;
    as colunas sobem 28px e aparecem a partir de 500ms, com 75ms entre elas. Fechar: altura primeiro, largura depois. */
 .xm{--xm-ease:cubic-bezier(.625,.05,0,1);
-  box-shadow:0 0 0 0 var(--white),var(--shadow-chip);
+  box-shadow:0 0 0 0 var(--white),var(--xm-shadow);
   transition:grid-template-rows .5s var(--xm-ease),width .75s var(--xm-ease) .2s,box-shadow .5s var(--xm-ease)}
-.xm.is-open{box-shadow:0 0 0 3.5px var(--white),var(--shadow-chip);
+.xm.is-open{box-shadow:0 0 0 3.5px var(--white),var(--xm-shadow);
   transition:width .5s var(--xm-ease),grid-template-rows .75s var(--xm-ease) .25s,box-shadow .5s var(--xm-ease)}
 .xm-bar{position:relative}
 
@@ -363,7 +363,7 @@ body{background:var(--offwhite)}
 .xm-backdrop{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .5s cubic-bezier(.625,.05,0,1),visibility .5s}
 .xm.is-open+.xm-backdrop{opacity:1;visibility:visible}
 @media(max-width:991px){
-  .xm.is-open{box-shadow:0 0 0 6px var(--white),var(--shadow-chip)}
+  .xm.is-open{box-shadow:0 0 0 6px var(--white),var(--xm-shadow)}
 }
 @media(prefers-reduced-motion:reduce){.xm,.xm *,.xm *::before,.xm *::after,.xm-backdrop{transition:none!important}}
 
