@@ -188,3 +188,34 @@ body{background:var(--offwhite)}
 .hz-bar p{font-size:12px;line-height:16px;color:var(--muted-foreground);max-width:18ch}
 @media(min-width:992px){.hz-bar{display:none}}
 @media(max-width:991px){.hz-wrap{padding-bottom:72px}}
+
+/* ---------- cabeçalho: Navigation Menu do brand book ----------
+   Logo à esquerda, itens de 14px em pílula no hover, submenu em popover de raio 12,
+   ação à direita. Abaixo de 992 o menu vira painel (Sheet) deslizando da direita. */
+.cv-header .cv-nav{display:none}
+.hz-nm{display:none;gap:2px;position:relative;margin:0 auto}
+.hz-nm button,.hz-nml{display:inline-flex;align-items:center;gap:4px;height:36px;padding:8px 10px;border:0;background:transparent;border-radius:9999px;font:400 14px/20px var(--font-body);color:var(--brandblack);cursor:pointer;text-decoration:none}
+.hz-nm button:hover,.hz-nml:hover,.hz-nm button[aria-expanded="true"]{background:var(--tan)}
+.hz-chev{display:inline-block;font-size:12px;transition:transform var(--dur-base) var(--ease)}
+.hz-nm button[aria-expanded="true"] .hz-chev{transform:rotate(180deg)}
+.hz-nmi{position:relative}
+.hz-nmp{position:absolute;top:44px;left:0;z-index:10;width:320px;padding:8px;background:var(--white);border-radius:var(--radius-popover);box-shadow:var(--shadow-popover);display:grid}
+.hz-nmp a{display:grid;gap:2px;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--brandblack)}
+.hz-nmp a:hover{background:var(--tan)}
+.hz-nmp b{font-weight:500;font-size:14px;line-height:20px}
+.hz-nmp span{font-size:13px;line-height:18px;color:var(--muted-foreground)}
+@media(min-width:992px){.hz-nm{display:flex}}
+
+.hz-veil{position:fixed;inset:0;background:rgba(37,37,37,.4);z-index:40}
+.hz-sheet{position:fixed;top:0;right:0;bottom:0;width:min(320px,100%);background:var(--offwhite);z-index:41;display:grid;grid-template-rows:auto 1fr auto;padding:0 24px 24px;box-shadow:var(--shadow-popover)}
+.hz-sheet-h{height:var(--header-height);display:flex;align-items:center;justify-content:space-between}
+.hz-sheet-h img{height:26px;width:auto}
+.hz-sheet-n{display:grid;align-content:start;gap:4px;padding-top:16px}
+.hz-sheet-n a{font:500 20px/1.25 var(--font-body);letter-spacing:-.02em;color:var(--brandblack);text-decoration:none;padding:12px 0;border-bottom:var(--rule)}
+.hz-sheet-f{display:grid;gap:10px}
+.hz-sheet-f .cv-btn{width:100%}
+.hz-x{width:36px;height:36px;border:1px solid var(--brandblack);border-radius:50%;background:transparent;font:400 20px/1 var(--font-body);cursor:pointer;color:var(--brandblack)}
+.hz-x:hover{background:var(--brandblack);color:#fff}
+.cv-header .cv-actions .hz-head-cta{display:none}
+@media(min-width:992px){.cv-header .cv-actions .hz-head-cta{display:inline-flex}}
+.hz-nmp[hidden],.hz-sheet[hidden],.hz-veil[hidden]{display:none}

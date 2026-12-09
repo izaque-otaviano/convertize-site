@@ -69,3 +69,54 @@
     if (aviso) aviso.textContent = 'Formulário em demonstração: nada foi enviado. Fale com o time pelo WhatsApp comercial.';
   });
 })();
+
+/* Cabeçalho: submenu em popover (fecha com Esc ou clique fora). */
+(() => {
+  const botoes = [...document.querySelectorAll('.hz-nm button[aria-expanded]')];
+  if (!botoes.length) return;
+  const fechar = () => botoes.forEach((b) => {
+    b.setAttribute('aria-expanded', 'false');
+    document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+  });
+  botoes.forEach((b) => b.addEventListener('click', (e) => {
+    const aberto = b.getAttribute('aria-expanded') === 'true';
+    fechar();
+    if (!aberto) {
+      b.setAttribute('aria-expanded', 'true');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = false;
+    }
+    e.stopPropagation();
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.hz-nmp')) fechar(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+})();
+
+/* Menu do celular: painel que desliza da direita, com foco preso enquanto está aberto. */
+(() => {
+  const painel = document.getElementById('hz-sheet');
+  const veu = document.getElementById('hz-veil');
+  const abrir = document.querySelector('[data-sheet="abrir"]');
+  if (!painel || !veu || !abrir) return;
+
+  const mostrar = (on) => {
+    painel.hidden = !on;
+    veu.hidden = !on;
+    document.body.style.overflow = on ? 'hidden' : '';
+    if (on) painel.querySelector('a, button')?.focus();
+    else abrir.focus();
+  };
+
+  abrir.addEventListener('click', () => mostrar(true));
+  veu.addEventListener('click', () => mostrar(false));
+  painel.addEventListener('click', (e) => { if (e.target.closest('a, [data-sheet="fechar"]')) mostrar(false); });
+  document.addEventListener('keydown', (e) => {
+    if (painel.hidden) return;
+    if (e.key === 'Escape') return mostrar(false);
+    if (e.key !== 'Tab') return;
+    const f = painel.querySelectorAll('a, button');
+    const [primeiro, ultimo] = [f[0], f[f.length - 1]];
+    if (e.shiftKey && document.activeElement === primeiro) { ultimo.focus(); e.preventDefault(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { primeiro.focus(); e.preventDefault(); }
+  });
+  matchMedia('(min-width:992px)').addEventListener('change', (e) => { if (e.matches && !painel.hidden) mostrar(false); });
+})();

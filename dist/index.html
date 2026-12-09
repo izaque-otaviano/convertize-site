@@ -20,28 +20,46 @@
     <a class="cv-logo" href="#inicio" aria-label="Convertize, página inicial">
       <img src="assets/logo/logo-principal.svg" alt="Convertize" width="150" height="34">
     </a>
-    <nav class="cv-nav" aria-label="Navegação principal">
-      <a href="#plataforma">Plataforma</a>
-      <a href="#implantacao">Implantação</a>
-      <a href="#clientes">Clientes</a>
-      <a href="#novidades">Novidades</a>
+    <nav class="hz-nm" aria-label="Navegação principal">
+      <div class="hz-nmi">
+        <button type="button" aria-expanded="false" aria-controls="nm-plataforma">Plataforma <span class="hz-chev" aria-hidden="true">⌄</span></button>
+        <div class="hz-nmp" id="nm-plataforma" hidden>
+          <a href="#plataforma"><b>Visão geral</b><span>A plataforma em uma página</span></a>
+          <a href="https://convertize.com.br/store-framework/"><b>Store Framework</b><span>A vitrine com o layout da sua marca</span></a>
+          <a href="https://convertize.com.br/intelligent-search/"><b>Busca inteligente</b><span>Busca e vitrines dentro da loja</span></a>
+          <a href="https://convertize.com.br/aplicativo/"><b>Aplicativo</b><span>A loja na mão do cliente</span></a>
+          <a href="https://convertize.com.br/omnichannel/"><b>Omnichannel</b><span>Loja física, e-commerce e WhatsApp</span></a>
+        </div>
+      </div>
+      <a class="hz-nml" href="#implantacao">Implantação</a>
+      <a class="hz-nml" href="#clientes">Clientes</a>
+      <a class="hz-nml" href="#novidades">Novidades</a>
     </nav>
     <div class="cv-actions">
-      <a class="cv-btn sm secondary" href="#contato">Falar com um especialista</a>
-      <button class="cv-burger" type="button" aria-expanded="false" aria-controls="menu-celular" aria-label="Abrir menu">
+      <a class="cv-btn primary sm hz-head-cta" href="#contato">Falar com um especialista</a>
+      <button class="cv-burger" type="button" data-sheet="abrir" aria-haspopup="dialog" aria-label="Abrir menu">
         <span class="cv-ic" style="--i:var(--ic-menu);--s:24px"></span>
       </button>
     </div>
   </div>
 </header>
 
-<div class="cv-menu" id="menu-celular">
-  <a href="#plataforma">Plataforma <span class="cv-ic" style="--i:var(--ic-chevron--right);--s:18px"></span></a>
-  <a href="#implantacao">Implantação <span class="cv-ic" style="--i:var(--ic-chevron--right);--s:18px"></span></a>
-  <a href="#clientes">Clientes <span class="cv-ic" style="--i:var(--ic-chevron--right);--s:18px"></span></a>
-  <a href="#novidades">Novidades <span class="cv-ic" style="--i:var(--ic-chevron--right);--s:18px"></span></a>
-  <a class="cv-btn" href="#contato">Falar com um especialista</a>
-</div>
+<div class="hz-veil" id="hz-veil" hidden></div>
+<aside class="hz-sheet" id="hz-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="hz-sheet-h">
+    <img src="assets/logo/logo-principal.svg" alt="Convertize" width="115" height="26">
+    <button class="hz-x" type="button" data-sheet="fechar" aria-label="Fechar menu">&times;</button>
+  </div>
+  <nav class="hz-sheet-n" aria-label="Navegação do menu">
+    <a href="#plataforma">Plataforma</a>
+    <a href="#implantacao">Implantação</a>
+    <a href="#clientes">Clientes</a>
+    <a href="#novidades">Novidades</a>
+  </nav>
+  <div class="hz-sheet-f">
+    <a class="cv-btn primary" href="#contato">Falar com um especialista</a>
+  </div>
+</aside>
 
 <div class="hz-wrap">
 <main id="conteudo">
@@ -49,11 +67,10 @@
   <!-- 2. Abertura -->
   <section id="inicio" class="cv-sheet" aria-labelledby="t-abertura">
     <div class="cv-hero rise">
-      <p class="cv-eyebrow">Plataforma de e-commerce + implantação</p>
       <h1 class="cv-h1" id="t-abertura">Seu e-commerce com a sua marca.<br>Do layout à loja no ar.</h1>
       <p class="cv-lg">Plataforma, criação do layout, integrações e implantação em um único parceiro para lançar ou migrar sua operação.</p>
       <div class="cv-actions">
-        <a class="cv-btn blue" href="#contato">Falar com um especialista</a>
+        <a class="cv-btn primary" href="#contato">Falar com um especialista</a>
         <a class="cv-btn ghost" href="#plataforma">Conhecer a plataforma</a>
       </div>
       <ul class="hz-hero-support">
