@@ -13,18 +13,18 @@
       feature: ['Conheça a plataforma', 'Da vitrine à expedição, em um só lugar.', '#plataforma'],
       groups: [
         { t: 'Experiência de compra', i: [
-          ['Loja virtual', 'Vitrine rápida com o layout da marca', C + 'store-framework/'],
-          ['Aplicativo próprio', 'Seu app nas lojas de aplicativos', C + 'aplicativo/'],
+          ['Loja virtual', '', C + 'store-framework/'],
+          ['Aplicativo próprio', '', C + 'aplicativo/'],
           ['Personalização da loja', '', '#plataforma'],
-          ['Busca e navegação', 'Resultados relevantes na busca', C + 'intelligent-search/'],
+          ['Busca e navegação', '', C + 'intelligent-search/'],
         ] },
         { t: 'Canais e operação', i: [
           ['Loja WhatsApp', 'Sua loja no navegador do WhatsApp', '#novidades'],
-          ['Omnichannel', 'Loja física, online e app juntos', C + 'omnichannel/'],
+          ['Omnichannel', '', C + 'omnichannel/'],
           ['Gestão de pedidos e expedição', '', '#plataforma'],
         ] },
         { t: 'Extensibilidade', i: [
-          ['Integrações e APIs', 'Conecte a plataforma à operação', C + 'developer-portal/'],
+          ['Integrações e APIs', '', C + 'developer-portal/'],
           ['Datastore', 'Dados, gatilhos e execuções', '#novidades'],
           ['Personalização com IA — MCP', 'Conecte uma IA ao front da loja', '#novidades'],
         ] },
