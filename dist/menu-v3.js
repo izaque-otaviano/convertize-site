@@ -362,15 +362,70 @@
   });
   indexar(['Planos', 'Gold, Platinum e Black.', C + 'planos/'], 'Planos');
 
+  /* Sem texto digitado, a busca sugere os destinos mais procurados. */
+  const sug = document.getElementById('xm-sug');
+  const SUGESTOES = ['Conheça a plataforma', 'Aplicativo próprio', 'Loja WhatsApp', 'E-commerce B2C', 'Farmácias', 'Como funciona', 'Conheça nossos clientes', 'Planos'];
+  sug.innerHTML = `<h3 class="xm-g-t">Mais procurados</h3><div class="xm-sug-l">${SUGESTOES.map((t) => INDICE.find((x) => x.t === t)).filter(Boolean)
+    .map((x) => `<a class="xm-i" href="${x.h}"><span class="xm-i-tx"><b>${esc(x.t)}</b></span></a>`).join('')}</div>`;
+
   const buscar = () => {
     const q = semAcento(campo.value.trim());
-    if (!q) { res.innerHTML = ''; info.textContent = 'Digite para buscar em soluções, segmentos e planos.'; return; }
+    sug.hidden = !!q;
+    if (!q) { res.innerHTML = ''; info.textContent = ''; return; }
     const achados = INDICE.filter((x) => q.split(/\s+/).every((p) => x.chave.includes(p)));
     info.textContent = achados.length
       ? `${achados.length} ${achados.length === 1 ? 'resultado' : 'resultados'}`
       : `Nada encontrado para “${campo.value.trim()}”. Tente outro termo ou fale com um especialista.`;
-    res.innerHTML = achados.map((x) => `<a href="${x.h}"><small>${esc(x.onde)}</small><b>${esc(x.t)}</b>${x.d ? `<span>${esc(x.d)}</span>` : ''}</a>`).join('');
+    res.innerHTML = achados.map((x) => `<a class="xm-i" href="${x.h}"><span class="xm-i-tx"><b>${esc(x.t)}</b><span>${esc(x.onde)}${x.d ? ' · ' + esc(x.d) : ''}</span></span></a>`).join('');
   };
+
+  /* Vitrine da busca: novidades em cards, o da frente com os outros atrás, troca manual. */
+  (() => {
+    const el = document.getElementById('xm-find-ed');
+    const NOVAS = [
+      { t: 'Sua loja dentro do WhatsApp.', h: '#novidades', img: 'amaara.webp', pos: 'top', cta: 'Conhecer a Loja WhatsApp' },
+      { t: 'Conecte sua IA. Transforme o front.', h: '#novidades', img: 'ia-operacao-editorial-v1.webp', cta: 'Conhecer a personalização com IA' },
+      { t: 'Datastore: dados e gatilhos.', h: '#novidades', img: 'img/09-gelo-profundo-768.jpg', cta: 'Explorar o Datastore' },
+    ];
+    let k = 0;
+    el.innerHTML = `<div class="xm-l3-head"><span>Novidades</span><span class="xm-conta" aria-live="polite"></span></div>
+      <div class="xm-ed is-multi">
+        <div class="xm-fan is-in" role="group" aria-label="Novidades">
+          ${NOVAS.map((e, i) => `<a class="xm-fc" href="${e.h}" data-i="${i}" aria-label="${esc(e.t)}" style="--d:0;--a:0"><img src="assets/${e.img}" alt=""${e.pos ? ` style="object-position:${e.pos}"` : ''} loading="lazy"></a>`).join('')}
+          <button class="xm-arr l" type="button" data-passo="-1" aria-label="Novidade anterior"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span></button>
+          <button class="xm-arr r" type="button" data-passo="1" aria-label="Próxima novidade"><span class="cv-ic" style="--i:var(--ic-chevron--right);--s:16px" aria-hidden="true"></span></button>
+        </div>
+        <div class="xm-ed-txt"><a class="xm-ed-t" href="#"></a><a class="xm-ed-l" href="#"><span></span><span class="cv-ic" style="--i:var(--ic-arrow--right);--s:16px" aria-hidden="true"></span></a></div>
+      </div>`;
+    const pinta = (trocou) => {
+      const n = NOVAS.length;
+      [...el.querySelectorAll('.xm-fc')].forEach((c, i) => {
+        let d = (i - k + n) % n;
+        if (d > n / 2) d -= n;
+        const a = Math.abs(d);
+        c.style.setProperty('--d', d);
+        c.style.setProperty('--a', a);
+        c.style.zIndex = String(20 - a);
+        c.classList.toggle('is-active', d === 0);
+        c.tabIndex = d === 0 ? 0 : -1;
+        c.setAttribute('aria-hidden', String(d !== 0));
+      });
+      const e = NOVAS[k], t = el.querySelector('.xm-ed-t'), l = el.querySelector('.xm-ed-l');
+      t.textContent = e.t;
+      l.firstElementChild.textContent = e.cta;
+      t.href = l.href = e.h;
+      el.querySelector('.xm-conta').textContent = `${k + 1} / ${n}`;
+      if (trocou) { const x = el.querySelector('.xm-ed-txt'); x.classList.remove('is-new'); void x.offsetWidth; x.classList.add('is-new'); }
+    };
+    el.addEventListener('click', (ev) => {
+      const seta = ev.target.closest('.xm-arr');
+      if (seta) { k = (k + Number(seta.dataset.passo) + NOVAS.length) % NOVAS.length; return pinta(true); }
+      const c = ev.target.closest('.xm-fc');
+      if (c && !c.classList.contains('is-active')) { ev.preventDefault(); ev.stopPropagation(); k = Number(c.dataset.i); pinta(true); }
+    }, true);
+    pinta(false);
+  })();
+
   const sairDaBusca = () => {
     if (xm.classList.contains('is-search')) xm.classList.remove('is-search');
     if (campo.value) campo.value = '';
