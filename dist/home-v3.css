@@ -256,15 +256,15 @@ body{background:var(--offwhite)}
 .xm-l3{--cw:236px;--ch:190px;--step:26px;--step-base:26px;display:flex;flex-direction:column;gap:16px;padding:20px;background:var(--brandblack);color:#fff;min-width:0}
 .xm-l3-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 4px;font:400 14px/20px var(--font-body);color:rgba(255,255,255,.75)}
 .xm-l3-head span:last-child{font-variant-numeric:tabular-nums}
-.xm-art{position:relative;display:grid;place-items:center;overflow:hidden;min-height:var(--ch)}
+.xm-art{position:relative;overflow:hidden;height:var(--ch)}
 .xm-copy{padding:0 4px;display:grid;gap:8px;justify-items:start}
 .xm-copy h2{font:400 26px/32px var(--font-accent);letter-spacing:-.02em;margin:0}
 .xm-copy p{margin:0;font:400 14px/20px var(--font-body);color:rgba(255,255,255,.75);max-width:42ch}
 .xm-copy .cv-btn{margin-top:8px}
 @keyframes xm-copy{from{opacity:0;transform:translateY(6px)}}
-.xm-stage{position:relative;width:100%;height:var(--ch)}
+.xm-stage{position:relative;width:100%;height:100%}
 .xm-stage.is-solo{--cw:100%}
-.xm-card{position:absolute;left:50%;top:0;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw) / -2);border-radius:12px;overflow:hidden;background:var(--charcoal);text-decoration:none;
+.xm-card{position:absolute;left:50%;top:0;width:var(--cw);height:100%;margin-left:calc(var(--cw) / -2);border-radius:12px;overflow:hidden;background:var(--charcoal);text-decoration:none;
   transform:translateX(calc(var(--d) * var(--step))) scale(calc(1 - var(--a) * .08));transform-origin:50% 55%;
   filter:brightness(calc(1 - var(--a) * .32));box-shadow:0 14px 34px -16px rgba(0,0,0,.6);
   transition:transform .55s var(--ease-out-long),filter .4s var(--ease),opacity .3s var(--ease);transition-delay:calc(var(--a) * 45ms)}
@@ -331,7 +331,8 @@ body{background:var(--offwhite)}
   .xm-back{display:none}
   .xm-c-t{display:none}
   .xm-gs.is-multi{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .xm-l3{--cw:244px;--ch:240px}
+  .xm-l3{--cw:250px}
+  .xm-art{flex:1 1 0;height:auto;min-height:160px}
   .xm-find{padding:8px 36px 32px;height:calc(var(--xm-h, 560px));overflow:auto}
 }
 @media(prefers-reduced-motion:reduce){.xm,.xm-panel,.xm-card,.xm-card img,.xm-copy,.xm-c{transition:none;animation:none}}
