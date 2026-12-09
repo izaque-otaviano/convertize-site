@@ -40,19 +40,15 @@
     <div class="xm-in" data-view="1">
       <div class="xm-l1">
         <p class="xm-label">Explore</p>
-        <nav class="xm-list" id="xm-l1" aria-label="Navegação principal"></nav>
-        <div class="xm-foot">
-          <span>Plataforma e implantação, do layout à loja no ar.</span>
-          <a href="#contato">Falar com um especialista</a>
-        </div>
+        <div class="xm-list" id="xm-l1" role="tablist" aria-orientation="vertical" aria-label="Menu principal"></div>
+        <a class="xm-direct" id="xm-planos" href="https://convertize.com.br/planos/">Planos<span class="cv-ic" style="--i:var(--ic-arrow--right);--s:16px" aria-hidden="true"></span></a>
       </div>
-      <div class="xm-l2">
-        <button class="xm-back" type="button" id="xm-back"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span><span id="xm-back-t">Voltar</span></button>
-        <p class="xm-label" id="xm-l2-label"></p>
-        <div class="xm-list" id="xm-l2" role="group" aria-label="Subseções"></div>
-        <div class="xm-foot"><a href="#contato">Falar com um especialista</a></div>
+      <div class="xm-l2" id="xm-l2" role="tabpanel">
+        <button class="xm-back" type="button" id="xm-back"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span>Voltar</button>
+        <div class="xm-c" id="xm-c"></div>
       </div>
-      <div class="xm-l3" id="xm-l3"></div>
+      <aside class="xm-l3" id="xm-l3" aria-label="Destaque"></aside>
+      <div class="xm-cta"><a class="cv-btn primary" href="#contato">Falar com um especialista</a></div>
     </div>
   </div>
 </div>
@@ -206,15 +202,15 @@
         <h3>Entendemos seu negócio</h3>
         <p>Objetivos, particularidades e planejamento do projeto.</p>
       </li>
-      <li>
+      <li id="etapa-layout">
         <h3>Criamos a experiência</h3>
         <p>Layout alinhado à marca e à jornada de compra.</p>
       </li>
-      <li>
+      <li id="etapa-operacao">
         <h3>Preparamos a operação</h3>
         <p>Configurações, integrações e validações.</p>
       </li>
-      <li>
+      <li id="etapa-golive">
         <h3>Colocamos sua loja no ar</h3>
         <p>Go-live com acompanhamento da equipe.</p>
       </li>

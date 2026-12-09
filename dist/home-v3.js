@@ -81,10 +81,25 @@
     botao.setAttribute('aria-expanded', String(on));
     botao.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu');
     document.getElementById('xm-panel').inert = !on;
+    if (on) xm.dispatchEvent(new CustomEvent('xm:open'));
+    if (on) { xm.setAttribute('role', 'dialog'); xm.setAttribute('aria-modal', 'true'); xm.setAttribute('aria-label', 'Menu principal'); }
+    else { xm.removeAttribute('role'); xm.removeAttribute('aria-modal'); xm.removeAttribute('aria-label'); }
   };
   botao.addEventListener('click', () => abrir(!xm.classList.contains('is-open')));
-  xm.addEventListener('click', (e) => { if (e.target.closest('.xm-panel a')) abrir(false); });
-  document.addEventListener('click', (e) => { if (!e.target.closest('#xm')) abrir(false); });
+  xm.addEventListener('click', (e) => { if (e.target.closest('.xm-panel a[href]')) abrir(false); });
+  /* composedPath: o alvo pode ter sido recriado pelo próprio menu antes de o clique chegar aqui. */
+  document.addEventListener('click', (e) => { if (!e.composedPath().includes(xm)) abrir(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && xm.classList.contains('is-open')) { abrir(false); botao.focus(); } });
+  /* Foco preso no menu enquanto ele está aberto. */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !xm.classList.contains('is-open')) return;
+    const foco = [...xm.querySelectorAll('a[href], button:not([disabled]), input, [tabindex="0"]')]
+      .filter((el) => el.tabIndex >= 0 && (el.offsetParent !== null || el === document.activeElement));
+    if (!foco.length) return;
+    const primeiro = foco[0], ultimo = foco[foco.length - 1];
+    if (!xm.contains(document.activeElement)) { primeiro.focus(); e.preventDefault(); }
+    else if (e.shiftKey && document.activeElement === primeiro) { ultimo.focus(); e.preventDefault(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { primeiro.focus(); e.preventDefault(); }
+  });
 
 })();
