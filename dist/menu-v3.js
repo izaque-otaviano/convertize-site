@@ -130,10 +130,6 @@
       el.tabIndex = d === 0 ? 0 : -1;
       el.setAttribute('aria-hidden', String(d !== 0));
     });
-    const e = lista[state.ed];
-    const copy = l3.querySelector('.xm-copy');
-    copy.innerHTML = `<h2>${esc(e.t)}</h2><p>${esc(e.d)}</p><a class="cv-btn white sm" href="${e.h}">${esc(e.cta)}</a>`;
-    if (trocou) { copy.classList.remove('is-new'); void copy.offsetWidth; copy.classList.add('is-new'); }
     const conta = l3.querySelector('.xm-conta');
     if (conta) conta.textContent = `${state.ed + 1} / ${n}`;
   };
@@ -145,12 +141,11 @@
     l3.innerHTML = `<div class="xm-l3-head"><span>Em destaque</span>${varios ? '<span class="xm-conta" aria-live="polite"></span>' : ''}</div>
       <div class="xm-art">
         <div class="xm-stage${varios ? '' : ' is-solo'}" role="group" aria-label="Em destaque">
-          ${lista.map((e, i) => `<a class="xm-card" href="${e.h}" data-i="${i}" tabindex="${i ? -1 : 0}" aria-label="${esc(e.t)}" style="--d:0;--a:0${e.pos ? ';--pos:' + e.pos : ''}"><img src="assets/${e.img}" alt="" loading="lazy"></a>`).join('')}
+          ${lista.map((e, i) => `<a class="xm-card" href="${e.h}" data-i="${i}" tabindex="${i ? -1 : 0}" aria-label="${esc(e.t)}" style="--d:0;--a:0${e.pos ? ';--pos:' + e.pos : ''}"><img src="assets/${e.img}" alt="" loading="lazy"><span class="xm-card-ov"><strong>${esc(e.t)}</strong><span class="xm-pill">${esc(e.cta)}</span></span></a>`).join('')}
         </div>
         ${varios ? `<button class="xm-arr l" type="button" data-passo="-1" aria-label="Destaque anterior"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span></button>
         <button class="xm-arr r" type="button" data-passo="1" aria-label="Próximo destaque"><span class="cv-ic" style="--i:var(--ic-chevron--right);--s:16px" aria-hidden="true"></span></button>` : ''}
-      </div>
-      <div class="xm-copy"></div>`;
+      </div>`;
     pintar(false);
     const stage = l3.querySelector('.xm-stage');
     requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('is-in')));
