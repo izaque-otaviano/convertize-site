@@ -103,3 +103,32 @@
   });
 
 })();
+
+/* Título da hero: alterna a segunda linha. Com movimento reduzido, fica "Com a sua marca.".
+   Entra de baixo e sai por cima (450 ms cada, desacelerando), fica 3 s visível; o texto só é trocado
+   quando a frase anterior já saiu, então nunca há duas frases ao mesmo tempo. */
+(() => {
+  const el = document.getElementById('hz-rot');
+  if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const FRASES = ['Com a sua marca.', 'Do layout ao go-live.'];
+  const DUR = 450, FICA = 3000, EASE = 'cubic-bezier(.22,1,.36,1)';
+  const VISIVEL = { transform: 'translateY(0)', opacity: 1 };
+  let i = 0;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  /* Ao terminar, o estado final vira estilo do elemento e a animação é descartada (não acumulam). */
+  const anima = async (de, para) => {
+    const a = el.animate([de, para], { duration: DUR, easing: EASE, fill: 'both' });
+    await a.finished;
+    a.commitStyles();
+    a.cancel();
+  };
+  (async () => {
+    for (;;) {
+      await espera(FICA);
+      await anima(VISIVEL, { transform: 'translateY(-100%)', opacity: 0 });
+      i = (i + 1) % FRASES.length;
+      el.textContent = FRASES[i];
+      await anima({ transform: 'translateY(100%)', opacity: 0 }, VISIVEL);
+    }
+  })();
+})();
