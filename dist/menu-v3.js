@@ -62,6 +62,7 @@
         ['Migração de plataforma', '', C + '#migracao'],
         ['Integrações e implantação', '', '#etapa-operacao'],
         ['Go-live e acompanhamento', '', '#etapa-golive'],
+        ['Perguntas frequentes', '', '#perguntas'],
       ] }],
       ed: [{ t: 'Sua loja, do projeto à operação.', d: 'Conheça a entrega da Convertize, do layout ao go-live.', h: '#contato', img: 'casa-affonso.webp', pos: 'top', cta: 'Conversar sobre meu projeto' }],
     },
