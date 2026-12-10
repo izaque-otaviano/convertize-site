@@ -11,7 +11,7 @@
  .rf-dashboard figcaption{font-size:10px;line-height:14px;padding:5px 8px}
 }
 .rf-clients{width:min(var(--container-site),calc(100% - 2 * var(--gutter)));margin:0 auto;border:1px solid #eeece9;border-inline-color:transparent;border-top:0;color:#252525}
-.rf-clients h2{text-align:center;font:400 14px/20px Arial,sans-serif;color:#88837e;padding:16px;margin:0;border-top:1px solid #eeece9}
+.rf-clients h2{text-align:center;font:400 14px/20px var(--font-body);color:#88837e;padding:16px;margin:0;border-top:1px solid #eeece9}
 .rf-clients ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;border-top:1px solid #eeece9}
 .rf-clients li{display:grid;place-items:center;height:138px;padding:24px;border-right:1px solid #eeece9;list-style:none}
 .rf-clients li:last-child{border-right:0}.rf-clients img{max-height:32px;max-width:100%;width:auto;filter:grayscale(1);opacity:.52}
@@ -30,7 +30,7 @@
 #inicio .cv-hero .cv-actions{width:min(100%,492px)}
 #inicio .cv-hero .cv-actions .cv-btn{height:44px;font-size:13px;border:0}
 #inicio .cv-hero .cv-actions .primary{background:#0b0b0b;color:#fff;position:relative;padding:0 48px 0 20px}
-#inicio .hero-button-arrow{position:absolute;right:5px;top:5px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#303030;color:#fff;font:400 28px/1 Arial,sans-serif;transition:background-color .2s}
+#inicio .hero-button-arrow{position:absolute;right:5px;top:5px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#303030;color:#fff;font:400 28px/1 var(--font-body);transition:background-color .2s}
 #inicio .cv-hero .cv-actions .primary:hover{background:var(--logo-orange)}
 #inicio .cv-hero .cv-actions .primary:hover .hero-button-arrow{background:rgba(0,0,0,.16)}
 #inicio .cv-hero .cv-actions .secondary{background:#f4f4f4;color:#111}
@@ -59,7 +59,7 @@
 #plataforma .hz-bene-panel { padding:0; border:0; }
 #plataforma .hz-bene-panel[hidden] { display:none; }
 #plataforma .hz-bene-panel h3 {
-  position:static; font:400 clamp(24px,3.2vw,38px)/1.15 var(--font-accent);
+  position:static; font:500 clamp(20px,2.2vw,26px)/1.2 var(--font-body); letter-spacing:-.02em;
 }
 #plataforma .hz-bene-panel p { max-width:60ch; }
 .hz-scene { border-radius:16px; padding:clamp(12px,4vw,50px); display:grid; align-items:center; min-height:clamp(260px,34vw,480px); }
@@ -85,7 +85,6 @@
 }
 #plataforma .hz-bene-panels { gap:72px; min-width:0; }
 #plataforma .hz-bene-panel { scroll-margin-top:120px; gap:12px; }
-#plataforma .hz-bene-panel h3 { font-size:clamp(24px,2.2vw,30px); }
 #plataforma .hz-scene {
   margin-top:12px; aspect-ratio:1; min-height:0; min-width:0;
   padding:clamp(12px,4vw,48px); grid-template-columns:minmax(0,1fr);
@@ -119,9 +118,8 @@
 }
 
 /* Abertura editorial e faixa contínua de marcas. */
-#inicio .cv-hero h1 { font-family:Georgia,serif; letter-spacing:-.045em; }
 #inicio .hz-hero-proof { margin:0 0 20px; font:400 14px/1.5 var(--font-body); color:var(--muted-foreground); }
-#inicio .hz-hero-proof strong { color:var(--brandblack); font-weight:600; }
+#inicio .hz-hero-proof strong { color:var(--brandblack); font-weight:500; }
 .rf-logo-window { overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
 .rf-logo-track { display:flex; width:max-content; animation:rf-logo-scroll 29s linear infinite; }
 .rf-clients .rf-logo-track ul { display:flex; flex:none; width:auto; min-width:min(1200px,calc(100vw - 32px)); border:0; }
@@ -138,11 +136,10 @@
 }
 
 /* Escala da abertura conforme a referência centralizada. */
-#inicio .cv-hero h1.hz-rot {
-  font-size:clamp(22px,7.35vw,64px);
-  font-weight:700;
-  line-height:1.15;
-}
+/* Tamanhos do brand book: 30 → 40 → 48. */
+#inicio .cv-hero h1.hz-rot { font-size:clamp(22px,7.9vw,30px); line-height:1.15; }
+@media(min-width:768px) { #inicio .cv-hero h1.hz-rot { font-size:40px; } }
+@media(min-width:992px) { #inicio .cv-hero h1.hz-rot { font-size:48px; } }
 #inicio .hz-rot-1 { font-size:1em; line-height:inherit; margin-bottom:.14em; }
 #inicio .cv-hero .cv-lg { font-size:clamp(17px,2.4vw,24px); max-width:610px; }
 #inicio .hz-hero-proof { font-size:16px; }
@@ -177,8 +174,8 @@
 .hz-trust h3 {
   margin:0 auto clamp(44px,6vw,80px);
   max-width:15ch;
-  font:400 clamp(36px,4.2vw,56px)/1.04 Georgia,serif;
-  letter-spacing:-.05em;
+  font:400 clamp(24px,2.6vw,32px)/1.1 var(--font-body);
+  letter-spacing:-.03em;
   text-wrap:balance;
 }
 .hz-trust .hz-facts {
@@ -188,7 +185,7 @@
   margin:0;
 }
 .hz-trust .hz-facts li { justify-items:center; gap:15px; }
-.hz-trust .hz-facts strong { font:400 clamp(24px,2.6vw,32px)/1.12 Georgia,serif; }
+.hz-trust .hz-facts strong { font:400 clamp(24px,2.6vw,32px)/1.12 var(--font-accent); }
 .hz-trust .hz-facts span { font-size:15px; line-height:1.45; max-width:31ch; text-wrap:balance; }
 .hz-trust-mark {
   --seal-edge:polygon(50.00% 0.85%,52.41% 1.03%,54.77% 1.54%,57.07% 2.33%,59.29% 3.31%,61.42% 4.40%,63.50% 5.50%,65.55% 6.53%,67.62% 7.46%,69.74% 8.26%,71.92% 8.99%,74.17% 9.68%,76.45% 10.42%,78.71% 11.29%,80.89% 12.36%,82.93% 13.67%,84.75% 15.25%,86.33% 17.07%,87.64% 19.11%,88.71% 21.29%,89.58% 23.55%,90.32% 25.83%,91.01% 28.08%,91.74% 30.26%,92.54% 32.38%,93.47% 34.45%,94.50% 36.50%,95.60% 38.58%,96.69% 40.71%,97.67% 42.93%,98.46% 45.23%,98.97% 47.59%,99.15% 50.00%,98.97% 52.41%,98.46% 54.77%,97.67% 57.07%,96.69% 59.29%,95.60% 61.42%,94.50% 63.50%,93.47% 65.55%,92.54% 67.62%,91.74% 69.74%,91.01% 71.92%,90.32% 74.17%,89.58% 76.45%,88.71% 78.71%,87.64% 80.89%,86.33% 82.93%,84.75% 84.75%,82.93% 86.33%,80.89% 87.64%,78.71% 88.71%,76.45% 89.58%,74.17% 90.32%,71.92% 91.01%,69.74% 91.74%,67.62% 92.54%,65.55% 93.47%,63.50% 94.50%,61.42% 95.60%,59.29% 96.69%,57.07% 97.67%,54.77% 98.46%,52.41% 98.97%,50.00% 99.15%,47.59% 98.97%,45.23% 98.46%,42.93% 97.67%,40.71% 96.69%,38.58% 95.60%,36.50% 94.50%,34.45% 93.47%,32.38% 92.54%,30.26% 91.74%,28.08% 91.01%,25.83% 90.32%,23.55% 89.58%,21.29% 88.71%,19.11% 87.64%,17.07% 86.33%,15.25% 84.75%,13.67% 82.93%,12.36% 80.89%,11.29% 78.71%,10.42% 76.45%,9.68% 74.17%,8.99% 71.92%,8.26% 69.74%,7.46% 67.62%,6.53% 65.55%,5.50% 63.50%,4.40% 61.42%,3.31% 59.29%,2.33% 57.07%,1.54% 54.77%,1.03% 52.41%,0.85% 50.00%,1.03% 47.59%,1.54% 45.23%,2.33% 42.93%,3.31% 40.71%,4.40% 38.58%,5.50% 36.50%,6.53% 34.45%,7.46% 32.38%,8.26% 30.26%,8.99% 28.08%,9.68% 25.83%,10.42% 23.55%,11.29% 21.29%,12.36% 19.11%,13.67% 17.07%,15.25% 15.25%,17.07% 13.67%,19.11% 12.36%,21.29% 11.29%,23.55% 10.42%,25.83% 9.68%,28.08% 8.99%,30.26% 8.26%,32.38% 7.46%,34.45% 6.53%,36.50% 5.50%,38.58% 4.40%,40.71% 3.31%,42.93% 2.33%,45.23% 1.54%,47.59% 1.03%);
@@ -241,7 +238,7 @@
   background:#fff;
   color:var(--brandblack);
 }
-.hz-ui-brief strong { display:block; margin-bottom:8px; font-size:14px; }
+.hz-ui-brief strong { display:block; margin-bottom:8px; font-size:14px; font-weight:500; }
 #plataforma .hz-ui-brief p { font-size:14px; line-height:1.5; }
 
 /* Rodapé da Convertize: navegação editorial e símbolo em baixo contraste. */

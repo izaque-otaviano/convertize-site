@@ -28,10 +28,10 @@
   flex-direction:column;
   justify-content:space-between;
 }
-.result-card strong { font:400 clamp(38px,4vw,46px)/1 var(--font-body); letter-spacing:-.065em; }
+.result-card strong { font:400 clamp(32px,3.6vw,40px)/1.1 var(--font-accent); letter-spacing:-.02em; }
 .result-card small { font-size:.49em; letter-spacing:0; margin-left:2px; }
-.result-card h3 { margin:8px 0 0; font:600 13px/1.35 var(--font-body); }
-.result-copy { font:400 18px/1.28 Georgia,serif; max-width:26ch; margin:22px 0 0; }
+.result-card h3 { margin:8px 0 0; font:500 13px/1.35 var(--font-body); }
+.result-copy { font:400 18px/1.5 var(--font-body); max-width:26ch; margin:22px 0 0; }
 .result-card--orange { width:clamp(218px,24vw,258px); min-height:215px; background:#f78948; }
 .result-card--blue,.result-card--rust { color:#fff; background-size:cover; background-position:center; }
 .result-card--blue { background-image:linear-gradient(155deg,#102f4be8,#14385025),url('assets/planetary/neptune.jpg'); background-color:#234d6c; }
@@ -46,4 +46,4 @@
 .result-controls [aria-current] { width:62px; }
 .result-controls [aria-current]::before { inset:11px 4px; width:auto; transform:none; }
 .result-controls [aria-current]::after { content:''; position:absolute; left:4px; right:4px; top:11px; height:6px; border-radius:6px; background:var(--brandblack); transform:scaleX(var(--result-time,0)); transform-origin:left; }
-.result-controls .result-pause { width:28px; height:28px; padding:0; border-radius:50%; color:white; background:var(--brandblack); font:600 12px/1 var(--font-body); }
+.result-controls .result-pause { width:28px; height:28px; padding:0; border-radius:50%; color:white; background:var(--brandblack); font:500 12px/1 var(--font-body); }
