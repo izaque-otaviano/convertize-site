@@ -10,6 +10,7 @@
   const MENU = [
     {
       t: 'Plataforma',
+      layout: 'platform',
       feature: ['Conheça a plataforma', 'Da vitrine à expedição.', '#plataforma'],
       groups: [
         { t: 'Experiência de compra', i: [
@@ -209,6 +210,7 @@
   const montarCentro = () => {
     const m = MENU[state.c];
     const b = corpo();
+    cEl.classList.toggle('is-platform', m.layout === 'platform');
     const abas = m.tabs ? `<div class="xm-tabs" role="tablist" aria-label="${esc(m.t)}">${m.tabs.map((t, i) =>
       `<button type="button" role="tab" id="xm-st-${i}" aria-selected="${i === state.tab}" tabindex="${i === state.tab ? 0 : -1}">${esc(t.t)}</button>`).join('')}</div>` : '';
     const dest = b.feature ? `<a class="xm-feat" href="${b.feature[2]}"><span><b>${esc(b.feature[0])}</b><span>${esc(b.feature[1])}</span></span><span class="cv-ic" style="--i:var(--ic-arrow--right);--s:18px" aria-hidden="true"></span></a>` : '';

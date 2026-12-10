@@ -1,0 +1,49 @@
+.result-showcase { padding:clamp(52px,8vw,108px) 0; scroll-margin-top:85px; }
+.result-heading { width:min(1200px, calc(100% - 2 * var(--gutter))); margin:0 auto 24px; }
+.result-heading p { color:var(--muted-foreground); font-size:13px; margin:8px 0 0; }
+.result-scroll {
+  --inset:max(var(--gutter),calc((100% - 1200px)/2));
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:var(--inset);
+  scrollbar-width:none;
+}
+.result-scroll ul {
+  display:flex;
+  align-items:flex-start;
+  width:max-content;
+  list-style:none;
+  margin:0;
+  padding:0 var(--inset);
+  gap:12px;
+}
+.result-card {
+  width:clamp(250px,30vw,338px);
+  min-height:320px;
+  padding:19px 20px;
+  border-radius:14px;
+  background:var(--tan);
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.result-card strong { font:400 clamp(38px,4vw,46px)/1 var(--font-body); letter-spacing:-.065em; }
+.result-card small { font-size:.49em; letter-spacing:0; margin-left:2px; }
+.result-card h3 { margin:8px 0 0; font:600 13px/1.35 var(--font-body); }
+.result-copy { font:400 18px/1.28 Georgia,serif; max-width:26ch; margin:22px 0 0; }
+.result-card--orange { width:clamp(218px,24vw,258px); min-height:215px; background:#f78948; }
+.result-card--blue,.result-card--rust { color:#fff; background-size:cover; background-position:center; }
+.result-card--blue { background-image:linear-gradient(155deg,#102f4be8,#14385025),url('assets/planetary/neptune.jpg'); background-color:#234d6c; }
+.result-card--rust { width:clamp(218px,24vw,258px); min-height:260px; background-image:linear-gradient(155deg,#39231feb,#432e281a),url('assets/planetary/mars.jpg'); background-color:#75442e; }
+.result-controls:not([hidden]) {
+  display:flex; align-items:center; gap:5px; width:max-content;
+  margin:20px auto 0; padding:5px 7px; border-radius:30px; background:var(--tan);
+}
+.result-controls button { cursor:pointer; border:0; background:none; color:inherit; }
+.result-controls [data-page] { width:20px; height:28px; position:relative; }
+.result-controls [data-page]::before { content:''; position:absolute; inset:11px auto; left:50%; width:6px; border-radius:6px; background:#aba8a2; transform:translateX(-50%); }
+.result-controls [aria-current] { width:62px; }
+.result-controls [aria-current]::before { inset:11px 4px; width:auto; transform:none; }
+.result-controls [aria-current]::after { content:''; position:absolute; left:4px; right:4px; top:11px; height:6px; border-radius:6px; background:var(--brandblack); transform:scaleX(var(--result-time,0)); transform-origin:left; }
+.result-controls .result-pause { width:28px; height:28px; padding:0; border-radius:50%; color:white; background:var(--brandblack); font:600 12px/1 var(--font-body); }

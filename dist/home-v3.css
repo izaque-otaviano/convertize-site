@@ -452,3 +452,21 @@ body{background:var(--offwhite)}
 .hz-rot-2{height:1.2em;overflow:hidden;line-height:1.2em;margin-top:-.07em}
 .hz-rot-t{display:block;will-change:transform,opacity}
 @media(min-width:768px){.cv-hero h1.hz-rot{font-size:clamp(40px,5.2vw,60px)}}
+
+/* Plataforma: grupos em linhas, com os destinos alinhados em duas colunas. */
+.xm-c.is-platform{gap:12px}
+.xm-c.is-platform .xm-feat{padding:10px 12px;background:rgba(37,37,37,.035)}
+.xm-c.is-platform .xm-feat:hover{background:rgba(37,37,37,.07)}
+.xm-c.is-platform .xm-feat b{font-size:16px;line-height:22px}
+.xm-c.is-platform .xm-feat span span{font-size:14px;line-height:20px}
+.xm-c.is-platform .xm-feat>.cv-ic{display:none}
+.xm-c.is-platform .xm-gs{display:grid;columns:auto;gap:10px}
+.xm-c.is-platform .xm-g{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:0 12px;margin:0;padding-top:8px;border-top:1px solid rgba(37,37,37,.1)}
+.xm-c.is-platform .xm-g-t{grid-column:1/-1;margin:0 0 4px;font-size:14px;line-height:20px;font-weight:500;color:rgba(37,37,37,.65)}
+.xm-c.is-platform .xm-i{padding:4px 12px}
+.xm-c.is-platform .xm-i b{font-size:14px;line-height:20px}
+.xm-c.is-platform .xm-i-tx span{margin-top:2px;font-size:14px;line-height:19px}
+@media(min-width:640px){
+  .xm-c.is-platform .xm-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xm-c.is-platform .xm-i-tx>span{display:none}
+}

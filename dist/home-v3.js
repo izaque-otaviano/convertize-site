@@ -15,41 +15,6 @@
   addEventListener('resize', fit);
 })();
 
-/* Benefícios: no desktop a lista troca a demonstração; no celular os três blocos ficam abertos. */
-(() => {
-  const list = document.querySelector('.hz-bene-list');
-  if (!list) return;
-  const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
-  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-  const wide = matchMedia('(min-width:900px)');
-
-  const select = (tab) => {
-    tabs.forEach((t, i) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      if (panels[i]) panels[i].hidden = wide.matches ? !on : false;
-    });
-  };
-
-  const apply = () => select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', (e) => {
-      const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-      if (!step) return;
-      e.preventDefault();
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      next.focus();
-      select(next);
-    });
-  });
-
-  wide.addEventListener('change', apply);
-  apply();
-})();
-
 /* Chamadas específicas preenchem o interesse correspondente no formulário. */
 (() => {
   const campo = document.getElementById('f-interesse');
