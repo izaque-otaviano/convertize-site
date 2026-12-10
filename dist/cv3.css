@@ -37,12 +37,12 @@ a{color:inherit}
 .cv-skip{position:absolute;left:-9999px}.cv-skip:focus{left:16px;top:16px;z-index:100;background:#fff;padding:8px 16px}
 
 /* tipo */
-.cv-h1{font:400 clamp(30px,4.4vw,48px)/1.05 var(--font-accent);letter-spacing:-.02em;text-wrap:balance}
-.cv-hserif{font:400 clamp(26px,3.6vw,40px)/1.1 var(--font-accent);letter-spacing:-.02em;text-wrap:balance}
-.cv-h2{font:400 clamp(28px,3.2vw,36px)/1.1 var(--font-body);letter-spacing:-.03em;text-wrap:balance}
-.cv-h3{font:400 clamp(24px,2.8vw,32px)/1.1 var(--font-body);letter-spacing:-.03em}
-.cv-h4{font:500 26px/1.2 var(--font-body);letter-spacing:-.02em}
-.cv-h5{font:500 20px/1.25 var(--font-body);letter-spacing:-.02em}
+.cv-h1{font:400 clamp(30px,4.4vw,48px)/1.05 var(--font-accent);letter-spacing:0;text-wrap:balance}
+.cv-hserif{font:400 clamp(26px,3.6vw,40px)/1.1 var(--font-accent);letter-spacing:0;text-wrap:balance}
+.cv-h2{font:400 clamp(28px,3.2vw,36px)/1.1 var(--font-body);letter-spacing:0;text-wrap:balance}
+.cv-h3{font:400 clamp(24px,2.8vw,32px)/1.1 var(--font-body);letter-spacing:0}
+.cv-h4{font:500 26px/1.2 var(--font-body);letter-spacing:0}
+.cv-h5{font:500 20px/1.25 var(--font-body);letter-spacing:0}
 .cv-h6{font:500 18px/1.2 var(--font-body)}
 .cv-lg{font:400 clamp(16px,1.4vw,18px)/1.5 var(--font-body);text-wrap:pretty}
 .cv-sm{font-size:14px;line-height:20px}
@@ -136,7 +136,7 @@ textarea.cv-input{height:auto;min-height:120px;padding:14px 24px;border-radius:2
 .cv-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:var(--rule)}
 .cv-stats>div{padding:24px 20px;border-bottom:var(--rule)}
 .cv-stats>div:nth-child(odd){border-right:var(--rule)}
-.cv-stats b{display:block;font:400 40px/1.1 var(--font-accent);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cv-stats b{display:block;font:400 40px/1.1 var(--font-accent);letter-spacing:0;font-variant-numeric:tabular-nums}
 .cv-stats span{font-size:14px;line-height:20px;color:var(--muted-foreground)}
 @media(min-width:768px){.cv-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.cv-stats>div{padding:24px 36px;border-right:var(--rule);border-bottom:0}.cv-stats>div:last-child{border-right:0}}
 
@@ -158,7 +158,7 @@ textarea.cv-input{height:auto;min-height:120px;padding:14px 24px;border-radius:2
 
 /* depoimento */
 .cv-quote{display:grid;gap:24px;padding:var(--cell-padding)}
-.cv-quote blockquote{font:400 clamp(22px,2.6vw,32px)/1.15 var(--font-accent);letter-spacing:-.02em;max-width:26ch}
+.cv-quote blockquote{font:400 clamp(22px,2.6vw,32px)/1.15 var(--font-accent);letter-spacing:0;max-width:26ch}
 .cv-quote figcaption{font-size:13px;line-height:18px;color:var(--muted-foreground)}
 .cv-quote figcaption b{display:block;color:var(--brandblack);font-weight:500}
 

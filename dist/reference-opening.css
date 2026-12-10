@@ -59,7 +59,7 @@
 #plataforma .hz-bene-panel { padding:0; border:0; }
 #plataforma .hz-bene-panel[hidden] { display:none; }
 #plataforma .hz-bene-panel h3 {
-  position:static; font:500 clamp(20px,2.2vw,26px)/1.2 var(--font-body); letter-spacing:-.02em;
+  position:static; font:500 clamp(20px,2.2vw,26px)/1.2 var(--font-body); letter-spacing:0;
 }
 #plataforma .hz-bene-panel p { max-width:60ch; }
 .hz-scene { border-radius:16px; padding:clamp(12px,4vw,50px); display:grid; align-items:center; min-height:clamp(260px,34vw,480px); }

@@ -28,7 +28,7 @@
   flex-direction:column;
   justify-content:space-between;
 }
-.result-card strong { font:400 clamp(32px,3.6vw,40px)/1.1 var(--font-accent); letter-spacing:-.02em; }
+.result-card strong { font:400 clamp(32px,3.6vw,40px)/1.1 var(--font-accent); letter-spacing:0; }
 .result-card small { font-size:.49em; letter-spacing:0; margin-left:2px; }
 .result-card h3 { margin:8px 0 0; font:500 13px/1.35 var(--font-body); }
 .result-copy { font:400 18px/1.5 var(--font-body); max-width:26ch; margin:22px 0 0; }
