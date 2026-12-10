@@ -580,12 +580,12 @@ body{background:var(--offwhite)}
 
 /* ---------- implantação: objetos isométricos que se montam com a linha ---------- */
 .hz-iso{order:-1;width:122px;height:auto;margin:2px 0 8px -6px;color:var(--brandblack);overflow:visible}
-.hz-iso :is(path,circle){stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.hz-iso :is(path,circle,ellipse){stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .hz-iso .ft{fill:var(--tan)}
 .hz-iso .fw{fill:var(--offwhite)}
 .hz-iso .fs{fill:currentColor;stroke:none}
 .hz-iso .dash{stroke-dasharray:3 4}
-.hz-iso .dim :is(path,circle),.hz-iso path.dim{stroke-opacity:.4}
+.hz-iso .sh{stroke-opacity:.3}
 /* cada peça entra no lugar quando a etapa acende: base, objeto e detalhe */
 .hz-steps.hz-live .hz-iso :is(.ia,.ib,.ic){opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease-out-long),transform .55s var(--ease-out-long)}
 .hz-steps.hz-live .hz-iso .ib{transition-delay:.12s}
