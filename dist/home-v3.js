@@ -120,7 +120,7 @@
     raf = 0;
     const r = ol.getBoundingClientRect();
     const vh = innerHeight;
-    const p = Math.min(1, Math.max(0, (vh * .82 - r.top) / (r.height + vh * .45)));
+    const p = Math.min(1, Math.max(0, (vh * .88 - r.top) / (r.height + vh * .18)));
     const t = p * lis.length;
     lis.forEach((li, i) => {
       fills[i].style.transform = 'scaleX(' + Math.min(1, Math.max(0, t - i)).toFixed(4) + ')';
