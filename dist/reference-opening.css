@@ -175,7 +175,7 @@
   margin:0 auto clamp(44px,6vw,80px);
   max-width:15ch;
   font:400 clamp(24px,2.6vw,32px)/1.1 var(--font-body);
-  letter-spacing:-.03em;
+  letter-spacing:0;
   text-wrap:balance;
 }
 .hz-trust .hz-facts {
