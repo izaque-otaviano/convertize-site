@@ -434,8 +434,8 @@ body{background:var(--offwhite)}
 
 /* 9. Integrações e infraestrutura */
 .hz-int h3{margin-bottom:12px}
-.hz-int ul{list-style:none;display:grid;gap:6px;font-size:14px;line-height:20px;color:var(--muted-foreground)}
-.hz-facts{list-style:none}
+.hz-int ul{list-style:none;padding:0;display:grid;gap:6px;font-size:14px;line-height:20px;color:var(--muted-foreground)}
+.hz-facts{list-style:none;padding:0}
 .hz-facts li{display:grid;gap:6px;align-content:start}
 .hz-facts strong{font:400 26px/1.15 var(--font-accent);letter-spacing:-.02em}
 .hz-facts span{font-size:14px;line-height:20px;color:var(--muted-foreground);max-width:30ch}
