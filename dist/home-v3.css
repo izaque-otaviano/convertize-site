@@ -432,9 +432,13 @@ body{background:var(--offwhite)}
 .cv-hero{padding-top:40px}
 @media(min-width:768px){.cv-hero{padding-top:64px}}
 
-/* 9. Integrações e infraestrutura */
-.hz-int h3{margin-bottom:12px}
-.hz-int ul{list-style:none;padding:0;display:grid;gap:6px;font-size:14px;line-height:20px;color:var(--muted-foreground)}
+/* 9. Integrações e infraestrutura: cada conexão vira uma pílula */
+.hz-int h3{margin-bottom:14px}
+.hz-int ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-content:start;font-size:13px;line-height:1.2;color:var(--brandblack)}
+.hz-int li{display:inline-flex;align-items:center;min-height:34px;padding:7px 14px;border:1px solid var(--input);border-radius:9999px;background:var(--white)}
+.hz-int li.hz-int-ask{padding:0;border-style:dashed;border-color:var(--brandblack)}
+.hz-int li.hz-int-ask a{display:inline-flex;align-items:center;min-height:32px;padding:7px 14px;border-radius:inherit;color:inherit;text-decoration:none;transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+.hz-int li.hz-int-ask a:hover,.hz-int li.hz-int-ask a:focus-visible{background:var(--brandblack);color:#fff}
 .hz-facts{list-style:none;padding:0}
 .hz-facts li{display:grid;gap:6px;align-content:start}
 .hz-facts strong{font:400 26px/1.15 var(--font-accent);letter-spacing:0}
@@ -442,6 +446,7 @@ body{background:var(--offwhite)}
 
 /* 7. Depoimento */
 .hz-demo-tall{height:380px}
+#depoimento .cv-quote blockquote::before{content:"\201C";display:block;height:.42em;font:400 84px/.9 var(--font-accent);color:var(--input);margin:0 0 20px -5px}
 
 /* ---------- título da hero: linha fixa + linha alternada ----------
    Uma frase por vez na segunda linha, num recorte de altura fixa: entra de baixo, fica ~3s,
@@ -469,4 +474,106 @@ body{background:var(--offwhite)}
 @media(min-width:640px){
   .xm-c.is-platform .xm-g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .xm-c.is-platform .xm-i-tx>span{display:none}
+}
+
+/* ============================================================
+   Seções finalizadas em 10/12 · um movimento por seção, sempre
+   respondendo ao visitante (scroll, hover ou chegada à tela).
+   Curva assinatura: var(--ease-out-long). Nada de fade por seção.
+   ============================================================ */
+
+/* ---------- implantação: a linha do projeto é "tintada" no scroll ---------- */
+.hz-steps li{position:relative}
+.hz-steps .hz-seg{position:absolute;top:-1px;left:0;right:0;height:2px;overflow:hidden}
+.hz-steps .hz-seg i{display:block;height:100%;background:var(--brandblack);transform:scaleX(0);transform-origin:left;transition:transform .14s linear}
+.hz-steps .hz-node{position:absolute;top:-5px;left:20px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--brandblack);background:var(--offwhite);transition:background-color .35s var(--ease)}
+@media(min-width:768px){.hz-steps .hz-node{left:36px}}
+.hz-steps li.is-on .hz-node{background:var(--brandblack)}
+.hz-steps.hz-live h3{color:var(--muted-foreground);transition:color .45s var(--ease)}
+.hz-steps.hz-live li::before{color:var(--muted-foreground);border-bottom-color:var(--input);transition:color .45s var(--ease),border-color .45s var(--ease)}
+.hz-steps.hz-live li.is-on h3{color:var(--brandblack)}
+.hz-steps.hz-live li.is-on::before{color:var(--brandblack);border-bottom-color:var(--brandblack)}
+.hz-steps li.is-done .hz-node::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--brandblack);opacity:0;animation:hz-ping .9s var(--ease-out-long) .1s}
+@keyframes hz-ping{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(1.2)}}
+.hz-steps-note{display:flex;align-items:center;gap:12px;margin:0;padding:18px 20px 0;font-size:13px;color:var(--muted-foreground)}
+.hz-steps-note::before{content:"";flex:none;width:22px;height:2px;background:var(--brandblack)}
+@media(min-width:768px){.hz-steps-note{padding:18px 36px 0}}
+
+/* ---------- caso: percorrer a loja de verdade ---------- */
+.hz-case-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.hz-case-tags span{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:9999px;background:var(--tan);font:400 12px/1 var(--font-body);color:var(--brandblack)}
+.hz-case-media{position:relative}
+.hz-case-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:none;padding:7px 14px;border-radius:9999px;background:color-mix(in srgb,var(--brandblack) 82%,transparent);color:#fff;font:400 12px/1 var(--font-body);white-space:nowrap;opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .hz-case-hint{display:block}
+  .hz-case-media:hover .hz-case-hint{opacity:1;transition-delay:.2s}
+  .hz-case-media:hover .hz-case-hint{animation:hz-hint-out .4s var(--ease) 2.4s forwards}
+  @keyframes hz-hint-out{to{opacity:0}}
+}
+
+/* rolagem lenta das lojas publicadas ao passar o mouse */
+.hz-pan{--crop:340px}
+.hz-demo-tall.hz-pan{--crop:380px}
+@media(min-width:900px){.hz-case-media .hz-pan{--crop:520px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .hz-pan{cursor:ns-resize}
+  .hz-pan img{transition:transform 1.2s var(--ease-out-long)}
+  .hz-pan:hover img{transform:translateY(calc(var(--crop) - 100%));transition:transform var(--pan-t,13s) linear}
+}
+
+/* ---------- novidades: a loja acontecendo no WhatsApp ---------- */
+.hz-chat{max-width:400px;border-radius:14px;background:#fff;box-shadow:0 18px 40px -24px rgba(37,37,37,.45);overflow:hidden}
+.hz-chat-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);font:500 12px/1.3 var(--font-body);color:var(--brandblack)}
+.hz-chat-bar>span{color:var(--muted-foreground);font-weight:400}
+.hz-chat-bar em{margin-left:auto;font:400 10px/1 var(--font-body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
+.hz-chat-dot{width:8px;height:8px;border-radius:50%;background:#4fae7d}
+.hz-chat-body{display:grid;gap:8px;padding:14px;background:#faf9f6}
+.hz-msg{margin:0;max-width:86%;padding:9px 12px;border-radius:12px;font:400 13px/18px var(--font-body);color:var(--brandblack)}
+.hz-msg.in{justify-self:start;border-bottom-left-radius:4px;background:#fff;border:1px solid var(--border)}
+.hz-msg.out{justify-self:end;border-bottom-right-radius:4px;background:#e2f0e9}
+.hz-slot{display:grid}
+.hz-slot>*{grid-area:1/1}
+.hz-msg.card{display:flex;gap:10px;align-items:center;padding:10px}
+.hz-thumb{flex:none;width:42px;height:42px;border-radius:9px;background:linear-gradient(135deg,var(--support-caramel),#ecdfc9)}
+.hz-card-tx b{display:block;font:500 13px/17px var(--font-body)}
+.hz-card-tx span{font:400 12px/16px var(--font-body);text-decoration:underline;text-underline-offset:2px;color:rgba(37,37,37,.72)}
+.hz-msg.typing{display:none;align-items:center;gap:4px;height:36px;width:58px;justify-content:center}
+.hz-msg.typing i{width:5px;height:5px;border-radius:50%;background:rgba(37,37,37,.45);animation:hz-tdot 1s linear infinite}
+.hz-msg.typing i:nth-child(2){animation-delay:.15s}
+.hz-msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes hz-tdot{30%{transform:translateY(-3px)}60%{transform:none}}
+/* a conversa acontece uma vez, quando o cartão chega à tela */
+.hz-chat.hz-prep :is(.hz-m1,.card,.hz-m3){opacity:0}
+.hz-chat.is-live .hz-m1{animation:hz-pop .34s var(--ease-out-long) .2s both}
+.hz-chat.is-live .typing{display:inline-flex;animation:hz-typing-io 1.35s linear .85s both}
+.hz-chat.is-live .card{animation:hz-pop .4s cubic-bezier(.3,1.3,.5,1) 2.2s both}
+.hz-chat.is-live .hz-m3{animation:hz-pop .34s var(--ease-out-long) 3.1s both}
+@keyframes hz-pop{0%{opacity:0;transform:translateY(8px) scale(.94)}70%{transform:translateY(-1px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes hz-typing-io{0%,6%{opacity:0}14%,86%{opacity:1}100%{opacity:0;visibility:hidden}}
+.hz-msg.in{transform-origin:0 100%}
+.hz-msg.out{transform-origin:100% 100%}
+
+/* ---------- novidades: terminal do MCP digitando ---------- */
+.hz-term{border:1px solid rgba(255,255,255,.16);border-radius:10px;background:#14120f;overflow:hidden}
+.hz-term-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.09);font:400 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(255,255,255,.5)}
+.hz-term-bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}
+.hz-term-bar span{margin-left:6px}
+.hz-term-body{display:grid;gap:7px;align-content:start;min-height:96px;padding:14px;font:400 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.hz-term-ln{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hz-term-ln.is-dim{color:rgba(255,255,255,.45)}
+.hz-term-ln.is-cmd{color:#fff}
+.hz-term-ln.is-ok{color:var(--support-lime);transition:opacity .3s var(--ease)}
+.hz-caret{display:inline-block;width:7px;height:14px;margin-left:3px;background:rgba(255,255,255,.75);vertical-align:-2px;animation:hz-caret 1.1s steps(1) infinite}
+@keyframes hz-caret{50%{opacity:0}}
+
+/* ---------- contato: o formulário responde ---------- */
+.hz-form :is(.cv-input,.hz-select):focus-visible{outline:2px solid var(--heroblue);outline-offset:2px}
+.hz-select[aria-invalid="true"]{border-color:var(--destructive)}
+.hz-nope{animation:hz-nope .32s var(--ease)}
+@keyframes hz-nope{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+#f-status{max-width:44ch}
+
+@media(prefers-reduced-motion:reduce){
+  .hz-steps .hz-seg i{transform:none}
+  .hz-caret,.hz-msg.typing i,.hz-nope{animation:none}
 }

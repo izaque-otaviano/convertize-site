@@ -8,9 +8,9 @@
 <link rel="icon" href="assets/convertize-logo.svg">
 <link rel="stylesheet" href="cv3.css?v=1796932730">
 <link rel="stylesheet" href="console-mock.css?v=1796844944">
-<link rel="stylesheet" href="home-v3.css?v=1796932730">
+<link rel="stylesheet" href="home-v3.css?v=1796935208">
 <script defer src="cv3.js?v=1796844944"></script>
-<script defer src="home-v3.js?v=1796904710"></script>
+<script defer src="home-v3.js?v=1796935208"></script>
 <script defer src="menu-v3.js?v=1796908001"></script>
 <link rel="stylesheet" href="planetary-fields.css?v=1">
 <link rel="stylesheet" href="reference-opening.css?v=1796932730">
@@ -194,7 +194,8 @@
         <p>Go-live com acompanhamento da equipe.</p>
       </li>
     </ol>
-    <div class="hz-bene-foot" style="border-top:var(--rule);padding-top:32px">
+    <p class="hz-steps-note">Em média, 90 dias do contrato ao go-live.</p>
+    <div class="hz-bene-foot" style="border-top:var(--rule);padding-top:32px;margin-top:24px">
       <a class="cv-btn secondary" href="#contato">Conversar sobre meu projeto</a>
     </div>
   </section>
@@ -203,29 +204,31 @@
   <section class="cv-sheet cv-section" id="caso" aria-labelledby="t-caso">
     <div class="cv-head left">
       <p class="cv-eyebrow">Projeto entregue</p>
-      <h2 class="cv-h5" id="t-caso">Uma loja no ar, do layout às integrações</h2>
+      <h2 class="cv-h3" id="t-caso">Uma loja no ar, do layout às integrações</h2>
     </div>
     <div class="hz-case">
       <figure class="hz-case-media">
-        <div class="hz-store-crop">
+        <div class="hz-store-crop hz-pan">
           <img src="assets/casa-affonso.webp" alt="Loja da Casa Affonso publicada com a Convertize." loading="lazy" width="1348" height="5333">
         </div>
+        <figcaption class="hz-case-hint" aria-hidden="true">Passe o mouse para percorrer a loja</figcaption>
       </figure>
       <div class="hz-case-body">
         <h3>Casa Affonso</h3>
+        <p class="hz-case-tags"><span>Casa e mesa posta</span><span>Loja no ar</span><span>Projeto completo</span></p>
         <dl class="hz-dl">
-          <dt>Desafio</dt>
-          <dd><span class="hz-pending">Conteúdo pendente de aprovação do cliente</span></dd>
+          <dt>Layout</dt>
+          <dd>Vitrine e páginas sob medida, com a identidade da Casa Affonso: coleções, marcas e curadoria em primeiro plano.</dd>
+        </dl>
+        <dl class="hz-dl">
+          <dt>Loja</dt>
+          <dd>Catálogo completo, lista de casamento e atendimento pelo WhatsApp na mesma operação.</dd>
         </dl>
         <dl class="hz-dl">
           <dt>Entrega da Convertize</dt>
-          <dd><span class="hz-pending">Conteúdo pendente de aprovação do cliente</span></dd>
+          <dd>Plataforma, layout, integrações de pagamento e entrega e o go-live, conduzidos pelo nosso time na mesma contratação.</dd>
         </dl>
-        <dl class="hz-dl">
-          <dt>Resultado ou depoimento</dt>
-          <dd><span class="hz-pending">Conteúdo pendente de aprovação do cliente</span></dd>
-        </dl>
-        <p class="hz-note" style="margin-top:20px">O link para o projeto entra aqui quando o material estiver aprovado.</p>
+        <p class="hz-note" style="margin-top:20px">Números e depoimento do cliente entram aqui após a aprovação.</p>
       </div>
     </div>
   </section>
@@ -234,7 +237,7 @@
   <section class="cv-sheet cv-section" id="depoimento" aria-labelledby="t-depoimento">
     <div class="cv-head left">
       <p class="cv-eyebrow">Depoimento</p>
-      <h2 class="cv-h5" id="t-depoimento">Quem já passou pelo projeto</h2>
+      <h2 class="cv-h3" id="t-depoimento">Quem já passou pelo projeto</h2>
     </div>
     <div class="cv-cells c2">
       <figure class="cv-quote">
@@ -243,7 +246,7 @@
       </figure>
       <figure class="hz-demo">
         <div class="hz-demo-bar"><span class="hz-dot"></span><b>Loja publicada</b><span>Amaara</span></div>
-        <div class="hz-demo-crop hz-demo-tall">
+        <div class="hz-demo-crop hz-demo-tall hz-pan">
           <img src="assets/amaara.webp" alt="Vitrine da loja Amaara publicada com a Convertize." loading="lazy" width="1348" height="5847">
         </div>
       </figure>
@@ -294,13 +297,31 @@
         <p class="cv-eyebrow">Loja WhatsApp</p>
         <h3 id="t-whats">Sua loja dentro do WhatsApp.</h3>
         <p>Uma versão simplificada do e-commerce, aberta no navegador interno do aplicativo.</p>
+        <div class="hz-chat" aria-hidden="true">
+          <div class="hz-chat-bar"><span class="hz-chat-dot"></span><b>Sua loja</b><span>no WhatsApp</span><em>demonstração</em></div>
+          <div class="hz-chat-body">
+            <p class="hz-msg in hz-m1">Oi! Tem kit de presente que chega até sexta?</p>
+            <div class="hz-slot">
+              <p class="hz-msg out typing"><i></i><i></i><i></i></p>
+              <p class="hz-msg out card"><span class="hz-thumb"></span><span class="hz-card-tx"><b>Kits presenteáveis</b><span>Abrir na loja ›</span></span></p>
+            </div>
+            <p class="hz-msg in hz-m3">Perfeito, pedido feito ✓</p>
+          </div>
+        </div>
         <a class="cv-lnk" href="#contato" data-interesse="whatsapp">Conhecer a Loja WhatsApp</a>
       </article>
       <article class="hz-news-b" aria-labelledby="t-ia">
         <p class="cv-eyebrow" style="color:rgba(255,255,255,.55)">Personalização com IA</p>
         <h3 id="t-ia">Conecte sua IA. Transforme o front.</h3>
         <p>Use o MCP da Convertize para conectar uma IA de sua escolha e alterar o front da loja.</p>
-        <p class="hz-code">mcp: convertize · escopo: front da loja</p>
+        <div class="hz-term" aria-hidden="true">
+          <div class="hz-term-bar"><i></i><i></i><i></i><span>mcp · convertize · front da loja</span></div>
+          <div class="hz-term-body">
+            <span class="hz-term-ln is-dim">conectado · escopo: front da loja</span>
+            <span class="hz-term-ln is-cmd"><span id="hz-type">&gt; destacar a coleção de verão na home</span><span class="hz-caret"></span></span>
+            <span class="hz-term-ln is-ok" id="hz-res">✓ vitrine da home atualizada</span>
+          </div>
+        </div>
         <a class="cv-lnk" href="#contato" data-interesse="ia">Conhecer a personalização com IA</a>
       </article>
       <div class="hz-news-c">
@@ -321,7 +342,7 @@
     <div class="cv-cells c4 hz-int">
       <div><h3 class="cv-h6">Pagamentos</h3><ul><li>PIX</li><li>Visa</li><li>Mastercard</li><li>Mercado Pago</li><li>PagSeguro</li></ul></div>
       <div><h3 class="cv-h6">Entrega</h3><ul><li>Correios</li><li>Jadlog</li><li>Melhor Envio</li></ul></div>
-      <div><h3 class="cv-h6">Gestão</h3><ul><li>Bling</li><li>Tiny</li></ul></div>
+      <div><h3 class="cv-h6">Gestão</h3><ul><li>Bling</li><li>Tiny</li><li class="hz-int-ask"><a href="#perguntas">E o meu ERP?</a></li></ul></div>
       <div><h3 class="cv-h6">Marketing</h3><ul><li>Google</li><li>Meta</li></ul></div>
     </div>
     <section class="hz-trust" aria-labelledby="t-infra">
@@ -386,7 +407,7 @@
         </p>
         <div class="hz-form-actions">
           <button class="cv-btn primary" type="submit">Falar com um especialista</button>
-          <span class="hz-note">Protótipo: os campos não são enviados a nenhum destino.</span>
+          <span class="hz-note" id="f-status" aria-live="polite">Protótipo: os campos não são enviados a nenhum destino.</span>
         </div>
       </form>
     </div>

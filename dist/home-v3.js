@@ -97,3 +97,128 @@
     }
   })();
 })();
+
+/* Implantação: a linha do projeto é tintada conforme a página avança. */
+(() => {
+  const ol = document.querySelector('#implantacao .hz-steps');
+  if (!ol || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lis = Array.from(ol.children);
+  const fills = lis.map((li) => {
+    const seg = document.createElement('span');
+    seg.className = 'hz-seg';
+    seg.setAttribute('aria-hidden', 'true');
+    seg.innerHTML = '<i></i>';
+    const node = document.createElement('span');
+    node.className = 'hz-node';
+    node.setAttribute('aria-hidden', 'true');
+    li.prepend(seg, node);
+    return seg.firstChild;
+  });
+  ol.classList.add('hz-live');
+  let visivel = false, raf = 0;
+  const pintar = () => {
+    raf = 0;
+    const r = ol.getBoundingClientRect();
+    const vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * .82 - r.top) / (r.height + vh * .45)));
+    const t = p * lis.length;
+    lis.forEach((li, i) => {
+      fills[i].style.transform = 'scaleX(' + Math.min(1, Math.max(0, t - i)).toFixed(4) + ')';
+      li.classList.toggle('is-on', t >= i + .12);
+    });
+    lis[lis.length - 1].classList.toggle('is-done', p > .995);
+  };
+  const aoRolar = () => { if (visivel && !raf) raf = requestAnimationFrame(pintar); };
+  new IntersectionObserver((es) => {
+    visivel = es[0].isIntersecting;
+    if (visivel) aoRolar();
+  }, { rootMargin: '25% 0px' }).observe(ol);
+  addEventListener('scroll', aoRolar, { passive: true });
+  addEventListener('resize', aoRolar);
+  pintar();
+})();
+
+/* Loja WhatsApp: a conversa acontece uma vez, quando chega à tela. */
+(() => {
+  const chat = document.querySelector('.hz-chat');
+  if (!chat || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  chat.classList.add('hz-prep');
+  new IntersectionObserver((es, io) => {
+    if (!es[0].isIntersecting || es[0].intersectionRatio < .55) return;
+    io.disconnect();
+    chat.classList.remove('hz-prep');
+    chat.classList.add('is-live');
+  }, { threshold: [.55] }).observe(chat);
+})();
+
+/* MCP: o terminal digita um pedido por vez, só enquanto está à vista. */
+(() => {
+  const tipo = document.getElementById('hz-type');
+  const res = document.getElementById('hz-res');
+  if (!tipo || !res || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const pares = [
+    ['> destacar a coleção de verão na home', '✓ vitrine da home atualizada'],
+    ['> trocar o banner pela campanha de dezembro', '✓ banner publicado'],
+    ['> criar landing page para a oferta do dia', '✓ página no ar']
+  ];
+  let vivo = false, k = 0, timer = 0;
+  const depois = (ms, fn) => { timer = setTimeout(fn, ms); };
+  const ciclo = () => {
+    if (!vivo) return;
+    const [cmd, ok] = pares[k % pares.length];
+    k += 1;
+    res.style.opacity = '0';
+    tipo.textContent = '';
+    let i = 0;
+    const tecla = () => {
+      if (!vivo) return;
+      i += 1;
+      tipo.textContent = cmd.slice(0, i);
+      if (i < cmd.length) depois(16 + Math.random() * 42, tecla);
+      else depois(420, () => { res.textContent = ok; res.style.opacity = '1'; depois(2400, ciclo); });
+    };
+    depois(320, tecla);
+  };
+  new IntersectionObserver((es) => {
+    const v = es[0].isIntersecting;
+    if (v && !vivo) { vivo = true; ciclo(); }
+    else if (!v && vivo) { vivo = false; clearTimeout(timer); }
+  }, { threshold: .3 }).observe(res.closest('.hz-term'));
+})();
+
+/* Contato: máscara do WhatsApp e validação sem envio. */
+(() => {
+  const form = document.getElementById('form-contato');
+  if (!form) return;
+  const tel = document.getElementById('f-whats');
+  if (tel) tel.addEventListener('input', () => {
+    const d = tel.value.replace(/\D/g, '').slice(0, 11);
+    const corte = d.length > 10 ? 7 : 6;
+    tel.value = d.length > 7 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, corte) + '-' + d.slice(corte)
+      : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2)
+      : d;
+  });
+  const status = document.getElementById('f-status');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let primeiro = null;
+    form.querySelectorAll('.cv-input').forEach((el) => {
+      const ok = el.checkValidity();
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok && !primeiro) primeiro = el;
+    });
+    if (primeiro) {
+      primeiro.focus();
+      if (status) status.textContent = 'Confira os campos destacados antes de continuar.';
+      const b = form.querySelector('[type="submit"]');
+      b.classList.remove('hz-nope');
+      void b.offsetWidth;
+      b.classList.add('hz-nope');
+    } else if (status) {
+      status.innerHTML = 'Tudo certo com os dados. O envio entra no ar junto com o site — por enquanto, <a class="cv-lnk" href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener">fale agora no WhatsApp</a>.';
+    }
+  });
+  form.querySelectorAll('.cv-input').forEach((el) => {
+    el.addEventListener('input', () => el.removeAttribute('aria-invalid'));
+  });
+})();
