@@ -356,3 +356,52 @@
       () => { clearTimeout(loop); timers.forEach(clearTimeout); });
   })();
 })();
+
+/* Modelos atendidos: os cartões trocam o conteúdo abaixo (clique e hover no desktop). */
+(() => {
+  const sec = document.getElementById('modelos');
+  if (!sec) return;
+  const tabs = [...sec.querySelectorAll('.hz-seg-tab')];
+  const titleEl = document.getElementById('hz-seg-title');
+  const btnEl = document.getElementById('hz-seg-btn');
+  const featsEl = document.getElementById('hz-seg-feats');
+  const DATA = {
+    b2c: { t: 'Venda direto ao consumidor, com a sua marca.', b: 'Falar sobre B2C', i: 'b2c',
+      f: [['A experiência da sua marca', 'Vitrine, páginas de produto e aplicativo com o seu layout, feitos para o cliente final comprar rápido.'],
+          ['Campanhas no seu controle', 'Depois do go-live, você troca banners, cria landing pages e promoções sem depender de ninguém.']] },
+    b2b: { t: 'Atenda outras empresas, com regras próprias.', b: 'Falar sobre B2B', i: 'b2b',
+      f: [['Catálogo e preços por cliente', 'Tabelas, condições e pedidos pensados para a venda entre empresas.'],
+          ['Compra que se repete', 'Recompra, listas e fluxos de pedido para o comprador B2B.']] },
+    omni: { t: 'Uma operação, todos os canais.', b: 'Falar sobre Omnichannel', i: 'omnichannel',
+      f: [['Online e app juntos', 'O mesmo catálogo e estoque no e-commerce, no aplicativo e na Loja WhatsApp.'],
+          ['Loja física conectada', 'Retirada, venda assistida e estoque por filial na mesma plataforma.']] },
+    marketplace: { t: 'Monte o seu próprio marketplace.', b: 'Falar sobre Marketplace', i: 'marketplace',
+      f: [['Vários vendedores, um site', 'Catálogo centralizado, pedidos divididos e repasses por vendedor.'],
+          ['Regras e comissões', 'Defina comissões, prazos e políticas para cada seller.']] },
+    atacado: { t: 'Venda no atacado e distribua em escala.', b: 'Falar sobre Atacado', i: 'atacado',
+      f: [['Pedido em volume', 'Caixas fechadas, múltiplos e preço por quantidade.'],
+          ['Rede conectada', 'Multiloja, filiais e revendas na mesma operação.']] }
+  };
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let atual = 'b2c';
+  const show = (key) => {
+    const d = DATA[key];
+    if (!d || key === atual) return;
+    atual = key;
+    tabs.forEach((t) => {
+      const on = t.dataset.seg === key;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    titleEl.textContent = d.t;
+    btnEl.textContent = d.b;
+    btnEl.dataset.interesse = d.i;
+    featsEl.innerHTML = d.f.map(([h, p]) => `<div class="hz-seg-feat"><h4>${h}</h4><p>${p}</p></div>`).join('');
+    if (!reduz) [titleEl, ...featsEl.children].forEach((el) => { el.classList.remove('hz-seg-swap'); void el.offsetWidth; el.classList.add('hz-seg-swap'); });
+  };
+  const hoverable = matchMedia('(hover:hover) and (min-width:860px)');
+  tabs.forEach((t) => {
+    t.addEventListener('click', () => show(t.dataset.seg));
+    t.addEventListener('mouseenter', () => { if (hoverable.matches) show(t.dataset.seg); });
+  });
+})();
