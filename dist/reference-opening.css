@@ -165,66 +165,6 @@
   #plataforma .hz-card-layout .hz-demo-crop { height:clamp(160px,40vw,300px); }
 }
 
-/* A seção usa emblemas em relevo sobre um fundo neutro, com o texto fora dos selos. */
-.hz-trust {
-  padding:clamp(64px,8vw,112px) clamp(12px,2vw,24px) clamp(40px,5vw,72px);
-  text-align:center;
-  background:radial-gradient(ellipse at 50% 42%, #fff 18%, transparent 74%);
-}
-.hz-trust h3 {
-  margin:0 auto clamp(44px,6vw,80px);
-  max-width:15ch;
-  font:400 clamp(24px,2.6vw,32px)/1.1 var(--font-body);
-  letter-spacing:0;
-  text-wrap:balance;
-}
-.hz-trust .hz-facts {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(24px,4vw,54px);
-  margin:0;
-}
-.hz-trust .hz-facts li { justify-items:center; gap:15px; }
-.hz-trust .hz-facts strong { font:400 clamp(24px,2.6vw,32px)/1.12 var(--font-accent); }
-.hz-trust .hz-facts span { font-size:15px; line-height:1.45; max-width:31ch; text-wrap:balance; }
-.hz-trust-mark {
-  --seal-edge:polygon(50.00% 0.85%,52.41% 1.03%,54.77% 1.54%,57.07% 2.33%,59.29% 3.31%,61.42% 4.40%,63.50% 5.50%,65.55% 6.53%,67.62% 7.46%,69.74% 8.26%,71.92% 8.99%,74.17% 9.68%,76.45% 10.42%,78.71% 11.29%,80.89% 12.36%,82.93% 13.67%,84.75% 15.25%,86.33% 17.07%,87.64% 19.11%,88.71% 21.29%,89.58% 23.55%,90.32% 25.83%,91.01% 28.08%,91.74% 30.26%,92.54% 32.38%,93.47% 34.45%,94.50% 36.50%,95.60% 38.58%,96.69% 40.71%,97.67% 42.93%,98.46% 45.23%,98.97% 47.59%,99.15% 50.00%,98.97% 52.41%,98.46% 54.77%,97.67% 57.07%,96.69% 59.29%,95.60% 61.42%,94.50% 63.50%,93.47% 65.55%,92.54% 67.62%,91.74% 69.74%,91.01% 71.92%,90.32% 74.17%,89.58% 76.45%,88.71% 78.71%,87.64% 80.89%,86.33% 82.93%,84.75% 84.75%,82.93% 86.33%,80.89% 87.64%,78.71% 88.71%,76.45% 89.58%,74.17% 90.32%,71.92% 91.01%,69.74% 91.74%,67.62% 92.54%,65.55% 93.47%,63.50% 94.50%,61.42% 95.60%,59.29% 96.69%,57.07% 97.67%,54.77% 98.46%,52.41% 98.97%,50.00% 99.15%,47.59% 98.97%,45.23% 98.46%,42.93% 97.67%,40.71% 96.69%,38.58% 95.60%,36.50% 94.50%,34.45% 93.47%,32.38% 92.54%,30.26% 91.74%,28.08% 91.01%,25.83% 90.32%,23.55% 89.58%,21.29% 88.71%,19.11% 87.64%,17.07% 86.33%,15.25% 84.75%,13.67% 82.93%,12.36% 80.89%,11.29% 78.71%,10.42% 76.45%,9.68% 74.17%,8.99% 71.92%,8.26% 69.74%,7.46% 67.62%,6.53% 65.55%,5.50% 63.50%,4.40% 61.42%,3.31% 59.29%,2.33% 57.07%,1.54% 54.77%,1.03% 52.41%,0.85% 50.00%,1.03% 47.59%,1.54% 45.23%,2.33% 42.93%,3.31% 40.71%,4.40% 38.58%,5.50% 36.50%,6.53% 34.45%,7.46% 32.38%,8.26% 30.26%,8.99% 28.08%,9.68% 25.83%,10.42% 23.55%,11.29% 21.29%,12.36% 19.11%,13.67% 17.07%,15.25% 15.25%,17.07% 13.67%,19.11% 12.36%,21.29% 11.29%,23.55% 10.42%,25.83% 9.68%,28.08% 8.99%,30.26% 8.26%,32.38% 7.46%,34.45% 6.53%,36.50% 5.50%,38.58% 4.40%,40.71% 3.31%,42.93% 2.33%,45.23% 1.54%,47.59% 1.03%);
-  position:relative;
-  isolation:isolate;
-  display:grid;
-  place-content:center;
-  width:clamp(104px,12vw,144px);
-  aspect-ratio:1;
-  margin:0 0 20px;
-  border-radius:50%;
-  color:var(--brandblack);
-  font:600 16px/1.15 var(--font-body);
-  letter-spacing:.03em;
-  filter:drop-shadow(0 5px 7px #25252512);
-}
-.hz-trust-mark::before,.hz-trust-mark::after {
-  content:"";
-  position:absolute;
-  z-index:-1;
-}
-.hz-trust-mark::before {
-  inset:0;
-  clip-path:var(--seal-edge);
-  background:linear-gradient(145deg,#e9e4dc,#fff 54%,#dcd6ce);
-}
-.hz-trust-mark::after {
-  inset:12%;
-  border-radius:50%;
-  border:1px solid #eeeae4;
-  background:linear-gradient(165deg,#fff 55%,#faf8f4);
-  box-shadow:0 3px 8px #30271d16;
-}
-.hz-trust-mark svg { display:block; width:clamp(34px,4vw,46px); height:auto; }
-@media(max-width:640px) {
-  .hz-trust .hz-facts { grid-template-columns:1fr; gap:48px; }
-  .hz-trust-mark { margin-bottom:8px; }
-}
-
 #plataforma .hz-card-layout .hz-scene:has(.hz-mock) {
   align-items:center;
   justify-items:center;
