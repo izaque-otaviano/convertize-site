@@ -521,37 +521,56 @@ body{background:var(--offwhite)}
   .hz-pan:hover img{transform:translateY(calc(var(--crop) - 100%));transition:transform var(--pan-t,13s) linear}
 }
 
-/* ---------- novidades: a loja acontecendo no WhatsApp ---------- */
-.hz-chat{max-width:400px;border-radius:14px;background:#fff;box-shadow:0 18px 40px -24px rgba(37,37,37,.45);overflow:hidden}
-.hz-chat-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);font:500 12px/1.3 var(--font-body);color:var(--brandblack)}
-.hz-chat-bar>span{color:var(--muted-foreground);font-weight:400}
-.hz-chat-bar em{margin-left:auto;font:400 10px/1 var(--font-body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
-.hz-chat-dot{width:8px;height:8px;border-radius:50%;background:#4fae7d}
-.hz-chat-body{display:grid;gap:8px;padding:14px;background:#faf9f6}
-.hz-msg{margin:0;max-width:86%;padding:9px 12px;border-radius:12px;font:400 13px/18px var(--font-body);color:var(--brandblack)}
-.hz-msg.in{justify-self:start;border-bottom-left-radius:4px;background:#fff;border:1px solid var(--border)}
-.hz-msg.out{justify-self:end;border-bottom-right-radius:4px;background:#e2f0e9}
-.hz-slot{display:grid}
-.hz-slot>*{grid-area:1/1}
-.hz-msg.card{display:flex;gap:10px;align-items:center;padding:10px}
-.hz-thumb{flex:none;width:42px;height:42px;border-radius:9px;background:linear-gradient(135deg,var(--support-caramel),#ecdfc9)}
-.hz-card-tx b{display:block;font:500 13px/17px var(--font-body)}
-.hz-card-tx span{font:400 12px/16px var(--font-body);text-decoration:underline;text-underline-offset:2px;color:rgba(37,37,37,.72)}
-.hz-msg.typing{display:none;align-items:center;gap:4px;height:36px;width:58px;justify-content:center}
-.hz-msg.typing i{width:5px;height:5px;border-radius:50%;background:rgba(37,37,37,.45);animation:hz-tdot 1s linear infinite}
-.hz-msg.typing i:nth-child(2){animation-delay:.15s}
-.hz-msg.typing i:nth-child(3){animation-delay:.3s}
-@keyframes hz-tdot{30%{transform:translateY(-3px)}60%{transform:none}}
-/* a conversa acontece uma vez, quando o cartão chega à tela */
-.hz-chat.hz-prep :is(.hz-m1,.card,.hz-m3){opacity:0}
-.hz-chat.is-live .hz-m1{animation:hz-pop .34s var(--ease-out-long) .2s both}
-.hz-chat.is-live .typing{display:inline-flex;animation:hz-typing-io 1.35s linear .85s both}
-.hz-chat.is-live .card{animation:hz-pop .4s cubic-bezier(.3,1.3,.5,1) 2.2s both}
-.hz-chat.is-live .hz-m3{animation:hz-pop .34s var(--ease-out-long) 3.1s both}
-@keyframes hz-pop{0%{opacity:0;transform:translateY(8px) scale(.94)}70%{transform:translateY(-1px) scale(1.01)}100%{opacity:1;transform:none}}
-@keyframes hz-typing-io{0%,6%{opacity:0}14%,86%{opacity:1}100%{opacity:0;visibility:hidden}}
-.hz-msg.in{transform-origin:0 100%}
-.hz-msg.out{transform-origin:100% 100%}
+/* ---------- novidades: a loja do lojista rodando dentro do WhatsApp ----------
+   Celular com o navegador interno do WhatsApp aberto na loja. A marca da
+   loja (teal/rosa) é conteúdo do lojista. Um produto é adicionado em loop. */
+.hz-wapp{width:min(100%,238px);margin:0 auto;border-radius:30px;background:#111214;padding:7px;box-shadow:0 26px 52px -24px rgba(28,20,14,.6)}
+.hz-wapp-scr{position:relative;border-radius:23px;overflow:hidden;background:#f1f3f2;display:grid;grid-template-rows:auto 1fr auto;height:434px;font-family:var(--font-body)}
+.hz-wapp-wa{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;background:#0f6b5c;color:#fff}
+.hz-wa-ch{width:16px;height:16px;flex:none}
+.hz-wa-lock{flex:1;min-width:0;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);border-radius:6px;padding:4px 9px;font:400 10px/1 var(--font-body);color:#eafff6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hz-wa-lock svg{width:11px;height:11px;flex:none}
+.hz-wa-more{width:14px;height:14px;flex:none;opacity:.85}
+.hz-wapp-store{overflow:hidden;background:#f1f3f2;min-height:0}
+.hz-wst-top{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;background:#fff}
+.hz-wst-logo{font:700 15px/1 var(--font-body);color:#317F96;letter-spacing:-.01em}
+.hz-wst-bag{position:relative;color:#212529}
+.hz-wst-bag>svg{width:22px;height:22px;display:block}
+.hz-wst-badge{position:absolute;right:-5px;bottom:-4px;min-width:15px;height:15px;border-radius:8px;background:#D81B84;color:#fff;font:700 9px/15px var(--font-body);text-align:center;padding:0 3px;border:1.5px solid #fff}
+.hz-wst-badge.pop{animation:hz-badge .36s var(--ease-out-long)}
+@keyframes hz-badge{0%{transform:scale(.4)}60%{transform:scale(1.28)}100%{transform:none}}
+.hz-wst-search{display:flex;align-items:center;gap:8px;height:34px;margin:9px 12px 0;padding:0 12px;border-radius:18px;background:#e7e9ed;color:#8a8d92;font:400 12px/1 var(--font-body)}
+.hz-wst-search svg{width:15px;height:15px;flex:none}
+.hz-wst-banner{position:relative;margin:10px 12px 0;height:62px;border-radius:12px;padding:11px 14px;color:#fff;overflow:hidden;background:linear-gradient(120deg,#317F96,#2E7084 58%,#183B45)}
+.hz-wst-banner b{display:block;font:700 15px/1.1 var(--font-body)}
+.hz-wst-banner span{font:400 11px/1.3 var(--font-body);opacity:.92}
+.hz-wst-banner::after{content:"";position:absolute;right:-18px;bottom:-22px;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hz-wst-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px}
+.hz-wst-card{background:#fff;border:1px solid #ededed;border-radius:10px;padding:5px}
+.hz-wst-tile{position:relative;aspect-ratio:1;border-radius:7px;display:grid;place-items:center;background:#f6f1ea;color:#c3a583}
+.hz-wst-tile.t2{background:#eaf0f3;color:#8ba6b1}
+.hz-wst-tile.t3{background:#f2edf4;color:#b49cbe}
+.hz-wst-tile.t4{background:#eef3ec;color:#9bb48d}
+.hz-wst-prod{width:32px;height:42px}
+.hz-wst-off{position:absolute;left:5px;top:5px;background:#fbe3ef;color:#D81B84;font:700 9px/1 var(--font-body);border-radius:7px;padding:3px 6px}
+.hz-wst-add{position:absolute;right:5px;bottom:5px;width:26px;height:26px;border:0;border-radius:50%;background:#317F96;cursor:default;padding:0}
+.hz-wst-add::before,.hz-wst-add::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:1px}
+.hz-wst-add::before{width:11px;height:2px}
+.hz-wst-add::after{width:2px;height:11px}
+.hz-wst-add.tap{animation:hz-tap .32s var(--ease)}
+@keyframes hz-tap{45%{transform:scale(.8)}}
+.hz-wst-nm{display:block;margin:7px 3px 0;font:400 11px/1.25 var(--font-body);color:#565a60;height:27px;overflow:hidden}
+.hz-wst-pr{display:block;margin:2px 3px 0;font:700 13px/1 var(--font-body);color:#212529}
+.hz-wapp-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #ededed}
+.hz-wapp-tabs span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 8px;font:500 9px/1 var(--font-body);color:#8a8d92}
+.hz-wapp-tabs span svg{width:19px;height:19px}
+.hz-wapp-tabs span.is-on{color:#317F96}
+.hz-wapp-toast{position:absolute;left:50%;bottom:60px;transform:translate(-50%,10px);background:#212529;color:#fff;font:500 11px/1 var(--font-body);padding:9px 14px;border-radius:9px;opacity:0;pointer-events:none;white-space:nowrap;z-index:5;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.hz-wapp-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  .hz-wst-badge.pop,.hz-wst-add.tap{animation:none}
+  .hz-wapp-toast{transition:none}
+}
 
 /* ---------- novidades: terminal do MCP digitando ---------- */
 .hz-term{border:1px solid rgba(255,255,255,.16);border-radius:10px;background:#14120f;overflow:hidden}

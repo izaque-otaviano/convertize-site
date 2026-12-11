@@ -138,17 +138,33 @@
   pintar();
 })();
 
-/* Loja WhatsApp: a conversa acontece uma vez, quando chega à tela. */
+/* Loja WhatsApp: a loja é usada em loop — um produto entra na sacola. */
 (() => {
-  const chat = document.querySelector('.hz-chat');
-  if (!chat || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  chat.classList.add('hz-prep');
-  new IntersectionObserver((es, io) => {
-    if (!es[0].isIntersecting || es[0].intersectionRatio < .55) return;
-    io.disconnect();
-    chat.classList.remove('hz-prep');
-    chat.classList.add('is-live');
-  }, { threshold: [.55] }).observe(chat);
+  const wapp = document.querySelector('.hz-wapp');
+  if (!wapp) return;
+  const badge = wapp.querySelector('.hz-wst-badge');
+  const toast = wapp.querySelector('.hz-wapp-toast');
+  const adds = [...wapp.querySelectorAll('.hz-wst-add')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { badge.textContent = '2'; return; }
+  let n = 1, i = 0, loop = 0, tt = 0;
+  const passo = () => {
+    const add = adds[i % adds.length]; i += 1;
+    add.classList.remove('tap'); void add.offsetWidth; add.classList.add('tap');
+    setTimeout(() => {
+      n += 1; badge.textContent = n;
+      badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+      toast.classList.add('show');
+      tt = setTimeout(() => toast.classList.remove('show'), 1500);
+    }, 230);
+    if (n >= 4) setTimeout(() => { n = 1; badge.textContent = '1'; }, 2600);
+    loop = setTimeout(passo, 3000);
+  };
+  let on = false;
+  new IntersectionObserver((es) => {
+    const v = es[0].isIntersecting && es[0].intersectionRatio > .4;
+    if (v && !on) { on = true; loop = setTimeout(passo, 700); }
+    else if (!v && on) { on = false; clearTimeout(loop); clearTimeout(tt); toast.classList.remove('show'); }
+  }, { threshold: [.4] }).observe(wapp);
 })();
 
 /* MCP: o terminal digita um pedido por vez, só enquanto está à vista. */
