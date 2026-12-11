@@ -762,3 +762,30 @@ body{background:var(--offwhite)}
   .hz-mk-ring,.hz-mk-ind,.hz-mk-detail,.hz-mk-chip,.hz-mk-buy,.hz-mk-tag,.hz-mk-chrome,.hz-mk-act{transition:none}
   .hz-mk-chip.is-flip{animation:none}
 }
+
+/* ---------- implantação: linha do tempo até o go-live ----------
+   A régua ganha início (Contrato) e fim (≈90 dias), e um marcador
+   percorre o caminho conforme a página avança. Só no desktop, onde as
+   etapas ficam lado a lado; no celular segue a nota de 90 dias. */
+.hz-tl{position:relative;margin-top:48px}
+.hz-tl-start,.hz-tl-end,.hz-tl-token{display:none}
+@media(min-width:768px){
+  .hz-tl{margin-top:58px;padding-top:30px}
+  .hz-tl-start,.hz-tl-end{position:absolute;top:2px;z-index:4;display:inline-flex;align-items:center;gap:7px;font:500 11px/1 var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted-foreground);opacity:0;transition:opacity .5s var(--ease)}
+  .hz-tl.is-live .hz-tl-start,.hz-tl.is-live .hz-tl-end{opacity:1}
+  .hz-tl-start{left:0}
+  .hz-tl-start::after{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+  .hz-tl-end{right:0;color:var(--brandblack)}
+  .hz-tl-end svg{width:15px;height:15px}
+  .hz-tl-token{display:block;position:absolute;top:23.5px;left:0;width:13px;height:13px;border-radius:50%;background:var(--brandblack);border:2px solid var(--offwhite);box-shadow:0 0 0 4px rgba(37,37,37,.07);transform:translateX(var(--tx,0));transition:transform .1s linear;z-index:5;opacity:0}
+  .hz-tl.is-live .hz-tl-token{opacity:1}
+  .hz-tl-token::before{content:"";position:absolute;right:9px;top:50%;transform:translateY(-50%);width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--brandblack))}
+  .hz-tl.is-arrived .hz-tl-token::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--brandblack);animation:hz-ping .9s var(--ease-out-long)}
+  .hz-tl.is-arrived .hz-tl-end svg{animation:hz-flag .55s var(--ease-out-long)}
+  @keyframes hz-flag{0%{transform:translateY(3px) rotate(-8deg)}60%{transform:translateY(0) rotate(2deg)}100%{transform:none}}
+  #implantacao.hz-anim .hz-steps-note{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hz-tl-token{transition:none}
+  .hz-tl.is-arrived .hz-tl-token::after,.hz-tl.is-arrived .hz-tl-end svg{animation:none}
+}

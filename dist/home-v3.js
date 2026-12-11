@@ -102,6 +102,10 @@
 (() => {
   const ol = document.querySelector('#implantacao .hz-steps');
   if (!ol || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sec = document.getElementById('implantacao');
+  const tl = sec.querySelector('.hz-tl');
+  const token = tl && tl.querySelector('.hz-tl-token');
+  sec.classList.add('hz-anim');
   const lis = Array.from(ol.children);
   const fills = lis.map((li) => {
     const seg = document.createElement('span');
@@ -127,11 +131,16 @@
       li.classList.toggle('is-on', t >= i + .12);
     });
     lis[lis.length - 1].classList.toggle('is-done', p > .995);
+    if (token) {
+      const w = ol.getBoundingClientRect().width;
+      token.style.setProperty('--tx', (p * (w - 13)).toFixed(1) + 'px');
+      tl.classList.toggle('is-arrived', p > .985);
+    }
   };
   const aoRolar = () => { if (visivel && !raf) raf = requestAnimationFrame(pintar); };
   new IntersectionObserver((es) => {
     visivel = es[0].isIntersecting;
-    if (visivel) aoRolar();
+    if (visivel) { if (tl) tl.classList.add('is-live'); aoRolar(); }
   }, { rootMargin: '25% 0px' }).observe(ol);
   addEventListener('scroll', aoRolar, { passive: true });
   addEventListener('resize', aoRolar);
