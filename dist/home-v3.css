@@ -826,41 +826,52 @@ body{background:var(--offwhite)}
   .hz-tl.is-arrived .hz-tl-token::after,.hz-tl.is-arrived .hz-tl-end svg{animation:none}
 }
 
-/* ---------- modelos de e-commerce atendidos (estilo personas Amplemarket) ---------- */
-.hz-seg-h{max-width:20ch;margin:0 auto;text-align:center;font:400 clamp(25px,3vw,36px)/1.15 var(--font-body);letter-spacing:0;color:#111;text-wrap:balance}
-.hz-spark{display:inline-grid;place-items:center;width:clamp(15px,1.8vw,21px);height:clamp(15px,1.8vw,21px);vertical-align:-.12em;color:var(--brandblack);opacity:.72}
-.hz-spark:first-child{margin-right:10px}
-.hz-spark:last-child{margin-left:10px}
-.hz-spark svg{width:100%;height:100%}
-.hz-seg-box{margin-top:clamp(26px,4vw,42px);border:1px solid var(--border);border-radius:20px;background:var(--offwhite);padding:clamp(12px,1.6vw,16px);overflow:hidden}
-.hz-seg-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,.8vw,10px)}
-.hz-seg-tab{position:relative;display:grid;gap:8px;justify-items:center;align-content:start;padding:16px 10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;cursor:pointer;font:inherit;transition:background-color var(--dur-base) var(--ease),border-color var(--dur-base) var(--ease),box-shadow var(--dur-base) var(--ease)}
-.hz-seg-lbl{font:500 13px/1 var(--font-body);color:var(--muted-foreground);transition:color var(--dur-base) var(--ease)}
-.hz-seg-art{position:relative;width:100%;aspect-ratio:1.2;display:grid;place-items:center;color:#d0cbc3;transition:color var(--dur-base) var(--ease)}
-.hz-seg-art svg{position:relative;z-index:1;width:min(76%,118px);height:auto}
-.hz-seg-art::before{content:"";position:absolute;inset:4% 8% 22%;border-radius:50%;opacity:0;filter:blur(20px);background:radial-gradient(58% 58% at 72% 28%,var(--support-caramel),transparent 70%),radial-gradient(58% 58% at 28% 42%,var(--support-lavender),transparent 70%);transition:opacity var(--dur-base) var(--ease)}
-.hz-seg-tab:hover .hz-seg-lbl{color:var(--brandblack)}
-.hz-seg-tab:hover .hz-seg-art{color:#a9a39a}
-.hz-seg-tab.is-on{background:#fff;border-color:var(--border);box-shadow:0 10px 26px -18px rgba(28,20,14,.4)}
-.hz-seg-tab.is-on .hz-seg-lbl,.hz-seg-tab.is-on .hz-seg-art{color:var(--brandblack)}
-.hz-seg-tab.is-on .hz-seg-art::before{opacity:.55}
+/* ---------- modelos de e-commerce atendidos ----------
+   Anatomia da referência: título grande com traços de destaque, contêiner
+   branco, cinco cartões altos com personagem a lápis (o ativo ganha tinta
+   escura e um feixe de cor) e, abaixo, título + botão e dois destaques. */
+.hz-seg-h{max-width:30ch;margin:0 auto;text-align:center;font:400 clamp(28px,4.1vw,46px)/1.12 var(--font-body);letter-spacing:0;color:#111;text-wrap:balance}
+.hz-burst{white-space:nowrap}
+.hz-burst svg{display:inline-block;width:.34em;height:.62em;vertical-align:.02em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.hz-burst-l{margin-right:.08em}
+.hz-burst-r{margin-left:.08em;transform:translateY(-.28em)}
+@media(max-width:560px){.hz-burst{white-space:normal}}
+.hz-seg-box{margin-top:clamp(28px,4.4vw,56px);border:1px solid #efece7;border-radius:24px;background:#fff;padding:clamp(10px,1.7vw,22px)}
+.hz-seg-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
+.hz-seg-tab{--seg-bg:#f6f5f2;--seg-ink:#bcb6ad;position:relative;display:flex;flex-direction:column;align-items:center;aspect-ratio:.73;padding:clamp(14px,1.7vw,22px) 6px 0;border:1px solid #ebe8e3;border-radius:14px;background:var(--seg-bg);overflow:hidden;cursor:pointer;font:inherit;transition:border-color var(--dur-base) var(--ease),background-color var(--dur-base) var(--ease),box-shadow var(--dur-base) var(--ease)}
+.hz-seg-tab::before{content:"";position:absolute;z-index:0;top:15%;right:-14%;width:92%;height:33%;border-radius:40%;transform:rotate(-9deg);opacity:0;filter:blur(17px);background:linear-gradient(96deg,#f0907b 0%,#b8a1f5 30%,#f5ddae 62%,#b8a1f5 100%);transition:opacity .35s var(--ease)}
+.hz-seg-lbl{position:relative;z-index:2;font:400 clamp(13px,1.25vw,16px)/1 var(--font-body);color:#7d7870;transition:color var(--dur-base) var(--ease)}
+.hz-seg-art{position:relative;z-index:1;flex:1;width:100%;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.hz-fig{display:block;width:auto;height:100%;max-width:100%;color:var(--seg-ink);filter:url(#hz-pencil);transition:color .3s var(--ease)}
+.hz-fig path,.hz-fig rect,.hz-fig circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hz-fig use.o{stroke:currentColor;stroke-width:15}
+.hz-fig use.f{stroke:var(--seg-bg);stroke-width:12}
+.hz-fig.sm use.o{stroke-width:13}
+.hz-fig.sm use.f{stroke-width:10.2}
+.hz-fig .pr{stroke:currentColor;stroke-width:1.5}
+.hz-fig .pr .fl{fill:var(--seg-bg)}
+.hz-fig .pr .dash{stroke-dasharray:2 5}
+.hz-fig .gs{fill:currentColor;stroke:none;opacity:.16;filter:blur(2.5px)}
+.hz-seg-tab:hover{--seg-ink:#8d8880}
+.hz-seg-tab:hover .hz-seg-lbl{color:#111}
+.hz-seg-tab.is-on{--seg-ink:#1c1c1c;--seg-bg:#f3f1ee;border-color:#cdc8c0;box-shadow:0 1px 2px rgba(28,20,14,.06),0 14px 28px -20px rgba(28,20,14,.35)}
+.hz-seg-tab.is-on::before{opacity:.9}
+.hz-seg-tab.is-on .hz-seg-lbl{color:#111}
 .hz-seg-tab:focus-visible{outline:2px solid var(--heroblue);outline-offset:2px}
-.hz-seg-panel{display:grid;gap:26px;margin-top:clamp(12px,1.6vw,16px);padding:clamp(24px,3vw,38px) clamp(10px,1.4vw,18px) clamp(8px,1.2vw,14px);border-top:1px solid var(--border)}
-.hz-seg-title{margin:0;font:400 clamp(23px,2.6vw,31px)/1.15 var(--font-body);letter-spacing:0;color:#111;max-width:16ch}
-.hz-seg-btn{justify-self:start;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:9px;background:rgba(37,37,37,.07);color:var(--brandblack);font:500 14px/1 var(--font-body);text-decoration:none;transition:background-color var(--dur-fast) var(--ease)}
-.hz-seg-btn:hover{background:rgba(37,37,37,.12)}
-.hz-seg-feats{display:grid;gap:22px;min-width:0}
-.hz-seg-feat h4{margin:0 0 6px;font:400 18px/1.25 var(--font-body);letter-spacing:0;color:#111}
-.hz-seg-feat p{margin:0;font-size:15px;line-height:1.5;color:var(--muted-foreground);max-width:46ch}
-.hz-seg-feat+.hz-seg-feat{padding-top:22px;border-top:1px solid var(--border)}
-.hz-seg-swap{animation:hz-seg-in .32s var(--ease-out-long)}
-@keyframes hz-seg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(min-width:860px){
-  .hz-seg-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
-  .hz-seg-lead{align-self:center;display:grid;gap:22px}
-}
+.hz-seg-panel{display:grid;gap:28px;margin-top:clamp(10px,1.7vw,22px);padding:clamp(28px,5vw,72px) clamp(10px,5.5vw,84px) clamp(22px,4.4vw,64px);border-top:1px solid #efece7}
+.hz-seg-lead{display:grid;gap:clamp(18px,2.2vw,28px);align-content:start}
+.hz-seg-title{margin:0;font:400 clamp(25px,3vw,36px)/1.12 var(--font-body);letter-spacing:0;color:#111;max-width:15ch}
+.hz-seg-btn{justify-self:start;display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:9px;background:rgba(17,17,17,.07);color:#111;font:500 14px/1 var(--font-body);text-decoration:none;transition:background-color var(--dur-fast) var(--ease)}
+.hz-seg-btn:hover{background:rgba(17,17,17,.12)}
+.hz-seg-feats{display:grid;min-width:0}
+.hz-seg-feat h4{margin:0 0 10px;font:400 clamp(18px,1.6vw,20px)/1.25 var(--font-body);letter-spacing:0;color:#111}
+.hz-seg-feat p{margin:0;font-size:16px;line-height:1.45;color:#77726b;max-width:44ch}
+.hz-seg-feat+.hz-seg-feat{margin-top:clamp(22px,2.4vw,30px);padding-top:clamp(22px,2.4vw,30px);border-top:1px solid #efece7}
+.hz-seg-swap{animation:hz-seg-in .34s var(--ease-out-long)}
+@keyframes hz-seg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:860px){.hz-seg-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}}
 @media(max-width:859px){
-  .hz-seg-tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(128px,42%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -4px}
+  .hz-seg-tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .hz-seg-tabs::-webkit-scrollbar{display:none}
   .hz-seg-tab{scroll-snap-align:start}
 }

@@ -357,7 +357,7 @@
   })();
 })();
 
-/* Modelos atendidos: os cartões trocam o conteúdo abaixo (clique e hover no desktop). */
+/* Modelos atendidos: clicar num cartão troca o conteúdo abaixo. */
 (() => {
   const sec = document.getElementById('modelos');
   if (!sec) return;
@@ -399,9 +399,5 @@
     featsEl.innerHTML = d.f.map(([h, p]) => `<div class="hz-seg-feat"><h4>${h}</h4><p>${p}</p></div>`).join('');
     if (!reduz) [titleEl, ...featsEl.children].forEach((el) => { el.classList.remove('hz-seg-swap'); void el.offsetWidth; el.classList.add('hz-seg-swap'); });
   };
-  const hoverable = matchMedia('(hover:hover) and (min-width:860px)');
-  tabs.forEach((t) => {
-    t.addEventListener('click', () => show(t.dataset.seg));
-    t.addEventListener('mouseenter', () => { if (hoverable.matches) show(t.dataset.seg); });
-  });
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.seg)));
 })();
