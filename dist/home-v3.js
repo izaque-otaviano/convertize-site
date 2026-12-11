@@ -138,32 +138,44 @@
   pintar();
 })();
 
-/* Loja WhatsApp: a loja é usada em loop — um produto entra na sacola. */
+/* Loja WhatsApp: navegação e compra simuladas em loop, só enquanto à vista.
+   Vitrine → sacola → pagamento Pix → pedido confirmado, e volta. */
 (() => {
   const wapp = document.querySelector('.hz-wapp');
   if (!wapp) return;
+  const scr = wapp.querySelector('.hz-wapp-scr');
   const badge = wapp.querySelector('.hz-wst-badge');
   const toast = wapp.querySelector('.hz-wapp-toast');
-  const adds = [...wapp.querySelectorAll('.hz-wst-add')];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { badge.textContent = '2'; return; }
-  let n = 1, i = 0, loop = 0, tt = 0;
-  const passo = () => {
-    const add = adds[i % adds.length]; i += 1;
-    add.classList.remove('tap'); void add.offsetWidth; add.classList.add('tap');
-    setTimeout(() => {
-      n += 1; badge.textContent = n;
-      badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
-      toast.classList.add('show');
-      tt = setTimeout(() => toast.classList.remove('show'), 1500);
-    }, 230);
-    if (n >= 4) setTimeout(() => { n = 1; badge.textContent = '1'; }, 2600);
-    loop = setTimeout(passo, 3000);
+  const add = wapp.querySelector('.hz-wst-add');
+  const btnPay = wapp.querySelector('#hz-go-pay');
+  const btnDone = wapp.querySelector('#hz-go-done');
+  const step = (n) => { scr.dataset.step = n; };
+  const pulse = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { step(0); badge.textContent = '1'; return; }
+
+  let timers = [], loop = 0;
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const roda = () => {
+    timers = [];
+    step(0); badge.textContent = '1'; toast.classList.remove('show');
+    at(700,  () => pulse(add, 'tap'));
+    at(950,  () => { badge.textContent = '2'; pulse(badge, 'pop'); toast.classList.add('show'); });
+    at(2450, () => toast.classList.remove('show'));
+    at(2550, () => step(1));                 // sacola
+    at(4100, () => pulse(btnPay, 'tap'));
+    at(4450, () => step(2));                 // pagamento Pix
+    at(6100, () => pulse(btnDone, 'tap'));
+    at(6450, () => step(3));                 // pedido confirmado
+    loop = setTimeout(roda, 9300);
   };
+  const para = () => { clearTimeout(loop); timers.forEach(clearTimeout); timers = []; toast.classList.remove('show'); };
+
   let on = false;
   new IntersectionObserver((es) => {
     const v = es[0].isIntersecting && es[0].intersectionRatio > .4;
-    if (v && !on) { on = true; loop = setTimeout(passo, 700); }
-    else if (!v && on) { on = false; clearTimeout(loop); clearTimeout(tt); toast.classList.remove('show'); }
+    if (v && !on) { on = true; loop = setTimeout(roda, 500); }
+    else if (!v && on) { on = false; para(); step(0); }
   }, { threshold: [.4] }).observe(wapp);
 })();
 
