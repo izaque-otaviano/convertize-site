@@ -147,25 +147,49 @@ body{background:var(--offwhite)}
   .hz-case-media .hz-store-crop{height:520px}
 }
 
-/* ---------- novidades em chamadas compactas ---------- */
-.hz-news{display:grid;border-top:var(--rule)}
-.hz-news article{padding:var(--cell-padding);border-bottom:var(--rule);display:grid;gap:14px;align-content:start}
+/* ---------- novidades: Loja WhatsApp (destaque) + Datastore ---------- */
+.hz-news{display:grid;grid-template-columns:minmax(0,1fr);border-top:var(--rule)}
+.hz-news article{padding:var(--cell-padding);border-bottom:var(--rule);display:grid;gap:22px;align-content:start}
+.hz-news-copy{display:grid;gap:14px;align-content:center}
+.hz-news-copy h3{max-width:16ch}
 .hz-news h3{font:500 26px/1.2 var(--font-body);letter-spacing:0;max-width:18ch}
 .hz-news p{max-width:40ch}
 .hz-news .cv-lnk{justify-self:start;margin-top:6px}
 .hz-news-a{background:var(--support-lavender)}
 .hz-news-a p{color:rgba(37,37,37,.78)}
-.hz-news-b{background:var(--charcoal);color:#fff}
-.hz-news-b p{color:rgba(255,255,255,.72)}
-.hz-news-b .cv-lnk:hover{color:#fff}
-.hz-news-b .hz-code{font:400 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(255,255,255,.8);border:1px dashed rgba(255,255,255,.3);padding:12px 14px}
 .hz-news-c{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;padding:24px 20px;border-bottom:var(--rule)}
 @media(min-width:768px){.hz-news-c{padding:28px 36px}}
 @media(min-width:900px){
-  .hz-news{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
   .hz-news article{border-bottom:0}
-  .hz-news-a{border-right:var(--rule)}
-  .hz-news-c{grid-column:1/-1;border-top:var(--rule);border-bottom:0}
+  .hz-news-a{grid-template-columns:minmax(0,1fr) 238px;align-items:center;column-gap:clamp(28px,5vw,72px)}
+  .hz-news-c{border-top:var(--rule);border-bottom:0}
+}
+
+/* ---------- personalização com IA via MCP (faixa com gradiente) ---------- */
+.hz-ai{padding-top:0}
+.hz-ai-stage{position:relative;overflow:hidden;border-radius:18px;display:grid;gap:14px;
+  padding:clamp(16px,2.5vw,24px);
+  background:
+    radial-gradient(135% 130% at 90% 82%, #8ea4ff 0%, rgba(142,164,255,0) 46%),
+    radial-gradient(120% 120% at 4% 8%, #e6d6f4 0%, rgba(230,214,244,0) 52%),
+    radial-gradient(95% 95% at 58% 42%, #f6edcc 0%, rgba(246,237,204,0) 55%),
+    linear-gradient(118deg,#ece5f4 0%,#f4eeda 46%,#dde6ff 100%)}
+.hz-ai-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hz-ai-card{position:relative;z-index:2;background:#fff;border-radius:14px;padding:clamp(24px,4vw,40px);display:grid;gap:18px;align-content:start}
+.hz-ai-card .cv-eyebrow{margin:0}
+.hz-ai-card h2{margin:0;font:400 clamp(26px,3vw,34px)/1.12 var(--font-body)}
+.hz-ai-card>p{max-width:42ch;font-size:16px;line-height:1.5;color:var(--muted-foreground)}
+.hz-ai-card .cv-btn{justify-self:start;margin-top:2px}
+.hz-ai-for{margin-top:8px;display:grid;gap:12px}
+.hz-ai-logos{display:flex;flex-wrap:wrap;gap:20px;align-items:center;color:var(--brandblack)}
+.hz-ai-logos svg{width:24px;height:24px;opacity:.82}
+.hz-ai-demo{position:relative;z-index:2;display:grid;align-items:center;padding:clamp(18px,3vw,34px);
+  border:1px solid rgba(255,255,255,.65);border-radius:16px;background:rgba(255,255,255,.16)}
+.hz-ai-demo .hz-term{width:100%;max-width:440px;margin:0 auto}
+.hz-ai-demo .hz-term-body{min-height:132px}
+@media(min-width:900px){
+  .hz-ai-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,22px);align-items:stretch;padding:clamp(20px,2.4vw,28px)}
 }
 
 /* ---------- contato ---------- */

@@ -8,9 +8,9 @@
 <link rel="icon" href="assets/convertize-logo.svg">
 <link rel="stylesheet" href="cv3.css?v=1796932730">
 <link rel="stylesheet" href="console-mock.css?v=1796844944">
-<link rel="stylesheet" href="home-v3.css?v=1796996019">
+<link rel="stylesheet" href="home-v3.css?v=1796996906">
 <script defer src="cv3.js?v=1796844944"></script>
-<script defer src="home-v3.js?v=1796996019"></script>
+<script defer src="home-v3.js?v=1796996791"></script>
 <script defer src="menu-v3.js?v=1796908001"></script>
 <link rel="stylesheet" href="planetary-fields.css?v=1">
 <link rel="stylesheet" href="reference-opening.css?v=1796994156">
@@ -396,9 +396,12 @@
     </div>
     <div class="hz-news">
       <article class="hz-news-a" aria-labelledby="t-whats">
-        <p class="cv-eyebrow">Loja WhatsApp</p>
-        <h3 id="t-whats">Sua loja dentro do WhatsApp.</h3>
-        <p>Uma versão simplificada do e-commerce, aberta no navegador interno do aplicativo.</p>
+        <div class="hz-news-copy">
+          <p class="cv-eyebrow">Loja WhatsApp</p>
+          <h3 id="t-whats">Sua loja dentro do WhatsApp.</h3>
+          <p>Uma versão simplificada do e-commerce, aberta no navegador interno do aplicativo.</p>
+          <a class="cv-lnk" href="#contato" data-interesse="whatsapp">Conhecer a Loja WhatsApp</a>
+        </div>
         <div class="hz-wapp" aria-hidden="true">
           <div class="hz-wapp-scr" data-step="0">
             <div class="hz-wapp-wa">
@@ -467,12 +470,35 @@
             <span class="hz-wapp-toast">Adicionado à sacola</span>
           </div>
         </div>
-        <a class="cv-lnk" href="#contato" data-interesse="whatsapp">Conhecer a Loja WhatsApp</a>
       </article>
-      <article class="hz-news-b" aria-labelledby="t-ia">
-        <p class="cv-eyebrow" style="color:rgba(255,255,255,.55)">Personalização com IA</p>
-        <h3 id="t-ia">Conecte sua IA. Transforme o front.</h3>
-        <p>Use o MCP da Convertize para conectar uma IA de sua escolha e alterar o front da loja.</p>
+      <div class="hz-news-c">
+        <p class="cv-h6">Datastore</p>
+        <p class="cv-sm cv-muted" style="max-width:56ch">Explore também as possibilidades de dados e gatilhos para sua operação.</p>
+        <a class="cv-lnk" href="#contato">Falar sobre o Datastore</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8b. Personalização com IA via MCP -->
+  <section class="cv-sheet cv-section hz-ai" aria-labelledby="t-ia">
+    <div class="hz-ai-stage">
+      <div class="hz-ai-card">
+        <p class="cv-eyebrow">MCP da Convertize</p>
+        <h2 class="cv-h3" id="t-ia">Conecte sua IA.<br>Transforme o front.</h2>
+        <p>Conecte a IA que você já usa ao MCP da Convertize e altere o front da loja por comando — da vitrine às landing pages, sem abrir o código.</p>
+        <a class="cv-btn primary" href="#contato" data-interesse="ia">Conhecer a personalização com IA</a>
+        <div class="hz-ai-for">
+          <span class="cv-eyebrow">Conecte a IA que você já usa</span>
+          <div class="hz-ai-logos" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1M12 4.5 7.8 12 12 19.5 16.2 12zM4.5 12 12 7.8 19.5 12 12 16.2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 4 1.5 5 5.5 5.5C13.5 8 12.5 9 12 13c-.5-4-1.5-5-5.5-5.5C10.5 7 11.5 6 12 2z"/><path d="M18.5 12c.3 2.4.9 3 3.5 3.3-2.6.4-3.2 1-3.5 3.4-.3-2.4-.9-3-3.5-3.4 2.6-.3 3.2-.9 3.5-3.3z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 21 8v8l-9 5-9-5V8z"/><path d="M12 3v18M3 8l9 5 9-5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="9" stroke-dasharray="2.6 4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.6 4.8 3.6 6.8 8.4 8.4C15.6 13 13.6 15 12 19.8 10.4 15 8.4 13 3.6 11.4 8.4 9.8 10.4 7.8 12 3z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="hz-ai-demo">
         <div class="hz-term" aria-hidden="true">
           <div class="hz-term-bar"><i></i><i></i><i></i><span>mcp · convertize · front da loja</span></div>
           <div class="hz-term-body">
@@ -481,12 +507,6 @@
             <span class="hz-term-ln is-ok" id="hz-res">✓ vitrine da home atualizada</span>
           </div>
         </div>
-        <a class="cv-lnk" href="#contato" data-interesse="ia">Conhecer a personalização com IA</a>
-      </article>
-      <div class="hz-news-c">
-        <p class="cv-h6">Datastore</p>
-        <p class="cv-sm cv-muted" style="max-width:56ch">Explore também as possibilidades de dados e gatilhos para sua operação.</p>
-        <a class="cv-lnk" href="#contato">Falar sobre o Datastore</a>
       </div>
     </div>
   </section>
