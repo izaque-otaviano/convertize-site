@@ -194,9 +194,9 @@
   const res = document.getElementById('hz-res');
   if (!tipo || !res || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const pares = [
-    ['> destacar a coleção de verão na home', '✓ vitrine da home atualizada'],
-    ['> trocar o banner pela campanha de dezembro', '✓ banner publicado'],
-    ['> criar landing page para a oferta do dia', '✓ página no ar']
+    ['destacar a coleção de verão na home', '✓ vitrine da home atualizada'],
+    ['trocar o banner pela campanha de dezembro', '✓ banner publicado'],
+    ['criar landing page para a oferta do dia', '✓ página no ar']
   ];
   let vivo = false, k = 0, timer = 0;
   const depois = (ms, fn) => { timer = setTimeout(fn, ms); };
