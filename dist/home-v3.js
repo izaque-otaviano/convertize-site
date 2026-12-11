@@ -101,52 +101,29 @@
   })();
 })();
 
-/* Implantação: a linha do projeto é tintada conforme a página avança. */
+/* Implantação: o trilho de cada etapa fica laranja com a rolagem e a cena se monta quando aparece. */
 (() => {
-  const ol = document.querySelector('#implantacao .hz-steps');
-  if (!ol || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const sec = document.getElementById('implantacao');
-  const tl = sec.querySelector('.hz-tl');
-  const token = tl && tl.querySelector('.hz-tl-token');
-  sec.classList.add('hz-anim');
-  const lis = Array.from(ol.children);
-  const fills = lis.map((li) => {
-    const seg = document.createElement('span');
-    seg.className = 'hz-seg';
-    seg.setAttribute('aria-hidden', 'true');
-    seg.innerHTML = '<i></i>';
-    const node = document.createElement('span');
-    node.className = 'hz-node';
-    node.setAttribute('aria-hidden', 'true');
-    li.prepend(seg, node);
-    return seg.firstChild;
-  });
-  ol.classList.add('hz-live');
-  let visivel = false, raf = 0;
+  const steps = Array.from(document.querySelectorAll('.hz-jr-step'));
+  if (!steps.length) return;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-in'); });
+  }, { threshold: .35 });
+  steps.forEach((li) => (reduz ? li.classList.add('is-in') : io.observe(li)));
+  let raf = 0;
   const pintar = () => {
     raf = 0;
-    const r = ol.getBoundingClientRect();
-    const vh = innerHeight;
-    const p = Math.min(1, Math.max(0, (vh * .88 - r.top) / (r.height + vh * .18)));
-    const t = p * lis.length;
-    lis.forEach((li, i) => {
-      fills[i].style.transform = 'scaleX(' + Math.min(1, Math.max(0, t - i)).toFixed(4) + ')';
-      li.classList.toggle('is-on', t >= i + .12);
+    const alvo = innerHeight * .55;
+    steps.forEach((li) => {
+      const r = li.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (alvo - r.top) / r.height));
+      li.style.setProperty('--p', reduz ? (r.top < alvo ? 1 : 0) : p.toFixed(4));
+      li.classList.toggle('is-on', r.top < alvo);
     });
-    lis[lis.length - 1].classList.toggle('is-done', p > .995);
-    if (token) {
-      const w = ol.getBoundingClientRect().width;
-      token.style.setProperty('--tx', (p * (w - 13)).toFixed(1) + 'px');
-      tl.classList.toggle('is-arrived', p > .985);
-    }
   };
-  const aoRolar = () => { if (visivel && !raf) raf = requestAnimationFrame(pintar); };
-  new IntersectionObserver((es) => {
-    visivel = es[0].isIntersecting;
-    if (visivel) { if (tl) tl.classList.add('is-live'); aoRolar(); }
-  }, { rootMargin: '25% 0px' }).observe(ol);
-  addEventListener('scroll', aoRolar, { passive: true });
-  addEventListener('resize', aoRolar);
+  const pedir = () => { if (!raf) raf = requestAnimationFrame(pintar); };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
   pintar();
 })();
 

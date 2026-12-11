@@ -119,20 +119,6 @@ body{background:var(--offwhite)}
 .hz-panel-foot{display:flex;gap:16px;justify-content:space-between;padding:12px 16px;border-top:.7px solid var(--pl);font-size:11px;color:var(--pm)}
 .hz-scroll{overflow-x:auto}
 
-/* ---------- etapas: do layout ao go-live ---------- */
-.hz-steps{display:grid;border-top:var(--rule);counter-reset:hz}
-.hz-steps li{list-style:none;padding:28px 20px;border-bottom:var(--rule);display:grid;gap:10px;align-content:start}
-.hz-steps li::before{counter-increment:hz;content:counter(hz,decimal-leading-zero);font:400 14px/1 var(--font-body);color:var(--muted-foreground);padding-bottom:14px;border-bottom:1px solid var(--brandblack);width:28px}
-.hz-steps h3{font:500 18px/1.25 var(--font-body);letter-spacing:0}
-.hz-steps p{font-size:14px;line-height:20px;color:var(--muted-foreground);max-width:34ch}
-@media(min-width:768px){
-  .hz-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .hz-steps li{padding:36px;border-right:var(--rule);border-bottom:0}
-  .hz-steps li:last-child{border-right:0}
-}
-.hz-steps-intro{display:grid;gap:16px;padding:0 20px;max-width:620px}
-@media(min-width:768px){.hz-steps-intro{padding:0 36px}}
-
 /* ---------- caso de cliente ---------- */
 .hz-case{border-top:var(--rule);display:grid}
 .hz-case-media{border-bottom:var(--rule);background:var(--tan);min-width:0}
@@ -494,23 +480,6 @@ body{background:var(--offwhite)}
    Curva assinatura: var(--ease-out-long). Nada de fade por seção.
    ============================================================ */
 
-/* ---------- implantação: a linha do projeto é "tintada" no scroll ---------- */
-.hz-steps li{position:relative}
-.hz-steps .hz-seg{position:absolute;top:-1px;left:0;right:0;height:2px;overflow:hidden}
-.hz-steps .hz-seg i{display:block;height:100%;background:var(--brandblack);transform:scaleX(0);transform-origin:left;transition:transform .14s linear}
-.hz-steps .hz-node{position:absolute;top:-5px;left:20px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--brandblack);background:var(--offwhite);transition:background-color .35s var(--ease)}
-@media(min-width:768px){.hz-steps .hz-node{left:36px}}
-.hz-steps li.is-on .hz-node{background:var(--brandblack)}
-.hz-steps.hz-live h3{color:var(--muted-foreground);transition:color .45s var(--ease)}
-.hz-steps.hz-live li::before{color:var(--muted-foreground);border-bottom-color:var(--input);transition:color .45s var(--ease),border-color .45s var(--ease)}
-.hz-steps.hz-live li.is-on h3{color:var(--brandblack)}
-.hz-steps.hz-live li.is-on::before{color:var(--brandblack);border-bottom-color:var(--brandblack)}
-.hz-steps li.is-done .hz-node::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--brandblack);opacity:0;animation:hz-ping .9s var(--ease-out-long) .1s}
-@keyframes hz-ping{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(1.2)}}
-.hz-steps-note{display:flex;align-items:center;gap:12px;margin:0;padding:18px 20px 0;font-size:13px;color:var(--muted-foreground)}
-.hz-steps-note::before{content:"";flex:none;width:22px;height:2px;background:var(--brandblack)}
-@media(min-width:768px){.hz-steps-note{padding:18px 36px 0}}
-
 /* ---------- caso: percorrer a loja de verdade ---------- */
 .hz-case-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .hz-case-tags span{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:9999px;background:var(--tan);font:400 12px/1 var(--font-body);color:var(--brandblack)}
@@ -656,24 +625,8 @@ body{background:var(--offwhite)}
 #f-status{max-width:44ch}
 
 @media(prefers-reduced-motion:reduce){
-  .hz-steps .hz-seg i{transform:none}
   .hz-caret,.hz-msg.typing i,.hz-nope{animation:none}
 }
-
-/* ---------- implantação: objetos isométricos que se montam com a linha ---------- */
-.hz-iso{order:-1;width:122px;height:auto;margin:2px 0 8px -6px;color:var(--brandblack);overflow:visible}
-.hz-iso :is(path,circle,ellipse){stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;fill:none}
-.hz-iso .ft{fill:var(--tan)}
-.hz-iso .fw{fill:var(--offwhite)}
-.hz-iso .fs{fill:currentColor;stroke:none}
-.hz-iso .dash{stroke-dasharray:3 4}
-.hz-iso .sh{stroke-opacity:.3}
-/* cada peça entra no lugar quando a etapa acende: base, objeto e detalhe */
-.hz-steps.hz-live .hz-iso :is(.ia,.ib,.ic){opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease-out-long),transform .55s var(--ease-out-long)}
-.hz-steps.hz-live .hz-iso .ib{transition-delay:.12s}
-.hz-steps.hz-live .hz-iso .ic{transition-delay:.28s}
-.hz-steps.hz-live li.is-on .hz-iso :is(.ia,.ib,.ic){opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.hz-steps.hz-live .hz-iso :is(.ia,.ib,.ic){opacity:1;transform:none;transition:none}}
 
 /* ============================================================
    Plataforma · maquetes de produto sobre os campos planetários.
@@ -773,32 +726,6 @@ body{background:var(--offwhite)}
   .hz-mk-chip.is-flip{animation:none}
 }
 
-/* ---------- implantação: linha do tempo até o go-live ----------
-   A régua ganha início (Contrato) e fim (≈90 dias), e um marcador
-   percorre o caminho conforme a página avança. Só no desktop, onde as
-   etapas ficam lado a lado; no celular segue a nota de 90 dias. */
-.hz-tl{position:relative;margin-top:48px}
-.hz-tl-start,.hz-tl-end,.hz-tl-token{display:none}
-@media(min-width:768px){
-  .hz-tl{margin-top:58px;padding-top:30px}
-  .hz-tl-start,.hz-tl-end{position:absolute;top:2px;z-index:4;display:inline-flex;align-items:center;gap:7px;font:500 11px/1 var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted-foreground);opacity:0;transition:opacity .5s var(--ease)}
-  .hz-tl.is-live .hz-tl-start,.hz-tl.is-live .hz-tl-end{opacity:1}
-  .hz-tl-start{left:0}
-  .hz-tl-start::after{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
-  .hz-tl-end{right:0;color:var(--brandblack)}
-  .hz-tl-end svg{width:15px;height:15px}
-  .hz-tl-token{display:block;position:absolute;top:23.5px;left:0;width:13px;height:13px;border-radius:50%;background:var(--brandblack);border:2px solid var(--offwhite);box-shadow:0 0 0 4px rgba(37,37,37,.07);transform:translateX(var(--tx,0));transition:transform .1s linear;z-index:5;opacity:0}
-  .hz-tl.is-live .hz-tl-token{opacity:1}
-  .hz-tl-token::before{content:"";position:absolute;right:9px;top:50%;transform:translateY(-50%);width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--brandblack))}
-  .hz-tl.is-arrived .hz-tl-token::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--brandblack);animation:hz-ping .9s var(--ease-out-long)}
-  .hz-tl.is-arrived .hz-tl-end svg{animation:hz-flag .55s var(--ease-out-long)}
-  @keyframes hz-flag{0%{transform:translateY(3px) rotate(-8deg)}60%{transform:translateY(0) rotate(2deg)}100%{transform:none}}
-  #implantacao.hz-anim .hz-steps-note{display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  .hz-tl-token{transition:none}
-  .hz-tl.is-arrived .hz-tl-token::after,.hz-tl.is-arrived .hz-tl-end svg{animation:none}
-}
 
 /* ---------- modelos de e-commerce atendidos ----------
    Anatomia da referência: título grande com traços de destaque, contêiner
@@ -941,3 +868,81 @@ body{background:var(--offwhite)}
 .hz-form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
 @media(min-width:640px){.hz-fl-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
 @media(min-width:900px){.hz-cta2-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}.hz-form{justify-self:end;width:100%}}
+
+/* 5. Implantação (referência: linha do tempo da Humble)
+   Cada etapa tem um trilho que fica laranja com a rolagem e uma cena isométrica
+   montada em CSS 3D: o plano .iso é girado e os objetos ganham espessura por sombras empilhadas. */
+@property --hz-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.hz-jr-in{width:min(var(--container-site),100%);margin:0 auto;padding:0 var(--gutter)}
+.hz-jr-head{display:grid;justify-items:center;gap:20px;text-align:center;margin-bottom:clamp(56px,8vw,112px)}
+.hz-jr-pill{margin:0;padding:10px 20px;border-radius:9999px;background:#fde8df;color:var(--logo-orange);font:500 14px/1.2 var(--font-body)}
+.hz-jr-h{margin:0;max-width:18ch;font:500 clamp(34px,5vw,64px)/1.04 var(--font-body);letter-spacing:0;color:var(--brandblack);text-wrap:balance}
+.hz-jr-sub{margin:0;max-width:52ch;font-size:17px;line-height:1.5;color:var(--muted-foreground)}
+.hz-jr-steps{list-style:none;margin:0;padding:0}
+.hz-jr-step{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:20px;position:relative}
+.hz-jr-rail{grid-row:1/span 2;position:relative;display:flex;flex-direction:column;align-items:center;padding-top:10px}
+.hz-jr-rail .dot{width:11px;height:11px;border-radius:50%;background:#d8d3cc;transition:background-color .3s var(--ease),transform .3s var(--ease)}
+.hz-jr-step.is-on .hz-jr-rail .dot{background:var(--brandblack);transform:scale(1.1)}
+.hz-jr-rail .track{flex:1;width:2px;margin:12px 0 4px;border-radius:2px;background:rgba(0,0,0,.06);overflow:hidden}
+.hz-jr-rail .track i{display:block;height:100%;background:linear-gradient(#f15a2400,#f15a24e0 22%,#f15a24 80%,#f15a2400);transform:scaleY(var(--p,0));transform-origin:top}
+.hz-jr-step:last-child .track{background:linear-gradient(rgba(0,0,0,.06),transparent)}
+.hz-jr-copy{padding-bottom:28px}
+.hz-jr-chip{display:inline-flex;align-items:center;height:26px;padding:0 9px;border:1.5px solid #8a857e;border-radius:6px;font:500 13px/1 var(--font-body);color:#6b665f}
+.hz-jr-num{margin:14px 0 0;font:500 clamp(40px,4.4vw,56px)/1 var(--font-body);letter-spacing:0;color:var(--brandblack);white-space:nowrap}
+.hz-jr-num b{color:var(--logo-orange);font-weight:inherit}
+.hz-jr-copy h3{margin:18px 0 0;font:500 clamp(24px,2.4vw,32px)/1.15 var(--font-body);letter-spacing:0;color:var(--brandblack)}
+.hz-jr-txt{margin:12px 0 0;max-width:40ch;font-size:17px;line-height:1.5;color:var(--muted-foreground)}
+.hz-jr-art{position:relative;height:250px;margin-bottom:48px;border-radius:28px;background:radial-gradient(ellipse at 50% 55%,#fff 0,#ffffff00 70%);overflow:hidden;--s:.5}
+.hz-jr-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:8px;padding-top:28px;border-top:1px solid rgba(23,23,23,.12)}
+.hz-jr-foot p{margin:0;font-size:14px;color:var(--muted-foreground)}
+
+/* cena isométrica */
+.iso{position:absolute;left:50%;top:50%;width:0;height:0;transform:scale(var(--s)) rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d}
+.iso .obj{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) translate(26px,-26px);opacity:0;transition:transform .8s var(--ease-out-long) var(--d),opacity .5s var(--ease) var(--d)}
+.is-in .iso .obj{transform:translate(-50%,-50%);opacity:1}
+.iso .body{position:relative;display:grid;place-items:center;color:var(--brandblack);font:500 16px/1 var(--font-body);white-space:nowrap}
+.is-in .iso .body{animation:hz-jr-float 5s var(--ease) calc(var(--d) + .9s) infinite alternate}
+@keyframes hz-jr-float{to{transform:translate(5px,-5px)}}
+.iso .shd{position:absolute;inset:6px;border-radius:9999px;background:rgba(40,30,20,.14);filter:blur(12px);transform:translate(-22px,22px)}
+.iso .shd.sq{border-radius:34px}
+.iso .pill{width:180px;height:84px;border-radius:9999px;background:#fff;border:1px solid #e4dfd7;box-shadow:-1px 1px 0 #e9e4dc,-2px 2px 0 #e9e4dc,-3px 3px 0 #e9e4dc,-4px 4px 0 #e9e4dc,-5px 5px 0 #e9e4dc,-6px 6px 0 #e9e4dc,-7px 7px 0 #e9e4dc,-8px 8px 0 #e9e4dc,-9px 9px 0 #e9e4dc,-10px 10px 0 #e9e4dc,-11px 11px 0 #e9e4dc,-12px 12px 0 #e9e4dc}
+.iso .stack{height:96px;box-shadow:-1px 1px 0 #ece7e0,-2px 2px 0 #ece7e0,-3px 3px 0 #ece7e0,-4px 4px 0 #ece7e0,-5px 5px 0 #ece7e0,-6px 6px 0 #cfc8be,-7px 7px 0 #ece7e0,-8px 8px 0 #ece7e0,-9px 9px 0 #ece7e0,-10px 10px 0 #ece7e0,-11px 11px 0 #ece7e0,-12px 12px 0 #cfc8be,-13px 13px 0 #ece7e0,-14px 14px 0 #ece7e0,-15px 15px 0 #ece7e0,-16px 16px 0 #ece7e0,-17px 17px 0 #ece7e0,-18px 18px 0 #cfc8be,-19px 19px 0 #ece7e0,-20px 20px 0 #ece7e0,-21px 21px 0 #ece7e0,-22px 22px 0 #ece7e0,-23px 23px 0 #ece7e0,-24px 24px 0 #cfc8be,-25px 25px 0 #ece7e0,-26px 26px 0 #ece7e0,-27px 27px 0 #ece7e0,-28px 28px 0 #ece7e0,-29px 29px 0 #ece7e0,-30px 30px 0 #cfc8be}
+.iso :is(.p1,.p2,.p3) .pill{width:88px;height:176px}
+.iso :is(.p1,.p3) .pill{width:78px;height:156px;font-size:15px}
+.iso :is(.p1,.p2,.p3) .pill span{transform:rotate(90deg)}
+.iso .p4 .pill{width:130px;height:62px;font-size:14px}
+/* em Entendemos, o foco passa de um assunto para o outro */
+.is-in .iso :is(.p1,.p2,.p3) .pill{animation:hz-jr-float 5s var(--ease) calc(var(--d) + .9s) infinite alternate,hz-jr-focus 7.2s var(--ease) infinite}
+.is-in .iso .p2 .pill{animation-delay:calc(var(--d) + .9s),-4.8s}
+.is-in .iso .p3 .pill{animation-delay:calc(var(--d) + .9s),-2.4s}
+@keyframes hz-jr-focus{0%,28%{filter:none;opacity:1}38%,90%{filter:blur(2.5px);opacity:.55}100%{filter:none;opacity:1}}
+.iso .tile{width:150px;height:150px;border-radius:34px;padding:9px;background:conic-gradient(from var(--hz-a),#f15a24,#ff8fb1,#9cc0ff,#ffffff,#f15a24);box-shadow:-1px 1px 0 #d9d3ca,-2px 2px 0 #d9d3ca,-3px 3px 0 #d9d3ca,-4px 4px 0 #d9d3ca,-5px 5px 0 #d9d3ca,-6px 6px 0 #d9d3ca,-7px 7px 0 #d9d3ca,-8px 8px 0 #d9d3ca,-9px 9px 0 #d9d3ca,-10px 10px 0 #d9d3ca,0 0 28px rgba(241,90,36,.35)}
+.is-in .iso .tile{animation:hz-jr-float 5s var(--ease) calc(var(--d) + .9s) infinite alternate,hz-jr-spin 6s linear infinite}
+@keyframes hz-jr-spin{to{--hz-a:360deg}}
+.iso .tile.big{width:200px;height:200px;border-radius:42px}
+.iso .ring{width:100%;height:100%;padding:12px;border-radius:26px;background:rgba(255,255,255,.88)}
+.iso .big .ring{border-radius:34px}
+.iso .face{width:100%;height:100%;border-radius:16px;background:#141414;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px 14px;box-shadow:-2px 2px 0 #000}
+.iso .big .face{border-radius:22px}
+.iso .face span{color:#fff;font:500 14px/1 var(--font-body)}
+.iso .face b{color:var(--logo-orange)}
+.iso .wire{position:absolute;left:-260px;top:-260px;width:520px;height:520px;max-width:none;overflow:visible}
+.iso .wire path{fill:none;stroke:#b9b2a8;stroke-width:2;stroke-dasharray:7 7;opacity:0;transition:opacity .6s var(--ease) .5s}
+.is-in .iso .wire path{opacity:1;animation:hz-jr-dash 1.4s linear infinite}
+@keyframes hz-jr-dash{to{stroke-dashoffset:-28}}
+.iso .wave{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:70px;border:1.5px solid rgba(241,90,36,.45);opacity:0}
+.is-in .iso .wave{animation:hz-jr-wave 3.6s var(--ease) 1s infinite}
+.is-in .iso .wave.w2{animation-delay:2.2s}
+.is-in .iso .wave.w3{animation-delay:3.4s}
+@keyframes hz-jr-wave{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+
+@media(min-width:900px){
+  .hz-jr-step{grid-template-columns:40px minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(32px,5vw,88px);min-height:420px}
+  .hz-jr-rail{grid-row:auto}
+  .hz-jr-copy{padding:0 0 80px}
+  .hz-jr-art{height:380px;margin:0 0 60px;--s:.92}
+}
+@media(prefers-reduced-motion:reduce){
+  .iso .obj,.iso .wire path{transition:none}
+  .is-in .iso :is(.body,.pill,.tile,.wave,.wire path){animation:none!important}
+}
