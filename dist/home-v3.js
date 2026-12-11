@@ -20,7 +20,10 @@
   const campo = document.getElementById('f-interesse');
   if (!campo) return;
   document.querySelectorAll('[data-interesse]').forEach((link) => {
-    link.addEventListener('click', () => { campo.value = link.dataset.interesse; });
+    link.addEventListener('click', () => {
+      const op = campo.querySelector(`input[value="${link.dataset.interesse}"]`) || campo.querySelector('input[value="criar"]');
+      op.checked = true;
+    });
   });
 })();
 

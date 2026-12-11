@@ -198,20 +198,6 @@ body{background:var(--offwhite)}
 }
 @media(prefers-reduced-motion:reduce){.hz-ai-field .hz-caret{animation:none}}
 
-/* ---------- contato ---------- */
-.hz-contact{border-top:var(--rule);display:grid}
-.hz-contact-side{padding:var(--cell-padding);border-bottom:var(--rule);display:grid;gap:20px;align-content:start}
-.hz-contact-side ul{margin:0;padding:0;display:grid;gap:0}
-.hz-contact-side li{list-style:none;padding:14px 0;border-top:var(--rule);font-size:14px;display:flex;gap:12px;align-items:flex-start}
-.hz-form{padding:var(--cell-padding);display:grid;gap:20px}
-.hz-form-two{display:grid;gap:20px}
-.hz-select{height:44px;padding:0 24px;border:1px solid var(--brandblack);border-radius:9999px;background:transparent;font:400 14px/1.3 var(--font-body);color:inherit;width:100%;appearance:none;background-image:var(--ic-chevron--down);background-repeat:no-repeat;background-position:right 20px center;background-size:16px}
-.hz-form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:4px}
-@media(min-width:768px){.hz-form-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:900px){
-  .hz-contact{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  .hz-contact-side{border-bottom:0;border-right:var(--rule)}
-}
 
 /* ---------- barra fixa de contato no celular ---------- */
 .hz-bar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:color-mix(in srgb,var(--offwhite) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--border)}
@@ -665,8 +651,6 @@ body{background:var(--offwhite)}
 @keyframes hz-caret{50%{opacity:0}}
 
 /* ---------- contato: o formulário responde ---------- */
-.hz-form :is(.cv-input,.hz-select):focus-visible{outline:2px solid var(--heroblue);outline-offset:2px}
-.hz-select[aria-invalid="true"]{border-color:var(--destructive)}
 .hz-nope{animation:hz-nope .32s var(--ease)}
 @keyframes hz-nope{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 #f-status{max-width:44ch}
@@ -934,3 +918,34 @@ body{background:var(--offwhite)}
 }
 @media(max-width:760px){.hz-sec-stage{border-radius:10px}.hz-sec-copy{padding:24px}.hz-sec-avs{left:24px;top:24px}}
 @media(prefers-reduced-motion:reduce){.hz-sec-ring{animation:none}}
+
+/* 11. Contato antes do rodapé (referência: WeTransfer, em fundo claro) */
+.hz-cta2-in{width:min(var(--container-site),100%);margin:0 auto;padding:0 var(--gutter)}
+.hz-cta2-top{display:grid;justify-items:center;gap:clamp(28px,3vw,40px);padding:clamp(24px,4vw,56px) 0 clamp(56px,7vw,104px);text-align:center;border-bottom:1px solid rgba(23,23,23,.18)}
+.hz-cta2-big{margin:0;max-width:16ch;font:400 clamp(44px,7.4vw,104px)/1 var(--font-accent);letter-spacing:0;color:var(--brandblack);text-wrap:balance}
+.hz-cta2-grid{display:grid;gap:48px;padding-top:clamp(48px,6vw,96px)}
+.hz-cta2-h{margin:0;max-width:17ch;font:400 clamp(28px,3vw,40px)/1.14 var(--font-accent);letter-spacing:0;color:var(--brandblack)}
+.hz-cta2-alt{margin:20px 0 0;max-width:42ch;font-size:15px;line-height:1.5;color:var(--muted-foreground)}
+.hz-cta2-alt a{color:var(--brandblack);text-decoration:underline;text-underline-offset:3px}
+.hz-cta2-alt a:hover{color:var(--logo-orange)}
+.hz-form{display:grid;gap:8px;max-width:600px}
+.hz-fl-two{display:grid;gap:8px}
+.hz-fl{position:relative;padding-top:14px}
+.hz-fl .cv-input{height:58px;padding:20px 0 6px;border:0;border-bottom:1px solid rgba(23,23,23,.35);border-radius:0;background:transparent;font:400 17px/1.3 var(--font-body);color:var(--brandblack);outline:0}
+.hz-fl label{position:absolute;left:0;top:36px;font:400 17px/1 var(--font-body);color:var(--muted-foreground);pointer-events:none;transform-origin:left top;transition:transform .2s var(--ease),color .2s var(--ease)}
+.hz-fl .cv-input:focus+label,.hz-fl .cv-input:not(:placeholder-shown)+label{transform:translateY(-22px) scale(.76);color:var(--brandblack)}
+.hz-fl-bar{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--brandblack);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.hz-fl .cv-input:focus~.hz-fl-bar{transform:scaleX(1)}
+.hz-fl .cv-input[aria-invalid="true"]{border-bottom-color:var(--destructive)}
+.hz-fl .cv-input[aria-invalid="true"]+label{color:var(--destructive)}
+.hz-chips{margin:28px 0 0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:8px}
+.hz-chips legend{padding:0;margin-bottom:12px;font-size:13px;color:var(--muted-foreground)}
+.hz-chips label{position:relative;cursor:pointer}
+.hz-chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.hz-chips span{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:1px solid rgba(23,23,23,.25);border-radius:9999px;font-size:13px;color:var(--brandblack);transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.hz-chips label:hover span{border-color:var(--brandblack)}
+.hz-chips input:checked+span{background:var(--brandblack);border-color:var(--brandblack);color:#fff}
+.hz-chips input:focus-visible+span{outline:2px solid var(--heroblue);outline-offset:2px}
+.hz-form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
+@media(min-width:640px){.hz-fl-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+@media(min-width:900px){.hz-cta2-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}.hz-form{justify-self:end;width:100%}}

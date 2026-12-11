@@ -8,9 +8,9 @@
 <link rel="icon" href="assets/convertize-logo.svg">
 <link rel="stylesheet" href="cv3.css?v=1796932730">
 <link rel="stylesheet" href="console-mock.css?v=1796844944">
-<link rel="stylesheet" href="home-v3.css?v=1797015257">
+<link rel="stylesheet" href="home-v3.css?v=1797016471">
 <script defer src="cv3.js?v=1796844944"></script>
-<script defer src="home-v3.js?v=1797000032"></script>
+<script defer src="home-v3.js?v=1797016452"></script>
 <script defer src="menu-v3.js?v=1796908001"></script>
 <link rel="stylesheet" href="planetary-fields.css?v=1">
 <link rel="stylesheet" href="reference-opening.css?v=1797014136">
@@ -671,40 +671,40 @@
   </section>
 
   <!-- 11. Contato comercial -->
-  <section class="cv-sheet cv-section" id="contato" aria-labelledby="t-contato">
-    <div class="hz-contact">
-      <div class="hz-contact-side">
-        <h2 class="cv-hserif" id="t-contato">Seu próximo passo começa com uma conversa.</h2>
-        <p class="cv-lg cv-muted">Conte sobre sua operação. Nosso time apresenta as possibilidades da Convertize e conversa com você sobre implantação, migração ou evolução da sua loja.</p>
-        <ul>
-          <li><span class="cv-ic" style="--i:var(--ic-checkmark);--s:18px"></span>Plataforma, layout, integrações e implantação com um parceiro.</li>
-          <li><span class="cv-ic" style="--i:var(--ic-checkmark);--s:18px"></span>Conversa com quem conhece a operação de varejo.</li>
-          <li><span class="cv-ic" style="--i:var(--ic-checkmark);--s:18px"></span>Prefere WhatsApp? <a class="cv-lnk" href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener">Falar agora no WhatsApp</a></li>
-        </ul>
+  <section class="cv-section hz-cta2" id="contato" aria-labelledby="t-contato">
+    <div class="hz-cta2-in">
+      <div class="hz-cta2-top">
+        <h2 class="hz-cta2-big" id="t-contato">Sua loja no ar, do layout ao go&#8209;live</h2>
+        <a class="cv-btn primary" href="https://convertize.com.br/planos/">Ver planos</a>
       </div>
 
-      <form class="hz-form" id="form-contato" aria-labelledby="t-form" novalidate>
-        <p class="cv-eyebrow" id="t-form">Formulário em demonstração · sem envio</p>
-        <div class="hz-form-two">
-          <p class="cv-field"><label for="f-nome">Nome</label><input class="cv-input" id="f-nome" name="nome" type="text" autocomplete="name" required></p>
-          <p class="cv-field"><label for="f-email">E-mail profissional</label><input class="cv-input" id="f-email" name="email" type="email" autocomplete="email" required></p>
-          <p class="cv-field"><label for="f-whats">WhatsApp</label><input class="cv-input" id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required></p>
-          <p class="cv-field"><label for="f-empresa">Empresa ou site</label><input class="cv-input" id="f-empresa" name="empresa" type="text" autocomplete="organization" required></p>
+      <div class="hz-cta2-grid">
+        <div class="hz-cta2-side">
+          <h3 class="hz-cta2-h">Quer conversar sobre a sua operação?</h3>
+          <p class="hz-cta2-alt">Conte um pouco sobre a loja e um especialista da Convertize fala com você. Prefere WhatsApp? <a href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener">Falar agora no WhatsApp</a></p>
         </div>
-        <p class="cv-field"><label for="f-interesse">Principal interesse</label>
-          <select class="hz-select" id="f-interesse" name="interesse">
-            <option value="criar">Criar meu e-commerce</option>
-            <option value="migrar">Migrar de plataforma</option>
-            <option value="evoluir">Evoluir minha operação</option>
-            <option value="whatsapp">Conhecer a Loja WhatsApp</option>
-            <option value="ia">Conhecer a personalização com IA</option>
-          </select>
-        </p>
-        <div class="hz-form-actions">
-          <button class="cv-btn primary" type="submit">Falar com um especialista</button>
-          <span class="hz-note" id="f-status" aria-live="polite">Protótipo: os campos não são enviados a nenhum destino.</span>
-        </div>
-      </form>
+
+        <form class="hz-form" id="form-contato" aria-labelledby="t-contato" novalidate>
+          <div class="hz-fl"><input class="cv-input" id="f-nome" name="nome" type="text" autocomplete="name" placeholder=" " required><label for="f-nome">Nome*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl"><input class="cv-input" id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="f-email">E-mail profissional*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl-two">
+            <div class="hz-fl"><input class="cv-input" id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="f-whats">WhatsApp*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+            <div class="hz-fl"><input class="cv-input" id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder=" " required><label for="f-empresa">Empresa ou site*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          </div>
+          <fieldset class="hz-chips" id="f-interesse">
+            <legend>O que você quer fazer?</legend>
+            <label><input type="radio" name="interesse" value="criar" checked><span>Criar meu e-commerce</span></label>
+            <label><input type="radio" name="interesse" value="migrar"><span>Migrar de plataforma</span></label>
+            <label><input type="radio" name="interesse" value="evoluir"><span>Evoluir minha operação</span></label>
+            <label><input type="radio" name="interesse" value="whatsapp"><span>Loja WhatsApp</span></label>
+            <label><input type="radio" name="interesse" value="ia"><span>Personalização com IA</span></label>
+          </fieldset>
+          <div class="hz-form-actions">
+            <button class="cv-btn primary" type="submit">Falar com um especialista</button>
+            <span class="hz-note" id="f-status" aria-live="polite">Protótipo: os campos ainda não são enviados.</span>
+          </div>
+        </form>
+      </div>
     </div>
   </section>
 
