@@ -592,3 +592,101 @@ body{background:var(--offwhite)}
 .hz-steps.hz-live .hz-iso .ic{transition-delay:.28s}
 .hz-steps.hz-live li.is-on .hz-iso :is(.ia,.ib,.ic){opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.hz-steps.hz-live .hz-iso :is(.ia,.ib,.ic){opacity:1;transform:none;transition:none}}
+
+/* ============================================================
+   Plataforma · maquetes de produto sobre os campos planetários.
+   Kit do console (Inter, carvão, linha de 0,7px, raio 6), uma
+   interação de produto por cartão, disparada ao entrar na tela.
+   Fora do cartão, a cor da marca do lojista é conteúdo (não a
+   cor de ação da Convertize). Status em âmbar/oliva, nunca azul.
+   ============================================================ */
+.hz-mock{
+  --mk-ink:#292524;--mk-mut:#79736c;--mk-line:#e9e6e2;--mk-soft:#f6f5f2;--mk-card:#fff;
+  position:relative;z-index:3;width:min(100%,294px);
+  font:400 12px/1.4 var(--font-body);color:var(--mk-ink);text-align:left;
+  background:var(--mk-card);border-radius:13px;padding:14px;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 20px 44px -22px rgba(28,20,14,.55);
+}
+.hz-mock b{font-weight:500}
+.hz-mock .hz-mk-ph{display:grid;place-items:center;border-radius:8px;background:var(--mk-soft);color:#b9b2a8}
+.hz-mock .hz-mk-ph svg{width:34px;height:44px}
+
+/* ---- 1 · Sua marca: o editor de cor muda a vitrine em tempo real ---- */
+.hz-mock--brand{--mk-brand:#292524}
+.hz-mk-store{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
+.hz-mk-store .hz-mk-ph{width:52px;height:60px}
+.hz-mk-info{display:grid;gap:3px;min-width:0}
+.hz-mk-tag{justify-self:start;padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:500;
+  color:var(--mk-brand);background:color-mix(in srgb,var(--mk-brand) 13%,#fff);
+  transition:color .4s var(--ease),background-color .4s var(--ease)}
+.hz-mk-info>b{font-size:14px}
+.hz-mk-price{color:var(--mk-mut);font-size:12px}
+.hz-mk-buy{margin-top:12px;width:100%;height:36px;border:0;border-radius:7px;cursor:default;
+  background:var(--mk-brand);color:#fff;font:500 12px/1 var(--font-body);
+  transition:background-color .4s var(--ease)}
+.hz-mk-editor{margin-top:13px;padding-top:12px;border-top:.7px solid var(--mk-line);display:grid;gap:9px}
+.hz-mk-ed-lbl{font-size:11px;color:var(--mk-mut)}
+.hz-mk-sw{position:relative;display:flex;gap:12px;padding:1px}
+.hz-mk-sw i{width:22px;height:22px;border-radius:7px;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.06) inset}
+.hz-mk-ring{position:absolute;top:-3px;left:-3px;width:28px;height:28px;border-radius:9px;
+  border:1.5px solid var(--mk-brand);transform:translateX(var(--rx,0));
+  transition:transform .42s var(--ease-out-long),border-color .4s var(--ease)}
+
+/* ---- 2 · Canais de venda: o produto fica parado, o canal troca ---- */
+.hz-mock--channels{padding:12px}
+.hz-mk-tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  padding:3px;border-radius:8px;background:var(--mk-soft);font-size:11px;text-align:center}
+.hz-mk-tabs>span{position:relative;z-index:1;padding:5px 0;color:var(--mk-mut);
+  transition:color .3s var(--ease);white-space:nowrap}
+.hz-mk-tabs>span.is-on{color:var(--mk-ink);font-weight:500}
+.hz-mk-ind{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);
+  border-radius:6px;background:var(--mk-card);box-shadow:0 1px 4px rgba(28,20,14,.14);
+  transform:translateX(calc(var(--ci,0) * 100%));transition:transform .4s var(--ease-out-long)}
+.hz-mk-screen{margin-top:11px;border:.7px solid var(--mk-line);border-radius:9px;overflow:hidden}
+.hz-mk-chrome{display:flex;align-items:center;gap:6px;height:30px;padding:0 11px;
+  border-bottom:.7px solid var(--mk-line);font-size:11px;color:var(--mk-mut);
+  background:var(--mk-soft);transition:background-color .35s var(--ease),color .35s var(--ease)}
+.hz-mk-chrome::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.4;flex:none}
+.hz-mk-chrome-tx,.hz-mk-act-tx{transition:opacity .25s var(--ease)}
+.hz-mk-hold{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:14px 12px}
+.hz-mk-hold .hz-mk-ph{width:48px;height:56px}
+.hz-mk-cap{display:grid;gap:3px}
+.hz-mk-cap b{font-size:13px}
+.hz-mk-cap span{font-size:11px;color:var(--mk-mut)}
+.hz-mk-act{display:flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;
+  border-top:.7px solid var(--mk-line);font-size:11px;font-weight:500;text-align:center;
+  background:var(--mk-ink);color:#fff;transition:background-color .35s var(--ease),color .35s var(--ease)}
+.hz-mock--channels[data-ch="2"] .hz-mk-chrome{background:#e8f3ec;color:#2f7d53}
+.hz-mock--channels[data-ch="2"] .hz-mk-act{background:#e8f3ec;color:#256b43}
+.hz-mock--channels[data-ch="3"] .hz-mk-act{background:var(--mk-soft);color:var(--mk-ink)}
+
+/* ---- 3 · Gestão: o pedido abre e muda de situação ---- */
+.hz-mock--ops{padding:12px}
+.hz-mk-bar{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px 10px;
+  border-bottom:.7px solid var(--mk-line)}
+.hz-mk-bar b{font-size:13px}
+.hz-mk-bar span{font-size:11px;color:var(--mk-mut)}
+.hz-mk-rows{list-style:none;margin:0;padding:4px 0 0;display:grid;gap:1px}
+.hz-mk-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;
+  padding:9px 8px;border-radius:7px;transition:background-color .35s var(--ease)}
+.hz-mk-row.is-active{background:var(--mk-soft)}
+.hz-mk-id{font-variant-numeric:tabular-nums;color:var(--mk-mut);font-size:11px}
+.hz-mk-cli{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hz-mk-chip{justify-self:end;padding:3px 9px;border-radius:9999px;font-size:10px;font-weight:500;
+  color:#8a6a2f;background:#f6efdf;white-space:nowrap;transition:color .3s var(--ease),background-color .3s var(--ease)}
+.hz-mk-chip.is-done{color:#55602f;background:#eef2df}
+.hz-mk-chip.is-flip{animation:hz-chip-flip .34s var(--ease-out-long)}
+@keyframes hz-chip-flip{0%{transform:translateY(-4px);opacity:.3}60%{transform:translateY(1px)}100%{transform:none;opacity:1}}
+.hz-mk-detail{overflow:hidden;max-height:0;opacity:0;
+  transition:max-height .42s var(--ease-out-long),opacity .3s var(--ease),margin .42s var(--ease-out-long)}
+.hz-mk-detail.is-open{max-height:120px;opacity:1;margin-top:8px}
+.hz-mk-dt-lbl{display:block;padding:9px 2px 0;border-top:.7px solid var(--mk-line);font-size:11px;color:var(--mk-mut)}
+.hz-mk-branches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.hz-mk-branches span{display:grid;gap:2px;padding:9px 8px;border-radius:7px;background:var(--mk-soft);
+  font-size:10px;color:var(--mk-mut);text-align:center}
+.hz-mk-branches b{font-size:16px;color:var(--mk-ink)}
+
+@media(prefers-reduced-motion:reduce){
+  .hz-mk-ring,.hz-mk-ind,.hz-mk-detail,.hz-mk-chip,.hz-mk-buy,.hz-mk-tag,.hz-mk-chrome,.hz-mk-act{transition:none}
+  .hz-mk-chip.is-flip{animation:none}
+}

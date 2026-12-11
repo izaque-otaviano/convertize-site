@@ -225,21 +225,11 @@
   .hz-trust-mark { margin-bottom:8px; }
 }
 
-#plataforma .hz-card-layout .hz-scene:has(.hz-ui-brief) {
+#plataforma .hz-card-layout .hz-scene:has(.hz-mock) {
   align-items:center;
-  padding:clamp(16px,3vw,32px);
+  justify-items:center;
+  padding:clamp(18px,3vw,30px) clamp(14px,2.5vw,26px);
 }
-.hz-ui-brief {
-  position:relative;
-  z-index:2;
-  padding:18px;
-  border:1px dashed #c9c4ba;
-  border-radius:10px;
-  background:#fff;
-  color:var(--brandblack);
-}
-.hz-ui-brief strong { display:block; margin-bottom:8px; font-size:14px; font-weight:500; }
-#plataforma .hz-ui-brief p { font-size:14px; line-height:1.5; }
 
 /* Rodapé da Convertize: navegação editorial e símbolo em baixo contraste. */
 .cv-footer.cv-footer-light {

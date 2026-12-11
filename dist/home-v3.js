@@ -222,3 +222,100 @@
     el.addEventListener('input', () => el.removeAttribute('aria-invalid'));
   });
 })();
+
+/* Plataforma: cada maquete de produto roda sua interação enquanto está à vista. */
+(() => {
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // liga um loop só quando o elemento aparece; desliga ao sair.
+  const aoAparecer = (el, liga, desliga) => {
+    let on = false;
+    new IntersectionObserver((es) => {
+      const v = es[0].isIntersecting && es[0].intersectionRatio > .35;
+      if (v && !on) { on = true; liga(); }
+      else if (!v && on) { on = false; desliga && desliga(); }
+    }, { threshold: [.35] }).observe(el);
+  };
+
+  /* 1 · Sua marca — a cor escolhida muda a tag e o botão de compra. */
+  (() => {
+    const m = document.querySelector('.hz-mock--brand');
+    if (!m) return;
+    const sws = [...m.querySelectorAll('.hz-mk-sw i')];
+    const ring = m.querySelector('.hz-mk-ring');
+    const base = sws[0].offsetLeft;
+    const aplica = (i) => {
+      m.style.setProperty('--mk-brand', getComputedStyle(sws[i]).getPropertyValue('--c').trim());
+      ring.style.setProperty('--rx', (sws[i].offsetLeft - base) + 'px');
+    };
+    if (reduz) { aplica(1); return; }
+    let i = 0, t = 0;
+    aplica(0);
+    aoAparecer(m,
+      () => { t = setInterval(() => { i = (i + 1) % sws.length; aplica(i); }, 1500); },
+      () => clearInterval(t));
+  })();
+
+  /* 2 · Canais de venda — o produto fica, o canal troca. */
+  (() => {
+    const m = document.querySelector('.hz-mock--channels');
+    if (!m) return;
+    const tabs = [...m.querySelectorAll('.hz-mk-tabs > span')];
+    const ind = m.querySelector('.hz-mk-ind');
+    const chrome = m.querySelector('.hz-mk-chrome-tx');
+    const act = m.querySelector('.hz-mk-act-tx');
+    const canais = [
+      ['Loja online', 'Adicionar ao carrinho'],
+      ['Aplicativo', 'Comprar no app'],
+      ['Loja no WhatsApp', 'Tem em estoque? Sim'],
+      ['Atendimento no balcão', 'Venda assistida']
+    ];
+    const aplica = (i) => {
+      m.dataset.ch = i;
+      ind.style.setProperty('--ci', i);
+      tabs.forEach((t, k) => t.classList.toggle('is-on', k === i));
+      if (reduz) { chrome.textContent = canais[i][0]; act.textContent = canais[i][1]; return; }
+      chrome.style.opacity = act.style.opacity = '0';
+      setTimeout(() => {
+        chrome.textContent = canais[i][0]; act.textContent = canais[i][1];
+        chrome.style.opacity = act.style.opacity = '1';
+      }, 200);
+    };
+    if (reduz) { aplica(0); return; }
+    let i = 0, t = 0;
+    aplica(0);
+    aoAparecer(m,
+      () => { t = setInterval(() => { i = (i + 1) % canais.length; aplica(i); }, 1900); },
+      () => clearInterval(t));
+  })();
+
+  /* 3 · Gestão — o pedido abre e muda de "Em separação" para "Enviado". */
+  (() => {
+    const m = document.querySelector('.hz-mock--ops');
+    if (!m) return;
+    const row = m.querySelector('.hz-mk-pick');
+    const chip = row.querySelector('.hz-mk-chip');
+    const detail = m.querySelector('.hz-mk-detail');
+    if (reduz) {
+      row.classList.add('is-active'); detail.classList.add('is-open');
+      chip.textContent = 'Enviado'; chip.classList.add('is-done');
+      return;
+    }
+    const passos = [
+      [0,    () => { row.classList.remove('is-active'); detail.classList.remove('is-open');
+                     chip.textContent = 'Em separação'; chip.classList.remove('is-done', 'is-flip'); }],
+      [700,  () => row.classList.add('is-active')],
+      [1250, () => detail.classList.add('is-open')],
+      [2600, () => { chip.textContent = 'Enviado'; chip.classList.add('is-done', 'is-flip'); }],
+      [4600, null]  // segura antes de reiniciar
+    ];
+    let timers = [], loop = 0;
+    const roda = () => {
+      timers = passos.filter(p => p[1]).map(([ms, fn]) => setTimeout(fn, ms));
+      loop = setTimeout(roda, 5200);
+    };
+    aoAparecer(m,
+      roda,
+      () => { clearTimeout(loop); timers.forEach(clearTimeout); });
+  })();
+})();
