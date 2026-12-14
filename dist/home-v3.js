@@ -278,6 +278,8 @@
   const titleEl = document.getElementById('hz-seg-title');
   const btnEl = document.getElementById('hz-seg-btn');
   const featsEl = document.getElementById('hz-seg-feats');
+  // fora da tela, o desenho do modelo escolhido descansa
+  new IntersectionObserver((es) => sec.classList.toggle('il-fora', !es[0].isIntersecting)).observe(sec);
   const DATA = {
     b2c: { t: 'Venda direto ao consumidor, com a sua marca.', b: 'Falar sobre B2C', i: 'b2c',
       f: [['A experiência da sua marca', 'Vitrine, páginas de produto e aplicativo com o seu layout, feitos para o cliente final comprar rápido.'],

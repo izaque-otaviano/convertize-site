@@ -1,0 +1,24 @@
+/* Ilustrações do site: desenho técnico de 0,7px com uma peça em laranja.
+   Regras e exemplos em docs/estilo.html; os desenhos saem de docs/ilustracoes.js */
+.il{--ti:#252525;--tf:var(--logo-orange);display:block;width:100%;height:auto;overflow:visible}
+.il :is(path,circle,ellipse){vector-effect:non-scaling-stroke;stroke-width:.7;stroke-linejoin:round;stroke-linecap:round;transition:stroke .4s,fill .4s}
+.il .l{fill:none;stroke:var(--ti)}
+.il .f{fill:#fff;stroke:var(--ti)}.il .f.b{fill:#faf8f4}.il .f.c{fill:#f3f0ea}
+.il .q{fill:none;stroke:#c9c3b9}.il .g{opacity:.6}.il .qf{fill:#f7f5f1;stroke:#c9c3b9}
+.il .p{fill:none;stroke:var(--ti);stroke-width:1;stroke-dasharray:.01 4.5}
+.il .o{fill:#fde3d8;stroke:var(--tf)}.il .o.b{fill:#fbcdbb}.il .o.c{fill:#f7b39a}
+.il .ol{fill:none;stroke:var(--tf)}.il .od{fill:var(--tf);stroke:none}
+/* um movimento por desenho, só no que está ativo: sai e chega devagar, depois descansa */
+:is(.hz-seg-tab.is-on,.hz-ps.is-on) .mv{animation:6s cubic-bezier(.6,.02,.16,1) var(--at,0s) infinite both}
+.is-on .levar{animation-name:il-levar!important}.is-on .trocar{animation-name:il-trocar!important}.is-on .pousar{animation-name:il-pousar!important}
+.is-on .erguer{animation-name:il-erguer!important}.is-on .viajar{animation-name:il-viajar!important;animation-duration:4s!important}.is-on .encaixar{animation-name:il-encaixar!important}
+.hz-ps .mv{animation-duration:5s!important;animation-iteration-count:1!important}
+.hz-ps .viajar{animation-iteration-count:infinite!important}
+@keyframes il-levar{0%,18%{transform:none}42%,78%{transform:translate(var(--x),var(--y));opacity:1}84%{transform:translate(var(--x),var(--y));opacity:0}85%{transform:none;opacity:0}92%,100%{transform:none;opacity:1}}
+@keyframes il-trocar{0%,14%{transform:none}36%,62%{transform:translate(var(--x),var(--y))}86%,100%{transform:none}}
+@keyframes il-pousar{0%,6%{transform:translateY(-34px);opacity:0}32%,100%{transform:none;opacity:1}}
+@keyframes il-erguer{0%,14%{transform:none}38%,74%{transform:translateY(-16px)}96%,100%{transform:none}}
+@keyframes il-encaixar{0%,8%{transform:translate(var(--x),var(--y))}38%,100%{transform:none}}
+@keyframes il-viajar{0%{transform:none;opacity:0}12%{transform:none;opacity:1}48%{transform:translate(var(--x),var(--y));opacity:1}56%,100%{transform:translate(var(--x),var(--y));opacity:0}}
+.hz-passos.is-fora .mv,#modelos.il-fora .mv{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.il .mv{animation:none!important}}
