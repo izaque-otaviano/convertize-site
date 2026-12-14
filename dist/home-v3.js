@@ -128,44 +128,35 @@
 })();
 
 /* Loja WhatsApp: navegação e compra simuladas em loop, só enquanto à vista.
-   Vitrine → sacola → pagamento Pix → pedido confirmado, e volta. */
+   O celular percorre vitrine, sacola, Pix e confirmação; o painel acompanha. */
 (() => {
-  const wapp = document.querySelector('.hz-wapp');
-  if (!wapp) return;
-  const scr = wapp.querySelector('.hz-wapp-scr');
-  const badge = wapp.querySelector('.hz-wst-badge');
-  const toast = wapp.querySelector('.hz-wapp-toast');
-  const add = wapp.querySelector('.hz-wst-add');
-  const btnPay = wapp.querySelector('#hz-go-pay');
-  const btnDone = wapp.querySelector('#hz-go-done');
-  const step = (n) => { scr.dataset.step = n; };
-  const pulse = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
-
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { step(0); badge.textContent = '1'; return; }
-
-  let timers = [], loop = 0;
-  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-  const roda = () => {
-    timers = [];
-    step(0); badge.textContent = '1'; toast.classList.remove('show');
-    at(700,  () => pulse(add, 'tap'));
-    at(950,  () => { badge.textContent = '2'; pulse(badge, 'pop'); toast.classList.add('show'); });
-    at(2450, () => toast.classList.remove('show'));
-    at(2550, () => step(1));                 // sacola
-    at(4100, () => pulse(btnPay, 'tap'));
-    at(4450, () => step(2));                 // pagamento Pix
-    at(6100, () => pulse(btnDone, 'tap'));
-    at(6450, () => step(3));                 // pedido confirmado
-    loop = setTimeout(roda, 9300);
-  };
-  const para = () => { clearTimeout(loop); timers.forEach(clearTimeout); timers = []; toast.classList.remove('show'); };
-
+  const zap = document.querySelector('.hz-zap');
+  if (!zap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const mais = zap.querySelectorAll('.hz-zp-card em');
+  const btn = zap.querySelectorAll('.hz-zp-btn');
+  const n = zap.querySelector('[data-n]');
+  const total = zap.querySelector('[data-t]');
+  const pix = zap.querySelector('[data-p]');
+  const PRECO = [0, 189, 268];
+  const passo = (k) => { zap.dataset.step = k; pix.textContent = ['–', '–', 'Aberto', 'Pago'][k]; };
+  const itens = (k) => { zap.dataset.itens = k; n.textContent = k; total.textContent = 'R$ ' + PRECO[k]; };
+  const toque = (el) => { el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); };
+  const ROTEIRO = [
+    [0, () => { passo(0); itens(0); }],
+    [1300, () => toque(mais[0])], [1500, () => itens(1)],
+    [2700, () => toque(mais[1])], [2900, () => itens(2)],
+    [4300, () => passo(1)],
+    [6100, () => toque(btn[0])], [6400, () => passo(2)],
+    [8300, () => toque(btn[1])], [8700, () => passo(3)],
+  ];
+  let timers = [];
+  const roda = () => { timers = ROTEIRO.map(([ms, fn]) => setTimeout(fn, ms)).concat(setTimeout(roda, 13500)); };
+  const para = () => { timers.forEach(clearTimeout); timers = []; };
   let on = false;
   new IntersectionObserver((es) => {
-    const v = es[0].isIntersecting && es[0].intersectionRatio > .4;
-    if (v && !on) { on = true; loop = setTimeout(roda, 500); }
-    else if (!v && on) { on = false; para(); step(0); }
-  }, { threshold: [.4] }).observe(wapp);
+    const v = es[0].isIntersecting;
+    if (v && !on) { on = true; roda(); } else if (!v && on) { on = false; para(); }
+  }, { threshold: .35 }).observe(zap);
 })();
 
 /* MCP: o terminal digita um pedido por vez, só enquanto está à vista. */
