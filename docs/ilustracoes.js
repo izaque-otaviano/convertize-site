@@ -60,3 +60,13 @@ s = s.replace(/(<div class="hz-ps-art">)<svg[\s\S]*?<\/svg>/g, (m, a) => a + svg
 if (i !== 4) throw new Error('etapas: ' + i);
 fs.writeFileSync(ARQ, s);
 console.log('ok', Math.round(Object.values(modelos).concat(etapas).join('').length / 1024) + ' KB');
+
+/* versões soltas, com estilo e movimento embutidos (brand book, apresentações) */
+const css = fs.readFileSync(path.join(__dirname, '../dist/ilustra.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/var\(--logo-orange\)/g, '#f15a24').replace(/:is\(\.hz-seg-tab\.is-on,\.hz-ps\.is-on\) /g, '.il ').replace(/\.is-on /g, '.il ')
+  .split('\n').filter((l) => l && !/hz-/.test(l)).join('');
+const DIR = path.join(__dirname, 'ilustracoes');
+fs.mkdirSync(DIR, { recursive: true });
+const solto = (nome, vb, corpo) => { const [, , w, h] = vb.split(' '); fs.writeFileSync(path.join(DIR, nome + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" class="il" width="${w * 2}" height="${h * 2}" viewBox="${vb}"><style>${css}</style>${corpo}</svg>`); };
+for (const [id, corpo] of Object.entries(modelos)) solto(id, VM, corpo);
+['entender', 'criar', 'preparar', 'no-ar'].forEach((n, k) => solto('etapa-' + (k + 1) + '-' + n, VE, etapas[k]));
