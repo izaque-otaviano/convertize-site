@@ -813,13 +813,13 @@ body{background:var(--offwhite)}
    A foto entra em multiply, então a areia clara some no tan do bloco. */
 .hz-ct{--l:rgba(37,37,37,.32);--m:#66635e}
 .hz-ct-bloco{position:relative;isolation:isolate;overflow:hidden;width:min(1480px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%);border-radius:14px;background:var(--tan);color:var(--brandblack);
-  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(48px,8vw,120px);padding:clamp(48px,7vw,104px) max(24px,calc((100% - var(--container-site))/2 + 24px))}
-.hz-ct-bloco::before{content:"";position:absolute;z-index:-1;left:0;bottom:-170px;width:min(68%,980px);aspect-ratio:1.5;--y:linear-gradient(#0000 8%,#0002 20%,#0008 38%,#000 60%);--z:linear-gradient(90deg,#0000 2%,#0002 14%,#0008 30%,#000 52%);background:url(assets/img/01-lua-cratera-768.jpg) center/cover;opacity:.84;transform:scaleX(-1);-webkit-mask:var(--y),var(--z);-webkit-mask-composite:source-in;mask:var(--y) intersect,var(--z)}
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(48px,8vw,120px);padding:clamp(48px,7vw,104px) max(24px,calc((min(1480px,100vw - 32px) - var(--container-site))/2 + 24px))}
+.hz-ct-bloco::before{content:"";position:absolute;z-index:-1;left:0;bottom:-170px;width:min(68%,980px);aspect-ratio:1.5;--y:linear-gradient(#0000 8%,#0002 20%,#0008 38%,#000 60%);--z:linear-gradient(90deg,#0000 2%,#0002 14%,#0008 30%,#000 52%);background:url(assets/img/01-lua-cratera-2000.webp) center/cover;opacity:.84;transform:scaleX(-1);-webkit-mask:var(--y),var(--z);-webkit-mask-composite:source-in;mask:var(--y) intersect,var(--z)}
 .hz-ct-lado{display:flex;flex-direction:column;align-items:flex-start;min-height:min(600px,62vw)}
 .hz-ct-h{margin:0;font:400 clamp(38px,4.9vw,68px)/1.06 var(--font-accent);letter-spacing:0;text-wrap:balance}
 .hz-ct-lado p{margin:24px 0 0;max-width:34ch;font-size:17px;line-height:1.5;color:#55524d}
 .hz-ct-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px;font-size:15px}
-.hz-ct-links a{display:inline-flex;align-items:center;gap:9px;padding:6px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--l);transition:color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.hz-ct-links a{white-space:nowrap;display:inline-flex;align-items:center;gap:9px;padding:6px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--l);transition:color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
 .hz-ct-links svg{width:18px;height:18px}
 .hz-ct-links a:hover{color:var(--logo-orange);border-color:currentColor}
 .hz-ct a:focus-visible,.hz-ct button:focus-visible{outline:2px solid var(--heroblue);outline-offset:4px;border-radius:4px}
@@ -831,7 +831,7 @@ body{background:var(--offwhite)}
 .hz-fl .cv-input{height:60px;padding:22px 0 6px;border:0;border-bottom:1px solid var(--l);border-radius:0;background:transparent;font:400 17px/1.3 var(--font-body);color:var(--brandblack);caret-color:var(--logo-orange);outline:0;transition:border-color .2s var(--ease),background-color 9999s}
 .hz-fl:hover .cv-input{border-bottom-color:var(--brandblack)}
 .hz-fl .cv-input:-webkit-autofill{-webkit-text-fill-color:var(--brandblack)}
-.hz-fl label{position:absolute;left:0;top:38px;font:400 17px/1 var(--font-body);color:var(--m);pointer-events:none;transform-origin:left top;transition:transform .2s var(--ease),color .2s var(--ease)}
+.hz-fl label{position:absolute;left:0;top:38px;white-space:nowrap;font:400 17px/1 var(--font-body);color:var(--m);pointer-events:none;transform-origin:left top;transition:transform .2s var(--ease),color .2s var(--ease)}
 .hz-fl .cv-input:focus+label,.hz-fl .cv-input:not(:placeholder-shown)+label{transform:translateY(-22px) scale(.76)}
 .hz-fl .cv-input:focus+label{color:var(--brandblack)}
 .hz-fl-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brandblack);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -841,7 +841,7 @@ body{background:var(--offwhite)}
 .hz-form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
 .hz-ct .hz-note{color:var(--m)}
 @media(min-width:640px){.hz-fl-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
-@media(max-width:899px){
+@media(max-width:1023px){
   .hz-ct-bloco{grid-template-columns:minmax(0,1fr);padding-bottom:min(58vw,420px)}
   .hz-ct-lado{min-height:0}
   .hz-ct-bloco::before{width:100%;bottom:0}
