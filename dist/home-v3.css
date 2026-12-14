@@ -809,43 +809,42 @@ body{background:var(--offwhite)}
 @media(max-width:760px){.hz-sec-stage{border-radius:10px}.hz-sec-copy{padding:24px}}
 @media(prefers-reduced-motion:reduce){.hz-sec-ring{animation:none}}
 
-/* 11. Contato: fecho escuro sobre o basalto noturno.
-   A foto entra em lighten, então o preto dela some no charcoal do bloco. */
-.hz-ct{--l:rgba(254,253,251,.3);--m:#a9a7a3}
-.hz-ct-bloco{position:relative;isolation:isolate;overflow:hidden;width:min(1480px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%);border-radius:14px;background:var(--charcoal);color:var(--offwhite);
+/* 11. Contato: fecho claro sobre a cratera da Lua.
+   A foto entra em multiply, então a areia clara some no tan do bloco. */
+.hz-ct{--l:rgba(37,37,37,.32);--m:#66635e}
+.hz-ct-bloco{position:relative;isolation:isolate;overflow:hidden;width:min(1480px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%);border-radius:14px;background:var(--tan);color:var(--brandblack);
   display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(48px,8vw,120px);padding:clamp(48px,7vw,104px) max(24px,calc((100% - var(--container-site))/2 + 24px))}
-.hz-ct-bloco::before{content:"";position:absolute;z-index:-1;left:0;bottom:0;width:min(66%,960px);aspect-ratio:1.5;background:url(assets/img/10-basalto-noturno-768.jpg) center/cover;transform:scaleX(-1);mix-blend-mode:lighten;filter:brightness(1.3);
-  -webkit-mask:linear-gradient(transparent 4%,#000 62%),linear-gradient(90deg,transparent,#000 42%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent 4%,#000 62%) intersect,linear-gradient(90deg,transparent,#000 42%)}
-.hz-ct-lado{display:flex;flex-direction:column;align-items:flex-start;min-height:min(520px,60vw)}
+.hz-ct-bloco::before{content:"";position:absolute;z-index:-1;left:0;bottom:-170px;width:min(68%,980px);aspect-ratio:1.5;--y:linear-gradient(#0000 8%,#0002 20%,#0008 38%,#000 60%);--z:linear-gradient(90deg,#0000 2%,#0002 14%,#0008 30%,#000 52%);background:url(assets/img/01-lua-cratera-768.jpg) center/cover;opacity:.84;transform:scaleX(-1);-webkit-mask:var(--y),var(--z);-webkit-mask-composite:source-in;mask:var(--y) intersect,var(--z)}
+.hz-ct-lado{display:flex;flex-direction:column;align-items:flex-start;min-height:min(600px,62vw)}
 .hz-ct-h{margin:0;font:400 clamp(38px,4.9vw,68px)/1.06 var(--font-accent);letter-spacing:0;text-wrap:balance}
-.hz-ct-lado p{margin:24px 0 0;max-width:34ch;font-size:17px;line-height:1.5;color:#cfccc6}
+.hz-ct-lado p{margin:24px 0 0;max-width:34ch;font-size:17px;line-height:1.5;color:#55524d}
 .hz-ct-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px;font-size:15px}
 .hz-ct-links a{display:inline-flex;align-items:center;gap:9px;padding:6px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--l);transition:color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
 .hz-ct-links svg{width:18px;height:18px}
 .hz-ct-links a:hover{color:var(--logo-orange);border-color:currentColor}
-.hz-ct a:focus-visible,.hz-ct button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+.hz-ct a:focus-visible,.hz-ct button:focus-visible{outline:2px solid var(--heroblue);outline-offset:4px;border-radius:4px}
 .hz-ct button:focus-visible{border-radius:9999px}
 .hz-form{display:grid;gap:10px;align-content:start}
 .hz-ct-t{margin:0 0 6px;font:500 18px/1.3 var(--font-body);letter-spacing:0}
 .hz-fl-two{display:grid;gap:10px}
 .hz-fl{position:relative;padding-top:14px;min-width:0}
-.hz-fl .cv-input{height:60px;padding:22px 0 6px;border:0;border-bottom:1px solid var(--l);border-radius:0;background:transparent;font:400 17px/1.3 var(--font-body);color:var(--offwhite);caret-color:var(--logo-orange);outline:0;transition:border-color .2s var(--ease),background-color 9999s}
-.hz-fl:hover .cv-input{border-bottom-color:rgba(254,253,251,.6)}
-.hz-fl .cv-input:-webkit-autofill{-webkit-text-fill-color:var(--offwhite)}
+.hz-fl .cv-input{height:60px;padding:22px 0 6px;border:0;border-bottom:1px solid var(--l);border-radius:0;background:transparent;font:400 17px/1.3 var(--font-body);color:var(--brandblack);caret-color:var(--logo-orange);outline:0;transition:border-color .2s var(--ease),background-color 9999s}
+.hz-fl:hover .cv-input{border-bottom-color:var(--brandblack)}
+.hz-fl .cv-input:-webkit-autofill{-webkit-text-fill-color:var(--brandblack)}
 .hz-fl label{position:absolute;left:0;top:38px;font:400 17px/1 var(--font-body);color:var(--m);pointer-events:none;transform-origin:left top;transition:transform .2s var(--ease),color .2s var(--ease)}
 .hz-fl .cv-input:focus+label,.hz-fl .cv-input:not(:placeholder-shown)+label{transform:translateY(-22px) scale(.76)}
-.hz-fl .cv-input:focus+label{color:var(--offwhite)}
-.hz-fl-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--offwhite);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.hz-fl .cv-input:focus+label{color:var(--brandblack)}
+.hz-fl-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brandblack);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .hz-fl .cv-input:focus~.hz-fl-bar{transform:scaleX(1)}
-.hz-fl .cv-input[aria-invalid="true"]{border-bottom-color:#ff8f7a}
-.hz-fl .cv-input[aria-invalid="true"]+label{color:#ff8f7a}
+.hz-fl .cv-input[aria-invalid="true"]{border-bottom-color:var(--destructive)}
+.hz-fl .cv-input[aria-invalid="true"]+label{color:var(--destructive)}
 .hz-form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
 .hz-ct .hz-note{color:var(--m)}
 @media(min-width:640px){.hz-fl-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
 @media(max-width:899px){
   .hz-ct-bloco{grid-template-columns:minmax(0,1fr);padding-bottom:min(58vw,420px)}
   .hz-ct-lado{min-height:0}
-  .hz-ct-bloco::before{width:100%;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+  .hz-ct-bloco::before{width:100%;bottom:0}
 }
 @media(max-width:760px){.hz-ct-bloco{border-radius:10px}}
 
