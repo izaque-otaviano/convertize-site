@@ -210,9 +210,9 @@
 
 /* pausa: aparece ao passar o mouse, com o teclado ou quando está pausado */
 .fm-p{position:absolute;z-index:3;right:12px;bottom:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(20,16,14,.72);color:#fff;cursor:pointer;opacity:0;transition:opacity .2s,background-color .2s}
-:is(.fm,.cf):hover .fm-p,.fm-p:focus-visible,.pausado .fm-p{opacity:1}.fm-p:hover{background:#14100e}
+.fm:hover .fm-p,.fm-p:focus-visible,.pausado .fm-p{opacity:1}.fm-p:hover{background:#14100e}
 .fm-p:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .fm-p svg{width:17px;height:17px}.fm-p .tocar,.pausado .fm-p .pausar{display:none}.pausado .fm-p .tocar{display:block}
-@media(hover:none){:is(.fm,.cf):not(.pausado) .fm-p:not(:focus-visible){opacity:0}}
+@media(hover:none){.fm:not(.pausado) .fm-p:not(:focus-visible){opacity:0}}
 .fm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){.fm-v{aspect-ratio:4/4.7;border-radius:10px}}
