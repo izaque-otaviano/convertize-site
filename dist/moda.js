@@ -1,23 +1,6 @@
 /* Página de moda: um movimento por quadro, só enquanto ele está na tela. */
 (() => {
-  // links do menu que apontam para seções da home
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]'), h = a && a.getAttribute('href');
-    if (!h || h === '#' || document.getElementById(h.slice(1))) return;
-    e.preventDefault(); location.href = 'index.html' + h;
-  });
-  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // `passo` avança a cena e devolve quanto esperar; com o mouse em cima, espera
-  const ciclo = (el, inicio, passo) => {
-    if (!el || reduz) return;
-    let t = 0, vista = false, mouse = false, espera = inicio;
-    const agenda = () => { clearTimeout(t); if (vista && !mouse && !document.hidden) t = setTimeout(() => { espera = passo(); agenda(); }, espera); };
-    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { mouse = true; agenda(); } });
-    el.addEventListener('pointerleave', () => { mouse = false; agenda(); });
-    document.addEventListener('visibilitychange', agenda);
-    new IntersectionObserver((es) => { vista = es[0].isIntersecting; agenda(); }, { threshold: .4 }).observe(el);
-  };
-  const so = (l, i) => l.forEach((e, k) => e.classList.toggle('on', k === i));
+  const { ciclo, so } = window.Seg;
 
   /* arara: a fila anda uma peça e a do meio ganha a cor */
   const ar = document.querySelector('.md-arara'), ol = ar.querySelector('ol'), leg = ar.querySelector('p');
@@ -56,9 +39,4 @@
   const mostra = () => { it.forEach((e, i) => e.classList.toggle('on', i < k)); pt.forEach((e, i) => e.classList.toggle('on', i < k)); tot.textContent = 'R$ ' + val.slice(0, k).reduce((a, b) => a + b, 0); };
   mostra();
   ciclo(l, 1800, () => { k = k >= it.length ? 0 : k + 1; mostra(); return k === it.length ? 3800 : k ? 1300 : 900; });
-
-  /* fases: o desenho de cada fase se move na sua vez */
-  const f = document.querySelector('.md-f'), li = [...f.children]; let w = 0;
-  so(li, 0); li.forEach((e, i) => e.classList.toggle('is-on', i === 0));
-  ciclo(f, 5200, () => { w = (w + 1) % 3; li.forEach((e, i) => e.classList.toggle('is-on', i === w)); return 5200; });
 })();
