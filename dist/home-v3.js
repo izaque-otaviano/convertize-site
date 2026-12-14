@@ -231,20 +231,43 @@
   });
 })();
 
-/* Sua marca: a fachada vira o site e o aplicativo, e volta. Sozinha, enquanto
-   está à vista; espera com o mouse em cima e fica no digital sem animações. */
+/* Plataforma: três movimentos suaves, um por card. Andam sozinhos enquanto estão
+   à vista, esperam com o mouse em cima e não rodam com movimento reduzido. */
 (() => {
-  const m = document.querySelector('.pz-marca');
-  if (!m) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { m.dataset.slide = 1; return; }
-  let t = 0, vista = false, mouse = false;
-  const agenda = () => {
-    clearTimeout(t);
-    if (vista && !mouse) t = setTimeout(() => { m.dataset.slide = m.dataset.slide === '0' ? 1 : 0; agenda(); }, m.dataset.slide === '0' ? 3200 : 4800);
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // `passo` avança a cena e devolve quanto esperar até o próximo
+  const ciclo = (sel, inicio, passo, parado) => {
+    const m = document.querySelector(sel);
+    if (!m) return;
+    if (reduz) { parado(m); return; }
+    let t = 0, vista = false, mouse = false, espera = inicio;
+    const agenda = () => {
+      clearTimeout(t);
+      if (vista && !mouse) t = setTimeout(() => { espera = passo(m); agenda(); }, espera);
+    };
+    m.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { mouse = true; agenda(); } });
+    m.addEventListener('pointerleave', () => { mouse = false; agenda(); });
+    new IntersectionObserver((es) => { vista = es[0].isIntersecting; agenda(); }, { threshold: .5 }).observe(m);
   };
-  m.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { mouse = true; agenda(); } });
-  m.addEventListener('pointerleave', () => { mouse = false; agenda(); });
-  new IntersectionObserver((es) => { vista = es[0].isIntersecting; agenda(); }, { threshold: .5 }).observe(m);
+
+  // a fachada vira o site e o aplicativo, e volta
+  ciclo('.pz-marca', 3200, (m) => { const v = m.dataset.slide === '0'; m.dataset.slide = v ? 1 : 0; return v ? 4800 : 3200; }, (m) => { m.dataset.slide = 1; });
+
+  // cada canal manda a sua venda para a mesma lista de pedidos
+  ciclo('.pz-canais', 2400, (m) => { m.dataset.ch = (+m.dataset.ch + 1) % 4; return 2800; }, () => {});
+
+  // o pedido atravessa o quadro; no fim some e um novo entra pela primeira coluna
+  ciclo('.pz-oper', 2000, (m) => {
+    if (m.classList.contains('sai')) {
+      m.classList.add('corta'); m.classList.remove('sai'); m.dataset.et = 0;
+      void m.offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => m.classList.remove('corta')));
+      return 2400;
+    }
+    if (m.dataset.et === '3') { m.classList.add('sai'); return 600; }
+    m.dataset.et = +m.dataset.et + 1;
+    return m.dataset.et === '3' ? 3200 : 2200;
+  }, (m) => { m.dataset.et = 2; });
 })();
 
 /* Modelos atendidos: clicar num cartão troca o conteúdo abaixo. */

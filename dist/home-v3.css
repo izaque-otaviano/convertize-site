@@ -614,22 +614,36 @@ body{background:var(--offwhite)}
 .pz-canais li{display:grid;justify-content:center;justify-items:center;gap:8px;font-size:13px;line-height:18px;color:var(--mut)}
 .pz-canais li{grid-template-rows:auto auto}.pz-canais li i{order:2;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink)}
 .pz-canais li svg{width:21px;height:21px}
-.pz-fios{width:100%;height:60px}.pz-fios path{stroke:var(--ln);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:stroke .4s var(--ease)}
-.pz-ped{display:flex;align-items:center;gap:9px;height:44px;padding:0 20px;border-radius:22px;background:#fff;font-weight:500}.pz-ped svg{width:17px;height:17px}
-.pz-oper{grid-template-columns:min(100%,320px)}
-.pz-oper p{margin:0 0 34px!important;font-size:16px!important;line-height:22px!important;font-weight:500;color:var(--ink)!important;text-align:center}
-.pz-oper p span{display:block;font-size:14px;font-weight:400;color:var(--mut)}
-.pz-oper ol{display:grid;grid-template-columns:repeat(4,1fr);width:100%;margin:0;padding:0;list-style:none}
-.pz-oper li{position:relative;display:grid;justify-content:center;justify-items:center;gap:11px;font-size:13px;line-height:18px;color:var(--ink);white-space:nowrap}
-.pz-oper li+li::before{content:"";position:absolute;right:calc(50% + 14px);width:calc(100% - 28px);top:13px;height:1.5px;background:var(--ink);transition:background-color .35s var(--ease)}
-.pz-oper li i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;transition:background-color .35s var(--ease),color .35s var(--ease)}.pz-oper li svg{width:14px;height:14px;stroke-width:2.4}
-.pz-oper li:last-child{color:var(--mut);transition:color .35s var(--ease)}.pz-oper li:last-child::before{background:var(--ln)}.pz-oper li:last-child i{background:#fff;color:transparent}
-@media(hover:hover){
-  .hz-bene-panel:hover .pz-fios path{stroke:var(--ink)}
-  .hz-bene-panel:hover .pz-oper li:last-child{color:var(--ink)}.hz-bene-panel:hover .pz-oper li:last-child::before{background:var(--ink)}.hz-bene-panel:hover .pz-oper li:last-child i{background:var(--ink);color:#fff}
-}
-@media(min-width:851px) and (max-width:1100px){.pz{padding-inline:2px}.pz-telas{zoom:.8}.pz-canais li,.pz-oper li{font-size:12px}.pz-canais li i{width:46px;height:46px}}
-@media(max-width:850px){.pz-canais,.pz-oper{height:224px}}
+.pz-canais li{transition:color .5s var(--ease)}.pz-canais li i{transition:background-color .5s var(--ease),color .5s var(--ease)}
+.pz-fios{width:100%;height:60px;overflow:visible}.pz-fios path{stroke:var(--ln);stroke-width:1.2}
+/* a venda entra por um canal, percorre o fio e vira pedido */
+.pz-fios .vivo path{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;transition:opacity .5s var(--ease),stroke-dashoffset 0s .5s}
+.pz-canais[data-ch="0"] .vivo path:nth-child(1),.pz-canais[data-ch="1"] .vivo path:nth-child(2),.pz-canais[data-ch="2"] .vivo path:nth-child(3),.pz-canais[data-ch="3"] .vivo path:nth-child(4){opacity:1;stroke-dashoffset:0;transition:opacity .2s,stroke-dashoffset 1s cubic-bezier(.5,0,.2,1) .15s}
+.pz-canais[data-ch="0"] li:nth-child(1),.pz-canais[data-ch="1"] li:nth-child(2),.pz-canais[data-ch="2"] li:nth-child(3),.pz-canais[data-ch="3"] li:nth-child(4){color:var(--ink)}
+.pz-canais[data-ch="0"] li:nth-child(1) i,.pz-canais[data-ch="1"] li:nth-child(2) i,.pz-canais[data-ch="2"] li:nth-child(3) i,.pz-canais[data-ch="3"] li:nth-child(4) i{background:var(--ink);color:#fff}
+.pz-rol{display:grid;margin-left:-3px;overflow:hidden;font-variant-numeric:tabular-nums}.pz-rol i{grid-area:1/1;opacity:0;transform:translateY(9px);transition:opacity .25s .8s,transform .5s var(--ease-out-long) .8s}
+.pz-canais[data-ch="0"] .pz-rol i:nth-child(1),.pz-canais[data-ch="1"] .pz-rol i:nth-child(2),.pz-canais[data-ch="2"] .pz-rol i:nth-child(3),.pz-canais[data-ch="3"] .pz-rol i:nth-child(4){opacity:1;transform:none;transition-delay:.9s}
+.pz-ped{display:flex;align-items:center;gap:7px;height:44px;padding:0 20px;border-radius:22px;background:#fff;font-weight:500}.pz-ped svg{width:17px;height:17px}
+/* o quadro de pedidos: um pedido atravessa as quatro etapas */
+.pz-oper{grid-template-columns:320px}
+.kb{--k:82px;--e:cubic-bezier(.6,.02,.16,1);position:relative;display:grid;grid-template-columns:repeat(4,74px);gap:8px;width:320px}
+.kb-c{height:222px;padding:9px 5px;border-radius:11px;background:#e9e6e0;overflow:hidden}
+.kb-c>b{display:block;height:24px;padding-left:3px;font-size:12px;line-height:16px;color:var(--mut);white-space:nowrap;transition:color .5s var(--ease)}
+.kb-c>div{display:grid;gap:6px;transition:transform 1s var(--e)}
+.kb-c span{height:41px;padding:7px 8px 0;border-radius:8px;background:#fff;font-size:11.5px;line-height:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+.kb-c u{display:block;width:30px;height:3px;margin-top:6px;border-radius:2px;background:#e4e0da}
+.kb-p{position:absolute;left:5px;top:33px;width:64px;height:88px;padding:4px;border-radius:9px;background:#fff;box-shadow:0 8px 18px -8px rgba(37,37,37,.35);transition:transform 1s var(--e),opacity .4s var(--ease)}
+.kb-p img{width:56px;height:56px;object-fit:cover;border-radius:6px}.kb-p b{display:block;padding:4px 3px 0;font-size:11.5px;line-height:16px;font-variant-numeric:tabular-nums}
+.kb-p i{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--ink);color:#fff;transform:scale(0);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}.kb-p i svg{width:11px;height:11px}
+[data-et="1"] .kb-p{transform:translateX(82px)}[data-et="2"] .kb-p{transform:translateX(164px)}[data-et="3"] .kb-p{transform:translateX(246px)}
+[data-et="3"] .kb-p i{transform:none;transition-delay:.9s}
+[data-et="0"] .kb-c:nth-child(1)>div,[data-et="1"] .kb-c:nth-child(2)>div,[data-et="2"] .kb-c:nth-child(3)>div,[data-et="3"] .kb-c:nth-child(4)>div{transform:translateY(94px)}
+[data-et="0"] .kb-c:nth-child(1)>b,[data-et="1"] .kb-c:nth-child(2)>b,[data-et="2"] .kb-c:nth-child(3)>b,[data-et="3"] .kb-c:nth-child(4)>b{color:var(--ink)}
+.pz-oper.sai .kb-p{opacity:0}
+.pz-oper.corta .kb-p{transition:none;opacity:0}
+@media(min-width:851px) and (max-width:1100px){.pz{padding-inline:2px}.pz-telas,.kb{zoom:.78}.pz-oper{grid-template-columns:auto}.pz-canais li{font-size:12px}.pz-canais li i{width:46px;height:46px}}
+@media(max-width:850px){.pz-canais{height:224px}.pz-oper{padding-inline:0;grid-template-columns:auto}}
+@media(max-width:374px){.pz-telas,.kb{zoom:.84}}
 @media(prefers-reduced-motion:reduce){.pz *{transition:none!important}}
 
 /* ---------- modelos de e-commerce atendidos ----------
