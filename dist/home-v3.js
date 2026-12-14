@@ -101,30 +101,30 @@
   })();
 })();
 
-/* Implantação: o trilho de cada etapa fica laranja com a rolagem e a cena se monta quando aparece. */
+/* Implantação: a régua da etapa ativa é o relógio. Com o mouse, vale a etapa apontada;
+   no celular, a que está no meio da tela. */
 (() => {
-  const steps = Array.from(document.querySelectorAll('.hz-jr-step'));
-  if (!steps.length) return;
-  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-in'); });
-  }, { threshold: .35 });
-  steps.forEach((li) => (reduz ? li.classList.add('is-in') : io.observe(li)));
-  let raf = 0;
-  const pintar = () => {
-    raf = 0;
-    const alvo = innerHeight * .55;
-    steps.forEach((li) => {
-      const r = li.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (alvo - r.top) / r.height));
-      li.style.setProperty('--p', reduz ? (r.top < alvo ? 1 : 0) : p.toFixed(4));
-      li.classList.toggle('is-on', r.top < alvo);
-    });
-  };
-  const pedir = () => { if (!raf) raf = requestAnimationFrame(pintar); };
-  addEventListener('scroll', pedir, { passive: true });
-  addEventListener('resize', pedir);
-  pintar();
+  const ol = document.querySelector('.hz-passos');
+  if (!ol) return;
+  const etapas = Array.from(ol.children);
+  const ativa = (li) => etapas.forEach((e) => e.classList.toggle('is-on', e === li));
+  const umaColuna = matchMedia('(max-width: 599px)');
+  const meio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting && umaColuna.matches) ativa(e.target);
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  etapas.forEach((li) => {
+    meio.observe(li);
+    li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') ativa(li); });
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  ol.classList.add('is-fora');
+  const modo = () => ol.classList.toggle('is-auto', !umaColuna.matches);
+  umaColuna.addEventListener('change', modo);
+  modo();
+  ol.addEventListener('animationend', (e) => {
+    if (e.animationName === 'hz-ps-regua') ativa(etapas[(etapas.indexOf(e.target.closest('.hz-ps')) + 1) % etapas.length]);
+  });
+  new IntersectionObserver((es) => ol.classList.toggle('is-fora', !es[0].isIntersecting), { threshold: .2 }).observe(ol);
 })();
 
 /* Loja WhatsApp: navegação e compra simuladas em loop, só enquanto à vista.
