@@ -9,7 +9,7 @@
 .il .o{fill:#fde3d8;stroke:var(--tf)}.il .o.b{fill:#fbcdbb}.il .o.c{fill:#f7b39a}
 .il .ol{fill:none;stroke:var(--tf)}.il .od{fill:var(--tf);stroke:none}
 /* um movimento por desenho, só no que está ativo: sai e chega devagar, depois descansa */
-:is(.hz-seg-tab.is-on,.hz-ps.is-on) .mv{animation:6s cubic-bezier(.6,.02,.16,1) var(--at,0s) infinite both}
+:is(.hz-seg-tab,.hz-ps,.md-f li).is-on .mv{animation:6s cubic-bezier(.6,.02,.16,1) var(--at,0s) infinite both}
 .is-on .levar{animation-name:il-levar!important}.is-on .trocar{animation-name:il-trocar!important}.is-on .pousar{animation-name:il-pousar!important}
 .is-on .erguer{animation-name:il-erguer!important}.is-on .viajar{animation-name:il-viajar!important;animation-duration:4s!important}.is-on .encaixar{animation-name:il-encaixar!important}
 .is-on .virar{animation-name:il-virar!important}.is-on .ligar{animation-name:il-ligar!important}.is-on .sinal{animation-name:il-sinal!important}.is-on .acender{animation-name:il-acender!important}.is-on .firmar{animation-name:il-firmar!important}
