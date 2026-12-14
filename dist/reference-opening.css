@@ -143,7 +143,7 @@
 @media(min-width:992px) { #inicio .cv-hero h1.hz-rot { font-size:48px; } }
 #inicio .hz-rot-1 { font-size:1em; line-height:inherit; margin-bottom:.14em; }
 #inicio .cv-hero .cv-lg { font-size:clamp(17px,2.4vw,24px); max-width:610px; }
-#inicio .hz-hero-proof { font-size:16px; }
+#inicio .hz-hero-proof { font-size:15px; }
 
 /* Três demonstrações lado a lado, com recortes da UI sobre a fotografia. */
 #plataforma .hz-card-layout { display:block; }
