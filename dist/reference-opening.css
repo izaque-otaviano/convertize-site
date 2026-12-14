@@ -1,5 +1,5 @@
 /* UI centralizada em um campo de superfície planetária. */
-.rf-stage.planet-field{position:relative;left:50%;transform:translateX(-50%);width:min(1480px,calc(100vw - 32px));margin:28px 0 48px;padding:clamp(48px,7vw,90px) 16px;border-radius:14px;display:grid;place-items:center;min-width:0}
+.rf-stage.planet-field{position:relative;left:50%;transform:translateX(-50%);width:min(1480px,calc(100vw - 32px));margin:28px 0 48px;padding:clamp(48px,7vw,90px) 16px;border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0}
 .rf-stage.planet-field>.rf-dashboard{position:relative;top:auto;left:auto;width:min(var(--container-site),calc(100vw - 2 * var(--gutter)));max-width:100%;margin:0;border-radius:9px;border:1px solid rgba(37,37,37,.10);background:#fff;overflow:hidden;box-shadow:0 24px 58px rgba(35,22,17,.24)}
 .rf-dashboard img{width:100%;height:auto;display:block}
 .rf-dashboard figcaption{font:400 12px/18px var(--font-body);color:#777;background:#fff;padding:7px 12px;text-align:right}
@@ -71,7 +71,8 @@
   #plataforma .hz-bene { grid-template-columns:minmax(0,220px) minmax(0,1fr); column-gap:clamp(60px,12vw,190px); }
 }
 
-#plataforma .hz-bene { padding:0 clamp(0px,2vw,16px); }
+#plataforma .hz-bene { padding:0; }
+#plataforma>.cv-head { padding-inline:0; }
 #plataforma .hz-bene-list { width:min(100%,168px); }
 #plataforma .hz-bene-list a {
   position:relative; padding:9px 0; border-bottom:1px solid var(--border);
