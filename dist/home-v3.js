@@ -231,19 +231,20 @@
   });
 })();
 
-/* Sua marca: loja física e, em seguida, site e aplicativo. Troca devagar enquanto
-   está à vista; para de vez quando a pessoa escolhe um dos dois. */
+/* Sua marca: a fachada vira o site e o aplicativo, e volta. Sozinha, enquanto
+   está à vista; espera com o mouse em cima e fica no digital sem animações. */
 (() => {
   const m = document.querySelector('.pz-marca');
   if (!m) return;
-  const bs = [...m.querySelectorAll('.pz-tr button')];
-  let t = 0, livre = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const vai = (i) => { m.dataset.slide = i; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
-  const para = () => { clearInterval(t); t = 0; };
-  bs.forEach((b, i) => b.addEventListener('click', () => { livre = false; para(); vai(i); }));
-  new IntersectionObserver((es) => {
-    if (es[0].isIntersecting && livre) { if (!t) t = setInterval(() => vai(m.dataset.slide === '0' ? 1 : 0), 4500); } else para();
-  }, { threshold: .5 }).observe(m);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { m.dataset.slide = 1; return; }
+  let t = 0, vista = false, mouse = false;
+  const agenda = () => {
+    clearTimeout(t);
+    if (vista && !mouse) t = setTimeout(() => { m.dataset.slide = m.dataset.slide === '0' ? 1 : 0; agenda(); }, m.dataset.slide === '0' ? 3200 : 4800);
+  };
+  m.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { mouse = true; agenda(); } });
+  m.addEventListener('pointerleave', () => { mouse = false; agenda(); });
+  new IntersectionObserver((es) => { vista = es[0].isIntersecting; agenda(); }, { threshold: .5 }).observe(m);
 })();
 
 /* Modelos atendidos: clicar num cartão troca o conteúdo abaixo. */
