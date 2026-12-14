@@ -809,14 +809,11 @@ body{background:var(--offwhite)}
 @media(max-width:760px){.hz-sec-stage{border-radius:10px}.hz-sec-copy{padding:24px}}
 @media(prefers-reduced-motion:reduce){.hz-sec-ring{animation:none}}
 
-/* 11. Contato: fecho claro sobre a cratera da Lua.
-   A foto entra em multiply, então a areia clara some no tan do bloco. */
+/* 11. Contato: chamada e formulário num bloco só, no tan da marca. */
 .hz-ct{--l:rgba(37,37,37,.32);--m:#66635e}
-.hz-ct-bloco{position:relative;isolation:isolate;overflow:hidden;width:min(1480px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%);border-radius:14px;background:var(--tan);color:var(--brandblack);
-  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(48px,8vw,120px);padding:clamp(48px,7vw,104px) max(24px,calc((min(1480px,100vw - 32px) - var(--container-site))/2 + 24px))}
-.hz-ct-bloco::before{content:"";position:absolute;z-index:-1;left:0;bottom:-170px;width:min(68%,980px);aspect-ratio:1.5;--y:linear-gradient(#0000 8%,#0002 20%,#0008 38%,#000 60%);--z:linear-gradient(90deg,#0000 2%,#0002 14%,#0008 30%,#000 52%);background:url(assets/img/01-lua-cratera-2000.webp) center/cover;opacity:.84;transform:scaleX(-1);-webkit-mask:var(--y),var(--z);-webkit-mask-composite:source-in;mask:var(--y) intersect,var(--z)}
-.hz-ct-lado{display:flex;flex-direction:column;align-items:flex-start;min-height:min(600px,62vw)}
-.hz-ct-h{margin:0;font:400 clamp(38px,4.9vw,68px)/1.06 var(--font-accent);letter-spacing:0;text-wrap:balance}
+.hz-ct-bloco{width:min(var(--container-site),calc(100vw - 32px));margin:0 auto;border-radius:14px;background:var(--tan);color:var(--brandblack);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(40px,6vw,80px);padding:clamp(40px,6vw,80px) clamp(24px,5vw,64px)}
+.hz-ct-lado{display:flex;flex-direction:column;align-items:flex-start}
+.hz-ct-h{margin:0;font:400 clamp(38px,4.7vw,60px)/1.06 var(--font-accent);letter-spacing:0;text-wrap:balance}
 .hz-ct-lado p{margin:24px 0 0;max-width:34ch;font-size:17px;line-height:1.5;color:#55524d}
 .hz-ct-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px;font-size:15px}
 .hz-ct-links a{white-space:nowrap;display:inline-flex;align-items:center;gap:9px;padding:6px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--l);transition:color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
@@ -842,9 +839,7 @@ body{background:var(--offwhite)}
 .hz-ct .hz-note{color:var(--m)}
 @media(min-width:640px){.hz-fl-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
 @media(max-width:1023px){
-  .hz-ct-bloco{grid-template-columns:minmax(0,1fr);padding-bottom:min(58vw,420px)}
-  .hz-ct-lado{min-height:0}
-  .hz-ct-bloco::before{width:100%;bottom:0}
+  .hz-ct-bloco{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){.hz-ct-bloco{border-radius:10px}}
 
