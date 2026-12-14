@@ -101,8 +101,8 @@
   })();
 })();
 
-/* Implantação: a régua da etapa ativa é o relógio. Com o mouse, vale a etapa apontada;
-   no celular, a que está no meio da tela. */
+/* Implantação: a régua da etapa ativa é o relógio. Não reage ao mouse;
+   no celular, vale a que está no meio da tela. */
 (() => {
   const ol = document.querySelector('.hz-passos');
   if (!ol) return;
@@ -112,10 +112,7 @@
   const meio = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting && umaColuna.matches) ativa(e.target);
   }), { rootMargin: '-50% 0px -50% 0px' });
-  etapas.forEach((li) => {
-    meio.observe(li);
-    li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') ativa(li); });
-  });
+  etapas.forEach((li) => meio.observe(li));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   ol.classList.add('is-fora');
   const modo = () => ol.classList.toggle('is-auto', !umaColuna.matches);
