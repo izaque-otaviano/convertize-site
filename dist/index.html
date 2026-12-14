@@ -17,6 +17,10 @@
 <link rel="stylesheet" href="results.css?v=1797262547">
 <script defer src="results.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A minha loja sai do ar durante a migração?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Sua loja atual segue no ar até o go-live. A nova loja só entra no lugar quando está testada e pronta."}}, {"@type": "Question", "name": "O meu SEO é mantido na migração?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Redirecionamos todas as URLs da sua loja atual para as novas, para manter o seu SEO."}}, {"@type": "Question", "name": "Quanto tempo leva para a loja entrar no ar?", "acceptedAnswer": {"@type": "Answer", "text": "Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento."}}, {"@type": "Question", "name": "O que está incluso no projeto?", "acceptedAnswer": {"@type": "Answer", "text": "Layout sob medida, configuração da plataforma, migração, integrações e o lançamento. O time da Convertize conduz cada etapa, na mesma contratação."}}, {"@type": "Question", "name": "E o meu ERP e os meus meios de pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "As integrações fazem parte do projeto. No diagnóstico mapeamos os sistemas que você usa e definimos como conectá-los à loja."}}, {"@type": "Question", "name": "Depois do go-live, quem cuida de banners e promoções?", "acceptedAnswer": {"@type": "Answer", "text": "Você. Depois do lançamento, você tem autonomia para trocar banners, criar novas áreas de banner e montar landing pages. O suporte da Convertize acompanha sua operação."}}, {"@type": "Question", "name": "Posso montar a loja com a minha IA ou com a minha agência?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Você escolhe: a Convertize faz o projeto inteiro, a sua IA monta e ajusta a loja conectada à plataforma, ou uma agência desenvolve sobre a plataforma."}}]}</script>
+<link rel="stylesheet" href="demo/demo.css?v=1797263494">
+<script defer src="demo/dados.js?v=1797263494"></script>
+<script defer src="demo/nucleo.js?v=1797263494"></script>
+<script defer src="demo/visao.js?v=1797263494"></script>
 </head>
 <body>
 <a class="cv-skip" href="#conteudo">Ir para o conteúdo</a>
@@ -92,9 +96,32 @@
 
     <div class="rf-stage planet-field planet-field--mars" aria-label="Demonstração da plataforma Convertize">
       <span class="planet-calm" aria-hidden="true"></span>
-      <figure class="rf-dashboard planet-object">
-        <img src="assets/dashboard-original.jpg" alt="Interface da plataforma Convertize: visão geral com indicadores de vendas, gráficos, pedidos e notificações." width="2400" height="1130">
-      </figure>
+      <div class="cd-caixa" role="region" aria-label="Demonstração interativa do console da Convertize">
+        <noscript><img src="assets/dashboard-original.jpg" alt="Interface da plataforma Convertize: visão geral com indicadores de vendas, gráficos, pedidos e notificações." width="2400" height="1130" style="width:100%;height:auto;border-radius:10px"></noscript>
+        <div class="cd">
+          <div class="cd-nav">
+            <div class="cd-loja"><img src="assets/logo/simbolo-convertize.svg" alt="" width="22" height="20"><span><b>Sua Loja</b><small>loja.suamarca.com</small></span></div>
+            <p class="cd-exp" id="cd-exp">Explore o console</p>
+            <div class="cd-abas" role="tablist" aria-labelledby="cd-exp">
+              <button type="button" role="tab" id="cd-aba-visao" data-tela="visao" aria-controls="cd-tela" aria-selected="true"><svg class="cd-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Visão geral</span></button>
+              <button type="button" role="tab" id="cd-aba-whatsapp" data-tela="whatsapp" aria-controls="cd-tela" aria-selected="false" tabindex="-1"><svg class="cd-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg><span>Loja WhatsApp</span><span class="cd-ex">Experimente</span></button>
+              <button type="button" role="tab" id="cd-aba-pedidos" data-tela="pedidos" aria-controls="cd-tela" aria-selected="false" tabindex="-1"><svg class="cd-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span>Pedidos</span></button>
+              <button type="button" role="tab" id="cd-aba-loja" data-tela="loja" aria-controls="cd-tela" aria-selected="false" tabindex="-1"><svg class="cd-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/><rect x="15" y="14" width="6" height="7" rx="1.5"/></svg><span>Personalizar loja</span></button>
+            </div>
+            <div class="cd-pe"><span>Dados de demonstração</span><button type="button" data-reiniciar><svg class="cd-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reiniciar demonstração</button></div>
+          </div>
+          <div class="cd-centro">
+            <div class="cd-corpo">
+              <div class="cd-topo"><span>Sua Loja</span><svg class="cd-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><h3 class="cd-titulo">Visão geral</h3></div>
+              <div class="cd-tela" id="cd-tela" role="tabpanel" aria-labelledby="cd-aba-visao"></div>
+            </div>
+            <div class="cd-veu"></div>
+            <div class="cd-gaveta" role="dialog" aria-labelledby="cd-gav-t" inert></div>
+          </div>
+          <p class="cd-aviso cd-sr" role="status"></p>
+        </div>
+      </div>
+      <noscript><style>.cd{display:none}</style></noscript>
       <!-- Fundo: Marte, MRO/HiRISE, PIA25351. NASA/JPL-Caltech/University of Arizona.
            Fonte: https://www.jpl.nasa.gov/images/pia25351-dunes-in-meridiani-planum/
            Modificações: recorte e tratamento cromático em CSS. -->
