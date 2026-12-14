@@ -439,3 +439,84 @@
     new IntersectionObserver((es) => sec.classList.toggle('is-fora', !es[0].isIntersecting), { threshold: .4 }).observe(palco);
   }
 })();
+
+/* Integrações: a busca acende as marcas. Enquanto ninguém digita, o campo
+   demonstra sozinho alguns nomes, só com a seção à vista. */
+(() => {
+  const campo = document.getElementById('ig-q');
+  const res = document.getElementById('ig-r');
+  const ul = document.querySelector('.hz-ig');
+  if (!campo || !res || !ul) return;
+  const limpa = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.\s-]+/g, ' ').trim();
+  const itens = Array.from(ul.children).map((li) => ({ li, nome: li.dataset.n, tipo: li.dataset.t, chave: limpa([li.dataset.n, li.dataset.a].join(' ')) }));
+  // atendidas, mas fora da parede de logos
+  [['Mercado Pago', 'Pagamentos', ''], ['Jamef', 'Entrega', ''], ['Total Express', 'Entrega', ''], ['Plugg.to', 'Marketplaces', 'pluggto']]
+    .forEach(([nome, tipo, a]) => itens.push({ li: null, nome, tipo, chave: limpa(nome + ' ' + a) }));
+  const TIPOS = { ERP: 'erp gestao', Pagamentos: 'pagamentos gateway', Entrega: 'entrega frete transportadora', Marketing: 'marketing', Marketplaces: 'marketplaces', Antifraude: 'antifraude' };
+  const PADRAO = res.textContent;
+  const casa = (texto, q) => (' ' + texto).includes(' ' + q);
+  const lista = (n) => (n.length < 2 ? n[0] : n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1]);
+
+  const procura = (v) => {
+    const q = limpa(v);
+    if (q.length < 2) return null;
+    const porNome = itens.filter((i) => casa(i.chave, q));
+    if (porNome.length) return { achados: porNome };
+    const tipo = q.length > 2 && Object.keys(TIPOS).find((t) => casa(TIPOS[t], q));
+    return { tipo, achados: tipo ? itens.filter((i) => i.tipo === tipo) : [] };
+  };
+  const acende = (r) => {
+    const on = !!(r && r.achados.length);
+    ul.classList.toggle('is-busca', on);
+    itens.forEach((i) => i.li && i.li.classList.toggle('is-on', on && r.achados.includes(i)));
+  };
+  const escreve = (partes) => { res.replaceChildren(...partes); };
+  const forte = (t) => { const b = document.createElement('b'); b.textContent = t; return b; };
+
+  let espera = 0;
+  campo.addEventListener('input', () => {
+    const r = procura(campo.value);
+    acende(r);
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      if (!r) return escreve([PADRAO]);
+      const nomes = r.achados.map((i) => i.nome);
+      const linha = document.createElement('span');
+      if (nomes.length) {
+        linha.append('Sim, já integra: ', forte(lista(nomes)), '.');
+      } else {
+        const a = document.createElement('a');
+        a.href = '#contato';
+        a.textContent = 'Falar com um especialista';
+        linha.append(forte(campo.value.trim()), ' não está nesta lista. Nossa equipe configura a integração durante a implantação. ', a);
+      }
+      escreve([linha]);
+    }, 350);
+  });
+  campo.form.addEventListener('submit', (e) => e.preventDefault());
+
+  // demonstração
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const NOMES = ['TOTVS', 'Correios', 'Mercado Livre', 'SAP'];
+  const VAZIO = campo.placeholder;
+  let t = 0, k = 0, parado = true;
+  const depois = (ms, fn) => { t = setTimeout(fn, ms); };
+  const demo = () => {
+    const nome = NOMES[k++ % NOMES.length];
+    let i = 0;
+    const tecla = () => {
+      campo.placeholder = nome.slice(0, ++i);
+      if (i < nome.length) return depois(85, tecla);
+      acende(procura(nome));
+      depois(2200, () => { acende(null); campo.placeholder = VAZIO; depois(1600, demo); });
+    };
+    tecla();
+  };
+  const para = () => { clearTimeout(t); parado = true; campo.placeholder = VAZIO; acende(procura(campo.value)); };
+  let usado = false;
+  ['focus', 'input'].forEach((ev) => campo.addEventListener(ev, () => { if (!usado) { usado = true; para(); } }));
+  new IntersectionObserver((es) => {
+    const v = es[0].isIntersecting;
+    if (v && parado && !usado) { parado = false; depois(900, demo); } else if (!v && !parado) para();
+  }, { threshold: .4 }).observe(ul);
+})();

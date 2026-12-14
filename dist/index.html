@@ -8,9 +8,9 @@
 <link rel="icon" href="assets/convertize-logo.svg">
 <link rel="stylesheet" href="cv3.css?v=1796932730">
 <link rel="stylesheet" href="console-mock.css?v=1796844944">
-<link rel="stylesheet" href="home-v3.css?v=1797260381">
+<link rel="stylesheet" href="home-v3.css?v=1797260837">
 <script defer src="cv3.js?v=1796844944"></script>
-<script defer src="home-v3.js?v=1797260381"></script>
+<script defer src="home-v3.js?v=1797260824"></script>
 <script defer src="menu-v3.js?v=1797256964"></script>
 <link rel="stylesheet" href="planetary-fields.css?v=1">
 <link rel="stylesheet" href="reference-opening.css?v=1797014136">
@@ -512,17 +512,37 @@
 
   <!-- 9. Integrações e infraestrutura -->
   <section class="cv-sheet cv-section" id="integracoes" aria-labelledby="t-integracoes">
-    <div class="cv-head left">
-      <p class="cv-eyebrow">Integrações e infraestrutura</p>
-      <h2 class="cv-h2" id="t-integracoes">Conectada, rápida e segura.</h2>
-      <p class="cv-lg cv-muted">Pagamentos, entrega e gestão conectados à sua operação por API, em infraestrutura em nuvem. As integrações fazem parte do projeto.</p>
+    <div class="cv-head">
+      <p class="cv-eyebrow">Integrações</p>
+      <h2 class="cv-h2" id="t-integracoes">Conecta com o que você já usa.</h2>
     </div>
-    <div class="cv-cells c4 hz-int">
-      <div><h3 class="cv-h6">Pagamentos</h3><ul><li>PIX</li><li>Visa</li><li>Mastercard</li><li>Mercado Pago</li><li>PagSeguro</li></ul></div>
-      <div><h3 class="cv-h6">Entrega</h3><ul><li>Correios</li><li>Jadlog</li><li>Melhor Envio</li></ul></div>
-      <div><h3 class="cv-h6">Gestão</h3><ul><li>Bling</li><li>Tiny</li><li class="hz-int-ask"><a href="#perguntas">E o meu ERP?</a></li></ul></div>
-      <div><h3 class="cv-h6">Marketing</h3><ul><li>Google</li><li>Meta</li></ul></div>
-    </div>
+    <form class="hz-ig-busca" role="search">
+      <label class="cv-sr" for="ig-q">Qual sistema você usa?</label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="ig-q" type="search" autocomplete="off" spellcheck="false" placeholder="Qual sistema você usa?" aria-describedby="ig-r">
+    </form>
+    <p class="hz-ig-res" id="ig-r" aria-live="polite">As integrações fazem parte do projeto.</p>
+    <ul class="hz-ig">
+      <li data-n="SAP" data-t="ERP" data-a=""><i style="--w:50px;--h:50px;--m:url(assets/int/sap.svg)"></i><b class="cv-sr">SAP</b></li>
+      <li data-n="Pix" data-t="Pagamentos" data-a=""><i style="--w:26px;--h:26px;--m:url(assets/int/pix.svg)"></i><b>Pix</b></li>
+      <li data-n="Mercado Livre" data-t="Marketplaces" data-a="meli ml"><i style="--w:26px;--h:26px;--m:url(assets/int/mercadopago.svg)"></i><b>Mercado Livre</b></li>
+      <li data-n="RD Station" data-t="Marketing" data-a="rd"><i style="--w:107px;--h:24px;--m:url(assets/int/rdstation.svg)"></i><b class="cv-sr">RD Station</b></li>
+      <li data-n="Correios" data-t="Entrega" data-a="sedex pac"><i style="--w:35px;--h:26px;--m:url(assets/int/correios.svg)"></i><b>Correios</b></li>
+      <li data-n="TOTVS" data-t="ERP" data-a="protheus"><i style="--w:26px;--h:26px;--m:url(assets/int/totvs.svg)"></i><b>TOTVS</b></li>
+      <li data-n="Visa" data-t="Pagamentos" data-a="cartão"><i style="--w:62px;--h:62px;--m:url(assets/int/visa.svg)"></i><b class="cv-sr">Visa</b></li>
+      <li data-n="Bling" data-t="ERP" data-a=""><i style="--w:62px;--h:30px;--m:url(assets/int/bling.svg)"></i><b class="cv-sr">Bling</b></li>
+      <li data-n="Google" data-t="Marketing" data-a="analytics ga4 tag manager gtm ads"><i style="--w:26px;--h:26px;--m:url(assets/int/google.svg)"></i><b>Google</b></li>
+      <li data-n="Jadlog" data-t="Entrega" data-a=""><i style="--w:22px;--h:26px;--m:url(assets/int/jadlog.svg)"></i><b>Jadlog</b></li>
+      <li data-n="ClearSale" data-t="Antifraude" data-a="fraude"><i style="--w:120px;--h:26px;--m:url(assets/int/clearsale.svg)"></i><b class="cv-sr">ClearSale</b></li>
+      <li data-n="Olist Tiny" data-t="ERP" data-a="tiny"><i style="--w:66px;--h:32px;--m:url(assets/int/olist.svg)"></i><b class="cv-sr">Olist Tiny</b></li>
+      <li data-n="Melhor Envio" data-t="Entrega" data-a=""><i style="--w:74px;--h:34px;--m:url(assets/int/melhorenvio.svg)"></i><b class="cv-sr">Melhor Envio</b></li>
+      <li data-n="Meta" data-t="Marketing" data-a="facebook instagram pixel"><i style="--w:26px;--h:26px;--m:url(assets/int/meta.svg)"></i><b>Meta</b></li>
+      <li data-n="Pagar.me" data-t="Pagamentos" data-a="pagarme stone"><i style="--w:118px;--h:32px;--m:url(assets/int/pagarme.svg)"></i><b class="cv-sr">Pagar.me</b></li>
+      <li data-n="Intelipost" data-t="Entrega" data-a=""><i style="--w:127px;--h:26px;--m:url(assets/int/intelipost.svg)"></i><b class="cv-sr">Intelipost</b></li>
+      <li data-n="Mastercard" data-t="Pagamentos" data-a="cartão"><i style="--w:26px;--h:26px;--m:url(assets/int/mastercard.svg)"></i><b>Mastercard</b></li>
+      <li data-n="PagSeguro" data-t="Pagamentos" data-a="pagbank"><i style="--w:26px;--h:26px;--m:url(assets/int/pagseguro.svg)"></i><b>PagSeguro</b></li>
+    </ul>
+    <p class="hz-ig-api">E qualquer outro sistema pela API. <a class="cv-lnk" href="https://convertize.com.br/developer-portal/">Ver a documentação</a></p>
   </section>
 
   <!-- 9b. Segurança -->

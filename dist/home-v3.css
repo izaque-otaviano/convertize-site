@@ -403,12 +403,6 @@ body{background:var(--offwhite)}
 @media(min-width:768px){.cv-hero{padding-top:64px}}
 
 /* 9. Integrações e infraestrutura: cada conexão vira uma pílula */
-.hz-int h3{margin-bottom:14px}
-.hz-int ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-content:start;font-size:13px;line-height:1.2;color:var(--brandblack)}
-.hz-int li{display:inline-flex;align-items:center;min-height:34px;padding:7px 14px;border:1px solid var(--input);border-radius:9999px;background:var(--white)}
-.hz-int li.hz-int-ask{padding:0;border-style:dashed;border-color:var(--brandblack)}
-.hz-int li.hz-int-ask a{display:inline-flex;align-items:center;min-height:32px;padding:7px 14px;border-radius:inherit;color:inherit;text-decoration:none;transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
-.hz-int li.hz-int-ask a:hover,.hz-int li.hz-int-ask a:focus-visible{background:var(--brandblack);color:#fff}
 
 /* 7. Depoimento */
 .hz-demo-tall{height:380px}
@@ -884,3 +878,33 @@ body{background:var(--offwhite)}
   .hz-ps :is(.hz-ps-tx,.hz-ps-art){border-right:1px solid var(--lin)}
 }
 @media(prefers-reduced-motion:reduce){.hz-ps *,.hz-ps-art::before{transition:none!important}}
+
+/* ---------- integrações: busca e parede de marcas ----------
+   Os logos são máscaras de uma cor só. A busca acende o que encontra. */
+.cv-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hz-ig-busca{position:relative;width:min(100% - 32px,460px);margin:-12px auto 0}
+.hz-ig-busca svg{position:absolute;left:20px;top:16px;width:20px;height:20px;color:var(--muted-foreground);pointer-events:none}
+.hz-ig-busca input{display:block;width:100%;height:52px;padding:0 22px 0 52px;border:1px solid #d5cfc5;border-radius:9999px;background:var(--white);font:400 16px/1 var(--font-body);color:var(--brandblack);appearance:none;transition:border-color var(--dur-fast) var(--ease)}
+.hz-ig-busca input::placeholder{color:var(--muted-foreground);opacity:1}
+.hz-ig-busca input:hover,.hz-ig-busca input:focus{border-color:var(--brandblack)}
+.hz-ig-busca input:focus-visible{outline:2px solid var(--heroblue);outline-offset:2px}
+.hz-ig-res{display:grid;place-items:center;min-height:48px;margin:12px auto 32px;padding:0 20px;max-width:62ch;text-align:center;font-size:15px;line-height:1.5;color:var(--muted-foreground);text-wrap:balance}
+.hz-ig-res b{font-weight:500;color:var(--brandblack)}
+.hz-ig-res a{color:var(--brandblack);text-underline-offset:3px}
+.hz-ig-res a:hover{color:var(--logo-orange)}
+.hz-ig{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid #e6e1d9;border-width:1px 0 0 1px}
+.hz-ig li{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;height:104px;padding:0 10px;border:1px solid #e6e1d9;border-width:0 1px 1px 0;color:#57534d;transition:color .35s var(--ease),opacity .35s var(--ease),background-color .35s var(--ease)}
+.hz-ig i{flex:none;width:var(--w);height:var(--h);background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.hz-ig b:not(.cv-sr){font:500 16px/1.1 var(--font-body);white-space:nowrap}
+.hz-ig.is-busca li{opacity:.28}
+.hz-ig.is-busca li.is-on{opacity:1;color:var(--brandblack);background:var(--tan)}
+.hz-ig-api{margin:28px 0 0;text-align:center;font-size:15px;color:var(--muted-foreground)}
+@media(max-width:959px){.hz-ig li{height:92px}.hz-ig i{zoom:.85}.hz-ig b:not(.cv-sr){font-size:14px;white-space:normal}}
+@media(max-width:700px){
+  .hz-ig{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--gutter)}
+  .hz-ig li{height:76px;gap:6px;padding:0 4px}
+  .hz-ig i{zoom:.74}
+  .hz-ig b:not(.cv-sr){font-size:12.5px}
+  .hz-ig-res{min-height:72px;margin-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){.hz-ig li{transition:none}}
