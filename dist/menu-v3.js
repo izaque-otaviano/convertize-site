@@ -71,7 +71,7 @@
       t: 'Clientes',
       groups: [{ i: [
         ['Conheça nossos clientes', '', C + 'clientes/'],
-        ['Projeto publicado', '', '#caso'],
+        ['Depoimentos', '', '#depoimento'],
       ] }],
       ed: [{ t: 'Farma Ponte', d: 'Loja publicada com a Convertize.', h: C + 'clientes/', img: 'farmaponte.webp', pos: 'top', cta: 'Conhecer os clientes' }],
     },
