@@ -124,38 +124,6 @@
   new IntersectionObserver((es) => ol.classList.toggle('is-fora', !es[0].isIntersecting), { threshold: .2 }).observe(ol);
 })();
 
-/* Loja WhatsApp: navegação e compra simuladas em loop, só enquanto à vista.
-   O celular percorre vitrine, sacola, Pix e confirmação; o painel acompanha. */
-(() => {
-  const zap = document.querySelector('.hz-zap');
-  if (!zap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const mais = zap.querySelectorAll('.hz-zp-card em');
-  const btn = zap.querySelectorAll('.hz-zp-btn');
-  const n = zap.querySelector('[data-n]');
-  const total = zap.querySelector('[data-t]');
-  const pix = zap.querySelector('[data-p]');
-  const PRECO = [0, 189, 268];
-  const passo = (k) => { zap.dataset.step = k; pix.textContent = ['–', '–', 'Aberto', 'Pago'][k]; };
-  const itens = (k) => { zap.dataset.itens = k; n.textContent = k; total.textContent = 'R$ ' + PRECO[k]; };
-  const toque = (el) => { el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); };
-  const ROTEIRO = [
-    [0, () => { passo(0); itens(0); }],
-    [1300, () => toque(mais[0])], [1500, () => itens(1)],
-    [2700, () => toque(mais[1])], [2900, () => itens(2)],
-    [4300, () => passo(1)],
-    [6100, () => toque(btn[0])], [6400, () => passo(2)],
-    [8300, () => toque(btn[1])], [8700, () => passo(3)],
-  ];
-  let timers = [];
-  const roda = () => { timers = ROTEIRO.map(([ms, fn]) => setTimeout(fn, ms)).concat(setTimeout(roda, 13500)); };
-  const para = () => { timers.forEach(clearTimeout); timers = []; };
-  let on = false;
-  new IntersectionObserver((es) => {
-    const v = es[0].isIntersecting;
-    if (v && !on) { on = true; roda(); } else if (!v && on) { on = false; para(); }
-  }, { threshold: .35 }).observe(zap);
-})();
-
 /* MCP: o terminal digita um pedido por vez, só enquanto está à vista. */
 (() => {
   const tipo = document.getElementById('hz-type');
