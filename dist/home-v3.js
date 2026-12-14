@@ -231,6 +231,21 @@
   });
 })();
 
+/* Sua marca: loja física e, em seguida, site e aplicativo. Troca devagar enquanto
+   está à vista; para de vez quando a pessoa escolhe um dos dois. */
+(() => {
+  const m = document.querySelector('.pz-marca');
+  if (!m) return;
+  const bs = [...m.querySelectorAll('.pz-tr button')];
+  let t = 0, livre = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vai = (i) => { m.dataset.slide = i; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+  const para = () => { clearInterval(t); t = 0; };
+  bs.forEach((b, i) => b.addEventListener('click', () => { livre = false; para(); vai(i); }));
+  new IntersectionObserver((es) => {
+    if (es[0].isIntersecting && livre) { if (!t) t = setInterval(() => vai(m.dataset.slide === '0' ? 1 : 0), 4500); } else para();
+  }, { threshold: .5 }).observe(m);
+})();
+
 /* Modelos atendidos: clicar num cartão troca o conteúdo abaixo. */
 (() => {
   const sec = document.getElementById('modelos');
