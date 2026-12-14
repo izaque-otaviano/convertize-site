@@ -166,11 +166,6 @@
   #plataforma .hz-card-layout .hz-demo-crop { height:clamp(160px,40vw,300px); }
 }
 
-#plataforma .hz-card-layout .hz-scene:has(.hz-mock) {
-  align-items:center;
-  justify-items:center;
-  padding:clamp(18px,3vw,30px) clamp(14px,2.5vw,26px);
-}
 
 /* Rodapé da Convertize: navegação editorial e símbolo em baixo contraste. */
 .cv-footer.cv-footer-light {
