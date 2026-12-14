@@ -381,3 +381,70 @@
   };
   tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.seg)));
 })();
+
+/* Depoimentos: carrossel circular. Quem sai por uma ponta volta pela outra. */
+(() => {
+  const sec = document.getElementById('depoimento');
+  const palco = sec && sec.querySelector('.hz-dep-stage');
+  if (!palco) return;
+  const itens = Array.from(palco.children);
+  const dots = Array.from(sec.querySelectorAll('.hz-dep-dots button'));
+  const n = itens.length;
+  const meio = (n - 1) / 2;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let atual = itens.findIndex((li) => li.dataset.pos === '0');
+  let andando = false;
+
+  const passo = (dir, ms) => new Promise((fim) => {
+    palco.style.setProperty('--t', ms + 'ms');
+    const pos = (li) => Number(li.dataset.pos);
+    // a ponta que sai deixa uma cópia saindo e reaparece do outro lado
+    const ponta = itens.find((li) => pos(li) === -dir * meio);
+    const copia = ponta.cloneNode(true);
+    copia.setAttribute('aria-hidden', 'true');
+    palco.append(copia);
+    ponta.style.transition = 'none';
+    ponta.dataset.pos = dir * (meio + 1);
+    void palco.offsetWidth;
+    ponta.style.transition = '';
+    copia.dataset.pos = -dir * (meio + 1);
+    itens.forEach((li) => { li.dataset.pos = pos(li) - dir; });
+    atual = (atual + dir + n) % n;
+    itens.forEach((li, i) => { li.querySelector('.hz-dep-full').inert = i !== atual; });
+    setTimeout(() => { copia.remove(); fim(); }, ms + 20);
+  });
+
+  const ir = async (alvo) => {
+    if (andando || alvo === atual) return;
+    andando = true;
+    let d = (alvo - atual + n) % n;
+    if (d > meio) d -= n;
+    dots.forEach((b, i) => (i === alvo ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    const q = Math.abs(d);
+    for (let k = 0; k < q; k++) await passo(Math.sign(d), reduz ? 0 : q > 1 ? 420 : 650);
+    andando = false;
+  };
+  const vizinho = (dir) => ir((atual + dir + n) % n);
+
+  dots.forEach((b, i) => b.addEventListener('click', () => ir(i)));
+  itens.forEach((li, i) => li.addEventListener('click', () => ir(i)));
+  sec.addEventListener('keydown', (e) => {
+    const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    vizinho(dir);
+  });
+  let x0 = null;
+  palco.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  palco.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) vizinho(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // a barra do ponto ativo é o relógio: quando enche, passa ao próximo
+  if (!reduz) {
+    sec.classList.add('is-auto', 'is-fora');
+    sec.addEventListener('animationend', (e) => { if (e.animationName === 'hz-dep-bar') vizinho(1); });
+    new IntersectionObserver((es) => sec.classList.toggle('is-fora', !es[0].isIntersecting), { threshold: .4 }).observe(palco);
+  }
+})();
