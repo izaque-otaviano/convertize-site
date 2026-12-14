@@ -85,7 +85,6 @@
     contas = contas.filter((c) => { const p = Math.min(1, (agora - c.t0) / c.ms); c.fn(p); return p < 1; });
     while (fila.length && fila[0][0] <= agora) fila.shift()[1]();
     const c = CAP[cap];
-    botoes[cap].style.setProperty('--p', Math.min(1, agora / c.dur));
     if (agora >= c.dur) entra((cap + 1) % CAP.length, true);
   };
   const anima = () => m.getAnimations({ subtree: true });
@@ -250,7 +249,6 @@
   ];
 
   /* ---------- capítulos e controles ---------- */
-  const botoes = Array.from(raiz.querySelectorAll('[data-cap]'));
   // `segue`: veio do capítulo anterior, então só o que muda é ajustado
   const entra = (i, segue) => {
     anima().forEach((a) => a.cancel());
@@ -260,13 +258,12 @@
     CAP[i].base();
     if (i === 0) m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
     CAP[i].roda.forEach(([t, fn]) => em(t, fn));
-    botoes.forEach((b, k) => { b.style.setProperty('--p', k < i ? 1 : 0); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     if (!tocando) requestAnimationFrame(() => { if (!tocando) anima().forEach((a) => { if (a.playState === 'running') a.finish(); }); });
   };
   const pausa = raiz.querySelector('.fm-p');
   const quer = (v) => { querTocar = v; pausa.setAttribute('aria-label', v ? 'Pausar o filme' : 'Tocar o filme'); acerta(); };
-  botoes.forEach((b, i) => b.addEventListener('click', () => { entra(i); quer(true); }));
   pausa.addEventListener('click', () => quer(!querTocar));
+  vis.addEventListener('click', () => quer(!querTocar)); // tocar na imagem também pausa
   document.addEventListener('visibilitychange', acerta);
   new IntersectionObserver((es) => { naTela = es[0].isIntersecting; acerta(); }, { threshold: .25 }).observe(vis);
   new ResizeObserver(() => { if (quadro) { m.getAnimations().forEach((a) => a.cancel()); m.style.transform = lente(quadro === TUDO && estreito() ? { x: 245, y: 40, w: 640, h: 760 } : quadro); } }).observe(vis);

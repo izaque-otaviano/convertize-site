@@ -63,7 +63,6 @@
       raf = requestAnimationFrame(passo);
       agora += antes ? Math.min(64, t - antes) : 0; antes = t;
       while (fila.length && fila[0][0] <= agora) fila.shift()[1]();
-      raiz.style.setProperty('--p', Math.min(1, agora / dur));
       if (agora >= dur) comeca();
     };
     const acerta = () => {
@@ -75,7 +74,8 @@
     };
     const nome = bt.dataset.nome;
     const rotulo = () => bt.setAttribute('aria-label', `${quer ? 'Pausar' : 'Tocar'} a demonstração: ${nome}`);
-    bt.addEventListener('click', () => { quer = !quer; if (quer && reduz && !agora) comeca(); rotulo(); acerta(); });
+    const troca = () => { quer = !quer; if (quer && reduz && !agora) comeca(); rotulo(); acerta(); };
+    bt.addEventListener('click', troca); vis.addEventListener('click', troca);
     rotulo();
     document.addEventListener('visibilitychange', acerta);
     new IntersectionObserver((es) => { naTela = es[0].isIntersecting; acerta(); }, { threshold: .4 }).observe(vis);
