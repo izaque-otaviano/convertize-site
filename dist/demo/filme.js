@@ -1,6 +1,6 @@
 /* Filme do console: um roteiro que toca sozinho.
    Relógio próprio (pausa quando sai da tela), câmera que enquadra trechos do
-   quadro, cursor e quatro capítulos. Cada capítulo sabe montar seu ponto de
+   quadro, cursor e cinco capítulos. Cada capítulo sabe montar seu ponto de
    partida, então dá para entrar em qualquer um. */
 (() => {
   const F = window.Filme;
@@ -85,6 +85,7 @@
     contas = contas.filter((c) => { const p = Math.min(1, (agora - c.t0) / c.ms); c.fn(p); return p < 1; });
     while (fila.length && fila[0][0] <= agora) fila.shift()[1]();
     const c = CAP[cap];
+    if (faixas[cap]) faixas[cap].style.setProperty('--p', Math.min(1, agora / c.dur));
     if (agora >= c.dur) entra((cap + 1) % CAP.length, true);
   };
   const anima = () => m.getAnimations({ subtree: true });
@@ -132,44 +133,86 @@
       if (ms) fs.forEach((e) => { const d = y.get(e) - rect(e).y; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.22,1,.36,1)' }); });
     });
   };
+  // vendas por mês: o ano escolhido contra o anterior
+  let anoA = 0, va = [], vb = [];
+  const pinta = () => { const o = F.onda(va); q('.vm-1').setAttribute('d', o); q('.vm-a').setAttribute('d', o + F.fecha); q('.vm-2').setAttribute('d', F.onda(vb)); };
+  const mes = (ano, ms) => {
+    const a0 = va.length ? va : F.mes[ano].map(() => 0), b0 = vb.length ? vb : a0, a1 = F.mes[ano], b1 = F.mes[ano - 1];
+    anoA = ano;
+    q('.vm-s>em').textContent = q('.vm-l1 em').textContent = ano; q('.vm-l2 em').textContent = ano - 1;
+    const quadroM = (p) => { const s = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; va = a1.map((v, i) => a0[i] + (v - a0[i]) * s); vb = b1.map((v, i) => b0[i] + (v - b0[i]) * s); pinta(); };
+    if (ms) conta(ms, quadroM); else quadroM(1);
+  };
+  const dicaM = (i) => {
+    q('.vm').classList.toggle('dd', i !== null);
+    qq('.vm .mz').forEach((e, k) => e.classList.toggle('on', k === i));
+    if (i === null) return;
+    const d = q('.vm-d'), svg = rect('.vm svg:not(.i)'), k = rect('.vm'), x = svg.x - k.x + F.vx(i);
+    [[1, anoA], [2, anoA - 1]].forEach(([n, ano]) => { const v = F.mes[ano][i], p = q(`.vm-d p:nth-of-type(${n})`); p.querySelector('em').textContent = ano; p.querySelector('strong').textContent = `R$ ${v}.${['480', '215', '930', '760', '340', '605', '120', '870', '455', '290', '640', '515'][(i + n * 5) % 12]},${['20', '90', '45', '70', '10', '85'][(i + n) % 6]}`; const c = q('.vm-p' + n); c.setAttribute('cx', F.vx(i)); c.setAttribute('cy', F.vy(v)); });
+    q('.vm-d>b').textContent = F.MESES[i];
+    d.style.left = (i > 6 ? x - 216 - 30 : x + 30) + 'px'; d.style.top = svg.y - k.y + 150 + 'px';
+  };
+  // aviso "você adicionou" da loja no celular
+  const poe = (id, nome, v, n) => {
+    qq('[data-ad]').forEach((e) => e.classList.toggle('on', e.dataset.ad === id));
+    q('.lj-ad em').textContent = nome; q('.lj-ad p b').textContent = F.rs(v); q('.lj-n').textContent = n;
+    liga('.lj-n'); liga('.lj-sh');
+  };
   const SECOES = ['banner', 'beneficios', 'categorias', 'prateleira'];
 
   // ponto de partida comum: tudo desligado
   const limpa = () => {
     m.classList.remove('zera', 'sobe');
-    ['.novo-w', '.cv', '.z-mi [data-o]', '.fone', '.f-p', '.aviso', '.f-v .on'].forEach((s) => liga(s, false));
-    liga('.z', false, 'ab'); liga('.z-w', false, 'dig'); liga('.f-cat', false, 'tem'); liga('.cur', false, 'dedo');
+    ['.novo-w', '.cv', '.z-mi [data-o]', '.fone', '.aviso', '.lj-n', '.lj-sh', '.lj-d span', '.vm-s'].forEach((s) => liga(s, false));
+    liga('.z', false, 'ab'); liga('.z-w', false, 'dig'); liga('.cur', false, 'dedo');
     liga('.hov', false, 'hov'); liga('.tr.novo', true, 'fora'); liga('.tr.novo', false, 'luz'); liga('.e-m', false, 'cel');
     qq('.d-p li').forEach((l) => l.classList.remove('ok', 'vai'));
     q('.z-t .tx').textContent = ''; q('.z-td').textContent = '2'; q('.z-sr').textContent = '0';
-    q('.fone').dataset.p = 0; q('.f-c').style.transform = ''; q('.f-q').textContent = '1'; q('.f-s b').textContent = F.rs(189);
+    q('.fone').dataset.p = 0; q('.f-c').style.transform = '';
     q('.p-td').textContent = q('.p-v').textContent = q('.p-tt').textContent = '1.283'; q('.p-en').textContent = '95';
     q('.d-st').textContent = 'A enviar'; q('.d-cab .st').className = 'st az';
     liga('.dv [data-d="pc"]', true); liga('.dv [data-d="cel"]', false);
-    ordem(SECOES, 0); dica(null); rola(0);
+    ordem(SECOES, 0); dica(null); dicaM(null); va = []; vb = []; mes(2026, 0); rola(0);
   };
 
   /* ---------- roteiro ---------- */
   const CAP = [
-    { // 1. acompanhar as vendas
-      dur: 12600,
+    { // 1. as vendas do dia
+      dur: 10400,
       base() { tela('inicio'); menu('inicio'); m.classList.add('zera'); vai([1010, 640], 0); cam(TUDO, 0); },
       roda: [
         [250, () => { m.classList.remove('zera'); m.classList.add('sobe'); kpis(); }],
-        [2000, () => cam('.h-kpi', 1300, { c: '.h-kpi>div:nth-child(-n+2)' })],
-        [4500, () => { cam('.h-hora', 1300, { f: 60 }); vai('[data-h="8"]', 1300, .5, .2); }],
-        [5800, () => dica(8)],
-        [6500, () => vai('[data-h="10"]', 500, .5, .3)], [6800, () => dica(10)],
-        [7600, () => vai('[data-h="12"]', 500, .5, .3)], [7900, () => dica(12)],
-        [8800, () => { dica(null); cam('.h-fun', 1300, { c: '.h-fun li:nth-child(-n+2)' }); vai('.h-fun', 1300, .52, 1.05); }],
-        [11000, () => camMenu('zap', 1400)],
-        [11300, () => vai('[data-m="zap"] .m-i', 1100, .5, .6)],
-        [12300, () => hov('[data-m="zap"]')],
+        [1900, () => cam('.h-kpi', 1300, { c: '.h-kpi>div:nth-child(-n+2)' })],
+        [4100, () => { cam('.h-hora', 1300, { f: 60 }); vai('[data-h="8"]', 1300, .5, .2); }],
+        [5300, () => dica(8)],
+        [6000, () => vai('[data-h="10"]', 500, .5, .3)], [6300, () => dica(10)],
+        [7000, () => vai('[data-h="12"]', 500, .5, .3)], [7300, () => dica(12)],
+        [8400, () => { dica(null); camMenu('estat', 1300); }],
+        [8700, () => vai('[data-m="estat"] .m-i', 1100, .5, .6)],
+        [9900, () => hov('[data-m="estat"]')],
       ],
     },
-    { // 2. vender pela conversa
-      dur: 23600,
-      base() { tela('inicio'); menu('inicio'); vai('[data-m="zap"] .m-i', 0, .5, .6); hov('[data-m="zap"]'); camMenu('zap', 0); },
+    { // 2. comparar períodos
+      dur: 11600,
+      base() { tela('inicio'); menu('inicio'); vai('[data-m="estat"] .m-i', 0, .5, .6); hov('[data-m="estat"]'); camMenu('estat', 0); },
+      roda: [
+        [250, () => clica('[data-m="estat"] .m-i')],
+        [420, () => { hov('[data-m="estat"]', false); menu('estat'); tela('estat'); va = []; vb = []; mes(2026, 1100); }],
+        [1500, () => { cam('.vm', 1400, { f: 26 }); vai('.vm-s', 1500, .6, .6); }],
+        [3300, () => { clica(); liga('.vm-s'); }],
+        [3700, () => vai('[data-ano="2025"]', 600, .6, .6)], [4200, () => hov('[data-ano="2025"]')],
+        [4700, () => { clica(); }],
+        [4850, () => { liga('.vm-s', false); hov('[data-ano="2025"]', false); mes(2025, 1100); }],
+        [5700, () => vai('[data-mz="3"]', 900, .6, .5)], [6500, () => dicaM(3)],
+        [7500, () => vai('[data-mz="10"]', 900, .5, .4)], [8200, () => dicaM(10)],
+        [9800, () => { dicaM(null); camMenu('zap', 1300); }],
+        [10000, () => vai('[data-m="zap"] .m-i', 1100, .5, .6)],
+        [11200, () => hov('[data-m="zap"]')],
+      ],
+    },
+    { // 3. vender pela conversa
+      dur: 30000,
+      base() { tela('estat'); menu('estat'); dicaM(null); if (anoA !== 2025) mes(2025, 0); vai('[data-m="zap"] .m-i', 0, .5, .6); hov('[data-m="zap"]'); camMenu('zap', 0); },
       roda: [
         [250, () => clica('[data-m="zap"] .m-i')],
         [420, () => { hov('[data-m="zap"]', false); menu('zap', 0); tela('zap'); }],
@@ -183,28 +226,35 @@
         [7150, () => clica('.env')],
         [7300, () => { liga('.z-w', false, 'dig'); q('.z-t .tx').textContent = ''; liga('[data-o="1"]'); }],
         [7900, () => { cam('[data-o="1"]', 1300, { f: 70 }); vai('[data-o="1"]', 1300, 1.12, .9); }],
-        [9700, () => { cam(TUDO, 0); cur.classList.add('dedo'); vai([1120, 640], 0); liga('.fone'); if (estreito()) cam('.f-a', 0, { f: 10 }); }],
-        [10900, () => { cam('.f-a', 1300, { f: 24, c: '.f-v' }); vai('[data-fp="vaso"] em', 900); }],
-        [12100, () => { clica('[data-fp="vaso"] em'); liga('[data-fp="vaso"]'); }],
-        [12400, () => liga('.f-cat', true, 'tem')],
-        [13000, () => { q('.f-c').style.transform = 'translateY(-150px)'; }],
-        [13700, () => vai('[data-fp="presente"] em', 700)],
-        [14600, () => { clica('[data-fp="presente"] em'); liga('[data-fp="presente"]'); q('.f-q').textContent = '2'; q('.f-s b').textContent = F.rs(288); }],
-        [15400, () => vai('.f-cat .f-s', 700)],
-        [16200, () => clica()],
-        [16350, () => { q('.fone').dataset.p = 1; }],
-        [17500, () => vai('.f-fim', 700)],
-        [18500, () => clica('.f-fim')],
-        [18700, () => { q('.fone').dataset.p = 2; }],
-        [20700, () => { liga('.fone', false); cur.classList.remove('dedo'); vai([960, 560], 0); cam(TUDO, 0, { c: { x: 636, y: 400, w: 600, h: 480 } }); liga('[data-o="2"]'); }],
-        [21000, () => liga('.aviso')],
-        [21300, () => liga('[data-o="3"]')],
-        [21900, () => { if (estreito()) camMenu('pedidos', 1200); }],
-        [22000, () => vai('[data-m="pedidos"] .m-i', 1200, .5, .6)],
-        [23300, () => hov('[data-m="pedidos"]')],
+        // no celular dela, a loja do WhatsApp
+        [9500, () => { cam(TUDO, 0); cur.classList.add('dedo'); vai([1120, 640], 0); liga('.fone'); if (estreito()) cam('.f-a', 0, { f: 10 }); }],
+        [10700, () => cam('.f-a', 1400, { f: 24, c: '.f-v' })],
+        [11300, () => { q('.f-c').style.transform = 'translateY(-196px)'; }],
+        [12300, () => vai('[data-fp="vaso"] em', 700)],
+        [13100, () => { clica('[data-fp="vaso"] em'); poe('vaso', 'Vaso terracota', 189, 1); }],
+        [14500, () => vai('[data-b="mais"]', 600)],
+        [15200, () => { clica('[data-b="mais"]'); liga('.lj-sh', false); }],
+        [15700, () => vai('[data-fp="presente"] em', 700)],
+        [16500, () => { clica('[data-fp="presente"] em'); poe('presente', 'Kit presente', 99, 2); }],
+        [17600, () => vai('[data-b="ir"]', 600)],
+        [18300, () => clica('[data-b="ir"]')],
+        [18450, () => { q('.fone').dataset.p = 1; }], [18900, () => liga('.lj-sh', false)],
+        [19600, () => vai('[data-b="sacola"]', 700)],
+        [20500, () => clica('[data-b="sacola"]')], [20650, () => { q('.fone').dataset.p = 2; }],
+        [21300, () => vai('[data-b="receber"]', 600)], [22000, () => { clica(); liga('[data-b="receber"]'); }],
+        [22500, () => vai('[data-b="entrega"]', 700)],
+        [23300, () => clica('[data-b="entrega"]')], [23450, () => { q('.fone').dataset.p = 3; }],
+        [24300, () => vai('[data-b="pagar"]', 600)],
+        [25100, () => clica('[data-b="pagar"]')], [25300, () => { q('.fone').dataset.p = 4; }],
+        [27300, () => { liga('.fone', false); cur.classList.remove('dedo'); vai([960, 560], 0); cam(TUDO, 0, { c: { x: 636, y: 400, w: 600, h: 480 } }); liga('[data-o="2"]'); }],
+        [27600, () => liga('.aviso')],
+        [27800, () => liga('[data-o="3"]')],
+        [28300, () => { if (estreito()) camMenu('pedidos', 1200); }],
+        [28400, () => vai('[data-m="pedidos"] .m-i', 1200, .5, .6)],
+        [29700, () => hov('[data-m="pedidos"]')],
       ],
     },
-    { // 3. cuidar do pedido
+    { // 4. cuidar do pedido
       dur: 13400,
       base() { tela('zap'); menu('zap', 0); liga('.novo-w'); liga('[data-c="ana"]'); liga('.z', true, 'ab'); liga('.z-mi [data-o]'); liga('.aviso'); q('.z-td').textContent = '3'; vai('[data-m="pedidos"] .m-i', 0, .5, .6); hov('[data-m="pedidos"]'); camMenu('pedidos', 0); },
       roda: [
@@ -224,7 +274,7 @@
         [12900, () => hov('[data-m="config"]')],
       ],
     },
-    { // 4. montar a vitrine
+    { // 5. montar a vitrine
       dur: 14600,
       base() { tela('detalhe'); menu('pedidos', 0); qq('.d-p li').forEach((l) => l.classList.add('ok', 'vai')); q('.d-st').textContent = 'Enviado'; q('.d-cab .st').className = 'st ve'; const g = q('.m-lista'); g.style.transition = 'none'; rola(412); void g.offsetWidth; g.style.transition = ''; vai('[data-m="config"] .m-i', 0, .5, .6); hov('[data-m="config"]'); cam(TUDO, 0, { f: 0, c: { x: 0, y: 330, w: 500, h: 560 } }); },
       roda: [
@@ -249,10 +299,12 @@
   ];
 
   /* ---------- capítulos e controles ---------- */
+  const faixas = Array.from(document.querySelectorAll('.fm-b li'));
   // `segue`: veio do capítulo anterior, então só o que muda é ajustado
   const entra = (i, segue) => {
     anima().forEach((a) => a.cancel());
     cap = i; agora = 0; fila = []; contas = [];
+    faixas.forEach((e, k) => { e.classList.toggle('on', k === i); e.style.setProperty('--p', k < i ? 1 : 0); });
     m.style.transform = quadro ? lente(quadro) : '';
     if (!segue || i === 0) limpa();
     CAP[i].base();

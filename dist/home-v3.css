@@ -129,10 +129,7 @@ body{background:var(--offwhite)}
 .hz-ai-left .cv-eyebrow{margin:0;color:#6b6b6a}
 .hz-ai-h{margin:2px 0 0;font:400 clamp(25px,2.7vw,32px)/1.16 var(--font-accent);letter-spacing:0;color:#111;max-width:16ch;text-wrap:balance}
 .hz-ai-left>p{max-width:42ch;font-size:15px;line-height:1.5;color:var(--muted-foreground)}
-.hz-ai-btn{justify-self:start;display:inline-flex;align-items:center;height:42px;padding:0 20px;margin-top:4px;
-  border-radius:9px;background:#111;color:#fff;font:500 14px/1 var(--font-body);text-decoration:none;
-  transition:background-color var(--dur-fast) var(--ease)}
-.hz-ai-btn:hover{background:var(--logo-orange)}
+
 .hz-ai-for{margin-top:12px;display:grid;gap:12px}
 .hz-ai-for-lbl{font:500 12px/1 var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:#9a948c}
 .hz-ai-logos{display:flex;flex-wrap:wrap;gap:18px;align-items:center;color:#111}
@@ -666,8 +663,6 @@ body{background:var(--offwhite)}
 .hz-seg-panel{display:grid;gap:28px;margin-top:clamp(10px,1.7vw,22px);padding:clamp(28px,5vw,72px) clamp(10px,5.5vw,84px) clamp(22px,4.4vw,64px);border-top:1px solid #efece7}
 .hz-seg-lead{display:grid;gap:clamp(18px,2.2vw,28px);align-content:start}
 .hz-seg-title{margin:0;font:400 clamp(25px,3vw,36px)/1.12 var(--font-accent);letter-spacing:0;color:#111;max-width:15ch}
-.hz-seg-btn{justify-self:start;display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:9px;background:rgba(17,17,17,.07);color:#111;font:500 14px/1 var(--font-body);text-decoration:none;transition:background-color var(--dur-fast) var(--ease)}
-.hz-seg-btn:hover{background:rgba(17,17,17,.12)}
 .hz-seg-feats{display:grid;min-width:0}
 .hz-seg-feat h4{margin:0 0 10px;font:400 clamp(18px,1.6vw,20px)/1.25 var(--font-body);letter-spacing:0;color:#111}
 .hz-seg-feat p{margin:0;font-size:15px;line-height:1.45;color:#77726b;max-width:44ch}
@@ -882,3 +877,5 @@ body{background:var(--offwhite)}
 
 /* a vitrine de IA tem fundo próprio: sem o tracejado em cima */
 .cv-section.hz-ai{border-top:0}
+.hz-seg-lead>.cv-btn,.hz-ai .cv-btn{justify-self:start}
+.hz-ai .cv-btn{margin-top:4px}

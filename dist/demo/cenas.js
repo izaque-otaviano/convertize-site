@@ -8,7 +8,7 @@
 
   /* ---------- menu lateral ---------- */
   const MENU = [
-    ['', [['inicio', 'house', 'Página inicial'], ['', 'chart-column', 'Estatísticas']]],
+    ['', [['inicio', 'house', 'Página inicial'], ['estat', 'chart-column', 'Estatísticas']]],
     ['Vendas', [
       ['pedidos', 'shopping-bag', 'Pedidos', ['Pedidos', 'Expedição', 'Etiquetas de pedido', 'Motivos de cancelamento', 'Assinaturas']],
       ['', 'shopping-cart', 'Carrinhos'], ['', 'user-round', 'Clientes'], ['', 'headphones', 'Televendas'],
@@ -28,7 +28,7 @@
     <div class="m-ver">${ic('store')}Ver loja${ic('arrow-up-right')}</div>
     <div class="m-rola"><div class="m-lista">${MENU.map(([g, its]) => `${g ? `<p>${g}</p>` : ''}${its.map(([id, i, n, sub]) => `<div class="m-g"${id ? ` data-m="${id}"` : ''}><div class="m-i">${ic(i)}<span>${n}</span>${sub ? ic('chevron-down', 'sv') : ''}</div>${sub ? `<div class="m-sub"><div>${sub.map((s, k) => `<span data-s="${k}">${s}</span>`).join('')}</div></div>` : ''}</div>`).join('')}`).join('')}</div></div>
     <div class="m-sup">${ic('life-buoy')}Suporte</div>
-    <div class="m-eu"><i>M</i><span><b>Marina Alves</b><small>marina@sualoja.com.br</small></span>${ic('chevrons-up-down')}<em>${ic('sun')}</em></div>
+    <div class="m-eu"><i>M</i><span><b>Maria Alves</b><small>maria@sualoja.com.br</small></span>${ic('chevrons-up-down')}<em>${ic('sun')}</em></div>
   </aside>`;
 
   const topo = (trilha, dir = '') => `<header class="t">${ic('panel-left')}<s></s>${trilha.map((x, i) => (i < trilha.length - 1 ? `<span>${x}</span>${ic('chevron-right')}` : `<b>${x}</b>`)).join('')}<div>${dir}</div></header>`;
@@ -50,7 +50,7 @@
   const curva = `<svg width="${gw}" height="${gh}">${grade(12000, (v) => (v ? v / 1000 + 'k' : 0))}<path class="ar" d="${linha(F.fat.hoje)}L${gx(14, 15)} ${gh - gb}L${gx(0, 15)} ${gh - gb}Z"/><path class="l2" d="${linha(F.fat.ontem)}"/><path class="l1" pathLength="1" d="${linha(F.fat.hoje)}"/></svg>`;
   const kpi = (n, v, p) => `<div><span>${n}</span><strong data-v="${v}">${v}</strong><small><em>${ic('arrow-up-right')}${p}</em> vs. ontem até 14:20</small></div>`;
   const inicio = `<section class="s s-inicio" data-tela="inicio">${topo(['Gestão da loja'])}
-    <div class="c"><div class="h-cab"><div><small>Segunda-feira, 14 de dezembro</small><h1>Boa tarde, Marina</h1></div><span class="bt">${ic('activity')}Estatísticas</span><span class="bt">${ic('monitor-smartphone')}Sessões ativas</span></div>
+    <div class="c"><div class="h-cab"><div><small>Segunda-feira, 14 de dezembro</small><h1>Boa tarde, Maria</h1></div><span class="bt">${ic('activity')}Estatísticas</span><span class="bt">${ic('monitor-smartphone')}Sessões ativas</span></div>
     <div class="h-g"><div class="h-e">
       <div class="k h-kpi">${kpi('Pedidos hoje', '64', '12,3%')}${kpi('Faturamento hoje', 'R$ 11.648', '14,8%')}${kpi('Ticket médio', 'R$ 182,00', '2,2%')}${kpi('Clientes novos', '23', '15,0%')}</div>
       <div class="h-2"><div class="k h-hora"><h2>Pedidos por hora</h2>${barras}<div class="dica"><b></b><span></span><small></small></div></div><div class="k h-fat"><h2>Faturamento acumulado</h2>${curva}</div></div>
@@ -60,6 +60,34 @@
       <div class="k h-at"><h2>Requer sua atenção <em>1</em></h2><div>${ic('image-off')}<span><b>4</b>produtos sem foto</span></div></div>
       <div class="k h-no"><h2>Notificações da loja</h2><p>${ic('package')}<span>Importação de 18 produtos concluída<small>Hoje, 09:45</small></span></p><p>${ic('truck')}<span>Etiquetas de envio prontas<small>Hoje, 08:30</small></span></p></div>
     </div></div></div></section>`;
+
+  /* ---------- estatísticas ---------- */
+  F.mes = { // em milhares de reais
+    2026: [212, 205, 238, 251, 286, 262, 274, 291, 283, 305, 352, 168],
+    2025: [168, 160, 182, 214, 238, 205, 216, 240, 229, 251, 318, 336],
+    2024: [121, 118, 140, 152, 181, 158, 166, 187, 176, 198, 262, 281],
+  };
+  const MESES = F.MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const vw = 506, vh = 300, vl = 62, vb = 26;
+  const vx = F.vx = (k) => vl + 4 + (vw - vl - 14) * k / 11;
+  const vy = F.vy = (v) => 8 + (vh - vb - 8) * (1 - v / 400);
+  F.onda = (l) => l.map((v, k) => { if (!k) return `M${vx(0).toFixed(1)} ${vy(v).toFixed(1)}`; const m = (vx(k - 1) + vx(k)) / 2; return `C${m.toFixed(1)} ${vy(l[k - 1]).toFixed(1)} ${m.toFixed(1)} ${vy(v).toFixed(1)} ${vx(k).toFixed(1)} ${vy(v).toFixed(1)}`; }).join('');
+  F.fecha = `L${vx(11).toFixed(1)} ${vy(0)}L${vx(0)} ${vy(0)}Z`;
+  const passoM = vx(1) - vx(0);
+  const vmes = `<svg width="${vw}" height="${vh}"><defs><linearGradient id="vmg" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#12875c" stop-opacity=".22"/><stop offset="1" stop-color="#12875c" stop-opacity="0"/></linearGradient></defs>${[0, 100, 200, 300, 400].map((v) => `<line x1="${vl}" x2="${vw}" y1="${vy(v)}" y2="${vy(v)}" class="g2"/><text x="${vl - 8}" y="${vy(v) + 4}" text-anchor="end">R$ ${v ? v + ' mil' : 0}</text>`).join('')}${MESES.map((n, k) => `<rect class="mz" data-mz="${k}" x="${vx(k) - passoM / 2}" width="${passoM}" y="${vy(400)}" height="${vy(0) - vy(400)}"/><text x="${vx(k)}" y="${vh - 4}" text-anchor="middle">${n}</text>`).join('')}<path class="vm-a" fill="url(#vmg)"/><path class="vm-2"/><path class="vm-1"/><circle class="vm-p2" r="4"/><circle class="vm-p1" r="4"/></svg>`;
+  const num = (ic2, v, n) => `<div>${ic(ic2)}<span><b>${v}</b><small>${n}</small></span></div>`;
+  const DIA = [38, 44, 41, 52, 61, 70, 58, 43, 49, 55, 57, 66, 74, 64];
+  const vdia = `<svg width="${vw}" height="${vh}">${[0, 20, 40, 60, 80].map((v) => `<line x1="${vl}" x2="${vw}" y1="${vy(v * 5)}" y2="${vy(v * 5)}" class="g2"/><text x="${vl - 8}" y="${vy(v * 5) + 4}" text-anchor="end">${v}</text>`).join('')}${DIA.map((v, k) => { const x = vl + (vw - vl) * (k + .5) / 14, t = vy(v * 5), m = vy(0) - t; return `<rect x="${x - 8}" width="16" y="${t}" height="${m * .24}" fill="#5bb7dd"/><rect x="${x - 8}" width="16" y="${t + m * .24}" height="${m * .18}" fill="#8ccbb0"/><rect x="${x - 8}" width="16" y="${t + m * .42}" height="${m * .58}" fill="#4d8b31"/>${k % 2 ? '' : `<text x="${x}" y="${vh - 4}" text-anchor="middle">${k + 1}</text>`}`; }).join('')}</svg>`;
+  const leg = (l) => `<div class="vl">${l.map(([cor, n, k = '']) => `<span${k ? ` class="${k}"` : ''}><i style="background:${cor}"></i><em>${n}</em></span>`).join('')}</div>`;
+  const per = (v, cls = '', lista = '') => `<div class="vp">Período<span class="${cls}"><em>${v}</em>${ic('chevron-down')}${lista}</span></div>`;
+  const vuf = `<svg width="${vw}" height="170">${[['SP', 31], ['MG', 22], ['RJ', 14], ['PR', 9], ['BA', 7]].map(([n, v], k) => `<text x="30" y="${k * 30 + 18}" text-anchor="end">${n}</text><rect x="${vl - 22}" y="${k * 30 + 6}" width="${v * 14}" height="16" rx="3" fill="#2f9466" opacity="${1 - k * .15}"/>`).join('')}</svg>`;
+  const vtk = `<svg width="${vw}" height="${vh}">${[300, 400].map((v) => `<line x1="${vl}" x2="${vw}" y1="${vy(v)}" y2="${vy(v)}" class="g2"/><text x="${vl - 8}" y="${vy(v) + 4}" text-anchor="end">R$ ${v / 2}</text>`).join('')}<path class="vm-1" d="${F.onda([318, 322, 330, 326, 341, 338, 345, 352, 347, 356, 371, 364])}"/></svg>`;
+  const estat = `<section class="s s-est" data-tela="estat">${topo(['Estatísticas'])}
+    <div class="c"><div class="v-cab"><span>*Os dados podem ser mantidos em memória por até uma hora</span><span class="bt">${ic('sliders-horizontal')}Personalizar</span></div>
+    <div class="k v-n"><h2>Estatísticas da Loja</h2><div>${num('shopping-cart', '64', 'Novos Pedidos')}${num('user-plus', '23', 'Novos Clientes')}${num('users', '8.412', 'Total Clientes')}${num('archive', '1.260', 'Total Produtos')}${num('banknote', 'R$ 11.648,00', 'Valor Total')}</div></div>
+    <div class="v-2"><div class="k vd"><h2>Vendas por Dia</h2>${per('12/2026')}${vdia}${leg([['#5bb7dd', 'Pagamento Recebido'], ['#8ccbb0', 'Em Separação'], ['#4d8b31', 'Entregue a Transportadora']])}</div>
+      <div class="k vm"><h2>Vendas por Mês</h2>${per('2026', 'vm-s', `<ul>${[2021, 2022, 2023, 2024, 2025, 2026].map((a) => `<li data-ano="${a}">${a}</li>`).join('')}</ul>`)}${vmes}${leg([['#2f9466', '2026', 'vm-l1'], ['#a3a3a6', '2025', 'vm-l2']])}<div class="vm-d"><b></b><p><i style="background:#2f9466"></i><em></em><strong></strong></p><p><i style="background:#a3a3a6"></i><em></em><strong></strong></p></div></div></div>
+    <div class="v-2"><div class="k"><h2>Vendas por Estados</h2>${per('12/2026')}${vuf}</div><div class="k"><h2>Ticket médio / 12 meses</h2>${per('2026')}${vtk}</div></div></div></section>`;
 
   /* ---------- atendimento ---------- */
   const conv = (id, ini, nome, hora, txt, meta, n = '', cor = '') => `<div class="cv" data-c="${id}"><i style="background:${cor}">${ini}</i><div><b>${nome}</b><time>${hora}</time><p>${txt}</p>${n ? `<em>${n}</em>` : ''}<small>${meta}</small></div></div>`;
@@ -81,7 +109,7 @@
     <div class="p-k"><div class="k"><span>${ic('shopping-bag')}Vendas</span><strong class="p-v">1.284</strong></div><div class="k"><span>${ic('receipt')}Ticket médio</span><strong>R$ 182,14</strong></div><div class="k"><span>${ic('credit-card')}Receita</span><strong>R$ 233.867,76</strong></div></div>
     <div class="k p-t"><div class="p-b"><span>${ic('search')}Digite para buscar<kbd>/</kbd></span><small><b class="p-tt">1.284</b> pedidos</small><i>${ic('funnel')}</i><i>${ic('download')}</i></div>
       <div class="th"><i class="cx"></i><span>Pedido</span><span>Cliente</span><span class="d">Total</span><span>Pagamento</span><span>Status</span><span>Ação</span></div>
-      ${linhaP(66230, '14/12 14:24', 1, 'Ana Ribeiro', 306, 'itens 288,00 · frete 18,00', 'pix', 'A enviar', 'az', ' novo')}${linhaP(66229, '14/12 14:12', 0, 'Marina Duarte', 306, 'itens 288,00 · frete 18,00', 'Visa', 'A enviar', 'az')}${linhaP(66228, '14/12 13:58', 1, 'Caio Brandão', 267, 'itens 249,00 · frete 18,00', 'pix', 'Aguardando pagamento', 'am')}${linhaP(66227, '14/12 13:31', 0, 'Lívia Sampaio', 278, 'itens 278,00 · frete grátis', 'Master', 'A enviar', 'az')}${linhaP(66226, '14/12 12:47', 1, 'Otávio Reis', 378, 'itens 378,00 · frete grátis', 'pix', 'Enviado', 've')}${linhaP(66225, '14/12 11:20', 0, 'Helena Prado', 406, 'itens 388,00 · frete 18,00', 'Visa', 'Enviado', 've')}${linhaP(66224, '14/12 10:55', 0, 'Renan Couto', 216, 'itens 198,00 · frete 18,00', 'pix', 'Entregue', 've')}
+      ${linhaP(66230, '14/12 14:24', 1, 'Ana Ribeiro', 306, 'itens 288,00 · frete 18,00', 'pix', 'A enviar', 'az', ' novo')}${linhaP(66229, '14/12 14:12', 0, 'Beatriz Duarte', 306, 'itens 288,00 · frete 18,00', 'Visa', 'A enviar', 'az')}${linhaP(66228, '14/12 13:58', 1, 'Caio Brandão', 267, 'itens 249,00 · frete 18,00', 'pix', 'Aguardando pagamento', 'am')}${linhaP(66227, '14/12 13:31', 0, 'Lívia Sampaio', 278, 'itens 278,00 · frete grátis', 'Master', 'A enviar', 'az')}${linhaP(66226, '14/12 12:47', 1, 'Otávio Reis', 378, 'itens 378,00 · frete grátis', 'pix', 'Enviado', 've')}${linhaP(66225, '14/12 11:20', 0, 'Helena Prado', 406, 'itens 388,00 · frete 18,00', 'Visa', 'Enviado', 've')}${linhaP(66224, '14/12 10:55', 0, 'Renan Couto', 216, 'itens 198,00 · frete 18,00', 'pix', 'Entregue', 've')}
     </div></div></section>`;
 
   const passo = (n, h, i) => `<li data-e="${i}"><i>${ic('check')}</i><b>${n}</b><small>${h}</small></li>`;
@@ -111,13 +139,25 @@
     <div class="e"><div class="k e-p"><div class="e-f"><span class="dv"><span class="on" data-d="pc">${ic('monitor')}Computador</span><span data-d="cel">${ic('smartphone')}Celular</span></span><span>${ic('external-link')}Abrir a loja</span></div><div class="e-m"><div class="l"><div class="l-t"><b>Sua Loja</b><span>${ic('search')}Faça uma busca aqui</span>${ic('user-round')}${ic('shopping-bag')}</div><div class="l-n"><span>Novidades</span><span>Casa</span><span>Iluminação</span><span>Presentes</span></div><div class="l-s">${SEC.map(([id]) => `<div data-b="${id}">${BL[id]}</div>`).join('')}</div></div></div></div>
       <div class="k e-l"><h2>Conteúdo da página inicial <em>7</em></h2><div class="e-s">${SEC.map(([id, i, n, d]) => linhaS(i, n, d, id)).join('')}${FIXAS.map((x) => linhaS(...x)).join('')}</div><div class="add">${ic('plus')}Adicionar seção</div></div></div></div></section>`;
 
-  /* ---------- celular da cliente ---------- */
-  const prod = ([i, n, v]) => `<div class="f-p" data-fp="${i}"><img src="assets/demo/${i}.webp" alt=""><span>${n}</span><b>${rs(v)}</b><em><i>Adicionar</i><i>${ic('check')}Na sacola</i></em></div>`;
-  const linhaF = (i, n, v) => `<div class="f-l"><img src="assets/demo/${i}.webp" alt=""><span>${n}<b>${rs(v)}</b></span><em>1</em></div>`;
-  const fone = `<div class="fone"><div class="f-h"><span>Ana abre o catálogo<br>pelo link da conversa</span><span>Confere a sacola<br>e o total</span><span>E o pedido cai<br>direto no console</span></div><div class="f-a"><div class="f-t"><div class="f-st"><b>14:22</b><u></u><span>${ic('activity')}</span></div><div class="f-b">${ic('x')}<span><b>Sua Loja</b><small>${ic('lock')}loja.sualoja.com.br</small></span>${ic('ellipsis-vertical')}</div>
-    <div class="f-v"><div class="f-tr"><div class="f-cat"><div class="f-c"><h3>Mais pedidos</h3><div class="f-g">${PROD.map(prod).join('')}${[['luminaria', 'Luminária alta', 329], ['vaso', 'Vaso baixo', 149]].map(([i, n, v]) => `<div class="f-p"><img src="assets/demo/${i}.webp" alt=""><span>${n}</span><b>${rs(v)}</b><em><i>Adicionar</i></em></div>`).join('')}</div></div><div class="f-s"><span class="f-q">1</span>Ver sacola<b>${rs(189)}</b></div></div>
-    <div class="f-sac"><h3>Sua sacola</h3>${linhaF('vaso', 'Vaso terracota', 189)}${linhaF('presente', 'Kit presente', 99)}<dl><div><dt>Produtos</dt><dd>${rs(288)}</dd></div><div><dt>Entrega</dt><dd>${rs(18)}</dd></div><div class="tt"><dt>Total</dt><dd>${rs(306)}</dd></div></dl><div class="f-s f-fim">Finalizar pedido</div></div>
-    <div class="f-ok"><i>${ic('check')}</i><h3>Pedido confirmado</h3><p>Pedido #66230<br>A loja avisa você pelo WhatsApp.</p></div></div></div></div></div></div>`;
+  /* ---------- celular da cliente: a Loja WhatsApp ----------
+     Estrutura, textos e cores da lojinha real (início, aviso, sacola, entrega, Pix, confirmação). */
+  const CARTAO = { vaso: '3x</b> de <b>R$ 70,00', luminaria: '3x</b> de <b>R$ 92,00', tacas: '3x</b> de <b>R$ 51,33', presente: '2x</b> de <b>R$ 55,00' };
+  const MARCA = { vaso: 'Ateliê Terra', luminaria: 'Casa Clara', tacas: 'Cristal', presente: 'Sua Loja' };
+  const cardL = ([i, n, v]) => `<div class="lj-c" data-fp="${i}"><div><img src="assets/demo/${i}.webp" alt=""><em>${ic('plus')}</em></div><small>${MARCA[i]}</small><span>${n}</span><b>${rs(v)} <i>no PIX</i></b><p>ou <b>${CARTAO[i]}</b> no cartão</p></div>`;
+  const itemL = (i, n, v) => `<div class="lj-i"><img src="assets/demo/${i}.webp" alt=""><span>${n}<small>${MARCA[i]}</small></span><div><u>1${ic('chevron-down')}</u><b>${rs(v)}</b><q>${ic('trash-2')}</q></div></div>`;
+  const topoL = `<div class="lj-t"><b>Sua Loja</b>${ic('package')}<span>${ic('shopping-cart')}<i class="lj-n">0</i></span></div>`;
+  const cab = (n) => `<div class="lj-h">${ic('arrow-left')}<b>${n}</b></div>`;
+  const pe = (linhas, total, bt, id) => `<div class="lj-p">${linhas}<div><span><small>Total</small><b>${total}</b></span><em class="lj-b" data-b="${id}">${bt}</em></div></div>`;
+  const fone = `<div class="fone"><div class="f-h"><span>Ana abre a loja<br>pelo link da conversa</span><span>Confere a sacola<br>e o total</span><span>Escolhe como<br>quer receber</span><span>Paga com Pix,<br>na própria loja</span><span>E o pedido cai<br>direto no console</span></div><div class="f-a"><div class="f-t"><div class="f-st"><b>14:22</b><u></u><span>${ic('activity')}</span></div><div class="f-b">${ic('x')}<span><b>Sua Loja</b><small>${ic('lock')}loja.sualoja.com.br</small></span>${ic('ellipsis-vertical')}</div>
+    <div class="f-v">${topoL}<div class="f-tr">
+      <div class="lj-home"><div class="lj-q">Buscar na Sua Loja${ic('search')}</div><div class="lj-f"><span><i>${ic('house')}</i>Casa</span><span><i>${ic('sun')}</i>Iluminação</span><span><i>${ic('gift')}</i>Presentes</span></div>
+        <div class="lj-r"><div class="f-c"><div class="lj-ban"><img src="assets/demo/banner.webp" alt=""><div><b>Coleção Terra</b><em>Ver coleção</em></div></div><div class="lj-dots"><i></i><i></i></div><h3>Em oferta</h3><div class="lj-g">${PROD.map(cardL).join('')}</div></div></div>
+        <div class="lj-sh"><div><u></u><h4>Você adicionou à sua sacola:${ic('x')}</h4><div class="lj-ad"><span><img src="assets/demo/vaso.webp" alt="" data-ad="vaso"><img src="assets/demo/presente.webp" alt="" data-ad="presente"><i>${ic('check')}</i></span><p><em></em><b></b></p></div><em class="lj-b" data-b="ir">Ir para sacola</em><em class="lj-b o" data-b="mais">Continuar comprando</em></div></div></div>
+      <div class="lj-x">${cab('Sacola')}<div class="lj-fg">${ic('truck')}<p>Adicione <b>R$ 11,00</b> para <b>entrega grátis</b><u><i></i></u></p></div>${itemL('vaso', 'Vaso terracota', 189)}${itemL('presente', 'Kit presente', 99)}${pe(`<p><span>Subtotal</span><span>${rs(288)}</span></p><p class="cp">${ic('tag')}Cupom</p>`, rs(288), 'Continuar', 'sacola')}</div>
+      <div class="lj-x">${cab('Entrega')}<h3>Como deseja a entrega?</h3><div class="lj-d"><span data-b="receber">${ic('truck')}Receber<br>no endereço</span><span>${ic('store')}Retirar<br>na loja</span></div><div class="lj-e">${ic('map-pin')}<p><b>Rua das Acácias, 120</b>Savassi · Belo Horizonte/MG</p></div><div class="lj-e on"><i></i><p><b>Entrega padrão</b>Chega na quarta, 16/12</p><strong>${rs(18)}</strong></div>${pe(`<p><span>Entrega</span><span>${rs(18)}</span></p>`, rs(306), 'Continuar', 'entrega')}</div>
+      <div class="lj-x">${cab('Pagamento')}<h3>Forma de pagamento</h3><div class="lj-e on"><i></i><q>${ic('zap')}</q><p><b>Pix</b>Aprovação na hora</p><em>Na hora</em></div><div class="lj-e"><i></i><q>${ic('credit-card')}</q><p><b>Cartão de crédito</b>Em até 3x sem juros</p></div>${pe(`<p><span>Produtos</span><span>${rs(288)}</span></p><p><span>Entrega</span><span>${rs(18)}</span></p>`, rs(306), 'Pagar com Pix', 'pagar')}</div>
+      <div class="lj-ok"><i>${ic('check')}</i><h3>Pagamento confirmado!</h3><p>Enviamos os detalhes para o seu WhatsApp. Você acompanha a entrega por lá.</p><span>Pedido <b>#66230</b></span><dl><div>${ic('truck')}<p><small>Entrega</small>Rua das Acácias, 120<em>Chega na quarta, 16/12</em></p></div><div>${ic('zap')}<p><small>Pagamento</small>Pix<em>${rs(306)}</em></p></div></dl></div>
+    </div></div></div></div></div>`;
 
-  F.mundo = `<div class="con">${menu}<main>${inicio}${atend}${pedidos}${detalhe}${tema}</main></div>${fone}<div class="aviso">${zap()}<span><b>Novo pedido pelo WhatsApp</b><small>Ana Ribeiro · ${rs(306)}</small></span></div><div class="cur"><svg viewBox="0 0 24 24"><path d="M5 2.500v17l4.600-4.300 2.900 6.600 3-1.300-2.900-6.500h6.200z" fill="#1a1a1a" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg><i></i></div>`.replace(/(\.\d)00/g, '$1');
+  F.mundo = `<div class="con">${menu}<main>${inicio}${estat}${atend}${pedidos}${detalhe}${tema}</main></div>${fone}<div class="aviso">${zap()}<span><b>Novo pedido pelo WhatsApp</b><small>Ana Ribeiro · ${rs(306)}</small></span></div><div class="cur"><svg viewBox="0 0 24 24"><path d="M5 2.500v17l4.600-4.300 2.900 6.600 3-1.300-2.900-6.500h6.200z" fill="#1a1a1a" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></svg><i></i></div>`.replace(/(\.\d)00/g, '$1');
 })();
