@@ -26,6 +26,13 @@ const cilindro = (x, y, r, h, k = 3) => { const [a, b] = XY(x, y), rx = r * U * 
 /* painel em pé, de frente para a esquerda */
 const painel = (x, Y, w, h, z = 0) => bloco(x, Y - .18, z, w, .18, h);
 const janela = (x, Y, w, h, z = 0) => painel(x, Y, w, h, z) + lE(Y, x, x + w, z + h - .42, 'l') + [0, 1, 2].map((i) => { const [a, b] = XY(x + .25 + i * .24, Y, z + h - .21); return `<circle class="l" r="1.3" cx="${n1(a)}" cy="${n1(b)}"/>`; }).join('');
+/* peça arredondada deitada (chave, botão, ficha): vai de x0 a x1, com raio r */
+const pastilha = (x0, x1, y, r, z, h, c = 'f') => {
+  const borda = (zz) => Array.from({ length: 49 }, (_, i) => { const t = i / 48 * 2 * Math.PI, cx = Math.cos(t) >= 0 ? x1 : x0; return XY(cx + r * Math.cos(t), y + r * Math.sin(t), zz); });
+  const T = borda(z + h), B = borda(z), e = T.reduce((m, q, i) => (q[0] < T[m][0] ? i : m), 0), d = T.reduce((m, q, i) => (q[0] > T[m][0] ? i : m), 0);
+  const q = (a) => a.map(n1).join(' ');
+  return `<path class="${c} b" d="M${B.map(q).join('L')}Z"/><path class="${c} b" style="stroke:none" d="M${[T[e], T[d], B[d], B[e]].map(q).join('L')}Z"/>` + lin([q(T[e]), q(B[e])], c === 'o' ? 'ol' : 'l') + lin([q(T[d]), q(B[d])], c === 'o' ? 'ol' : 'l') + `<path class="${c}" d="M${T.map(q).join('L')}Z"/>`;
+};
 const svg = (vb, corpo) => `<svg class="il" viewBox="${vb}" aria-hidden="true">${corpo}</svg>`;
 
 const VM = '-110 -92 220 186';
@@ -37,7 +44,7 @@ const modelos = {
   atacado: (() => { let s = piso() + bloco(-1.9, -1.9, 0, 3.8, 3.8, .24); for (let z = 0; z < 3; z++) for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) { if (z < 2 && x < 2 && y < 2 && z === 0) continue; if (z === 2 && (x + y > 2 || (x === 1 && y === 1) || (x === 2 && y === 0))) continue; s += bloco(-1.8 + x * 1.2, -1.8 + y * 1.2, .24 + z * .95, 1.2, 1.2, .95); } return s + mv('pousar', bloco(-.6, -.6, 2.14, 1.2, 1.2, .95, 'o') + lin([P(0, -.6, 3.09), P(0, .6, 3.09), P(0, .6, 2.75)], 'ol')); })(),
 };
 
-const VE = '-112 -104 224 165';
+const VE = '-112 -108 224 167';
 const etapas = [
   // 1. entender: a pilha de informações alimenta o plano do projeto
   piso() + lin([P(-.2, 1.9), P(1.9, 1.9), P(1.9, -.2)], 'p') + painel(.2, -1.2, 2.7, 3.5) + [0, 1, 2, 3].map((i) => { const z = 2.75 - i * .62; return naE(-1.2, .5, .8, z, z + .3, i === 1 ? 'o' : 'f') + lE(-1.2, 1.05, i % 2 ? 2.2 : 2.55, z + .15, 'l'); }).join('') + [0, 1, 2].map((i) => bloco(-2.2, .9, i * .24, 2, 2, .16)).join('') + mv('pousar', bloco(-2.2, .9, .72, 2, 2, .16, 'o') + [.5, .9, 1.3].map((k, i) => lin([P(-1.9, .9 + k + .05, .88), P(i === 2 ? -1.1 : -.55, .9 + k + .05, .88)], 'ol')).join('')),
@@ -45,8 +52,13 @@ const etapas = [
   piso() + janela(-2.2, -.9, 4, 3.5) + naE(-.9, -1.95, 1.55, 1.75, 2.85, 'f') + lE(-.9, -1.7, -.5, 2.5, 'l') + lE(-.9, -1.7, -.9, 2.2) + naE(-.9, -1.95, -.9, .3, 1.5, 'f') + naE(-.9, .5, 1.55, .3, 1.5, 'f') + naE(-.9, -.72, .32, .3, 1.5, 'p') + mv('encaixar', naE(-.9, -.72, .32, .3, 1.5, 'o') + lE(-.9, -.52, .12, .62, 'ol'), [0, 2.6]) + cel(1.2, 1.7, 1.9),
   // 3. preparar: pagamento, estoque e frete ligados à mesma base; um módulo se encaixa
   piso() + lin([P(0, 0), P(-2.4, 0)], 'p') + lin([P(0, 0), P(0, 2.3)], 'p') + lin([P(0, 0), P(2.4, 0)], 'p') + cilindro(-2.4, .1, .62, 1.5) + bloco(-1, -1, 0, 2, 2, 1.75) + naE(1, -.75, .75, .95, 1.45, 'f') + [.3, .55].map((z) => lE(1, -.75, .75, z, 'l')).join('') + [.35, .65, .95, 1.25].map((z) => lin([P(1, -.7, z), P(1, .7, z)], 'l')).join('') + mv('pousar', bloco(-.75, -.75, 1.75, 1.5, 1.5, .42, 'o')) + caixa(-.5, 2, 0, .95, 'f') + bloco(1.9, -.55, 0, 1.5, 1, .12) + lin([P(1.9, -.2, .12), P(3.4, -.2, .12)], 'l') + lin([P(2.1, .2, .12), P(2.7, .2, .12)], 'l'),
-  // 4. no ar: a janela do site ganha o toldo e vira loja
-  piso() + lin([P(1.3, -.4), P(1.3, 2)], 'p') + janela(-2.2, -1, 4.2, 3.4) + naE(-1, -1.9, -.7, .35, 1.75, 'f') + naE(-1, -.45, .5, .35, 1.75, 'f') + naE(-1, .75, 1.7, .35, 1.75, 'f') + [-1.7, -.25, .95].map((x) => lE(-1, x, x + .6, .6)).join('') + mv('pousar', toldo(-2.2, -1, 4.2, 2.95, 'o', 7)) + anel(1.3, 2.1, .72) + caixa(.95, 1.75, 0, .7, 'f'),
+  // 4. no ar: a chave do go-live liga, a loja acende e o monitor mostra a operação estável
+  piso() + lin([P(-1, 1.2), P(-1, -1.6)], 'p') + janela(-2.7, -1.6, 3.5, 3.3)
+    + mv('acender', naE(-1.6, -2.45, .55, 1.65, 2.65, 'f') + lE(-1.6, -2.2, -1.1, 2.3, 'l') + lE(-1.6, -2.2, -1.5, 2) + [-2.45, -1.42, -.39].map((x) => naE(-1.6, x, x + .94, .62, 1.45, 'f') + lE(-1.6, x, x + .62, .4)).join('') + (() => { const [a, b] = XY(.5, -1.6, 3.09); return `<circle class="od" r="2.4" cx="${n1(a)}" cy="${n1(b)}"/>`; })())
+    + painel(1.1, -1.6, 2.1, 2.5) + naE(-1.6, 1.28, 3.02, .62, 2.3, 'f') + lE(-1.6, 1.28, 2.2, .32)
+    + mv('firmar', lin([[1.4, 1.05], [1.58, 1.95], [1.78, .9], [1.97, 1.8], [2.15, 1.2], [2.32, 1.58], [2.48, 1.46], [2.9, 1.48]].map(([x, z]) => P(x, -1.6, z)), 'l'))
+    + pastilha(-1.6, .2, 1.8, .72, 0, .3) + mv('ligar', pastilha(-1.6, .2, 1.8, .72, 0, .3, 'o')) + mv('virar', pastilha(.2, .2, 1.8, .5, .3, .22), [-1.8, 0])
+    + (() => { const [a, b] = XY(-1, 1.05), [c, d] = XY(-1, -1.5); return `<circle class="od mv sinal" r="3" cx="${n1(a)}" cy="${n1(b)}" style="--x:${n1(c - a)}px;--y:${n1(d - b)}px"/>`; })(),
 ];
 
 let s = fs.readFileSync(ARQ, 'utf8');
