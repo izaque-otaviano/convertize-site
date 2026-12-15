@@ -303,6 +303,7 @@ par = '''<main id="conteudo" class="md in">
   <section class="in-w in-sec" aria-labelledby="t-quem">
     %(th1)s
     %(c1)s
+    <ul class="in-chips" style="margin-top:18px"><li>Parceiros certificados pelo time Convertize</li><li>Portfólio revisado antes da certificação</li><li>Orçamento sem compromisso</li><li>Suporte da Convertize acompanhando o projeto</li></ul>
   </section>
 
   <section class="in-w in-sec" aria-labelledby="t-int" style="padding-top:0">
@@ -320,12 +321,12 @@ par = '''<main id="conteudo" class="md in">
 
   @@CONTATO@@
 </main>
-''' % dict(hero=hero('Parceiros', 'Ninguém coloca uma loja no ar sozinho.', 'Agências, especialistas em aplicativo e os sistemas que a sua operação já usa trabalham junto com a Convertize no seu projeto.', 'Quero ser parceiro', '#contato'),
+''' % dict(hero=hero('Parceiros', 'Ninguém coloca uma loja no ar sozinho.', 'Agências, especialistas em aplicativo e os sistemas que a sua operação já usa trabalham junto com a Convertize no seu projeto.', 'Quero ser parceiro', 'seja-parceiro.html'),
            foto=foto('parceiros', 'Duas mulheres conversam em uma mesa de reunião, com um notebook aberto', '50% 35%'),
            th1=th('Quem trabalha com a gente.', 'Parceiros que conhecem a plataforma e atendem lojas que já estão nela.', 't-quem'),
            c1=cards([('megaphone', 'Etrio', 'Agência de marketing digital e performance para e-commerce: mídia paga, SEO, CRM e dados.', ('etrio.html', 'Conhecer a Etrio')),
                      ('smartphone', 'E-Commerce App', 'Aplicativo nativo com a sua marca, com push, checkout em dois toques e compra recorrente.', ('aplicativo.html', 'Ver o aplicativo')),
-                     ('code-xml', 'Agências de desenvolvimento', 'A sua agência pode desenvolver a loja sobre a plataforma, com a API e a documentação abertas.', ('https://convertize.com.br/developer-portal/', 'Ver a documentação'))], 'c3', ['#dcede6', '#f8e2d2', '#dde6f2']),
+                     ('code-xml', 'Agências de desenvolvimento', 'A sua agência pode desenvolver a loja sobre a plataforma, com a API e a documentação abertas.', ('desenvolvedores.html', 'Ver a página de desenvolvedores'))], 'c3', ['#dcede6', '#f8e2d2', '#dde6f2']),
            th2=th('Conecta com o que você já usa.', 'ERP, pagamento, antifraude, frete e marketing. As integrações fazem parte do projeto.', 't-int'),
            int=''.join('<li><img src="assets/int/%s.svg" alt="%s" loading="lazy"></li>' % (x, x) for x in INT),
            th3=th('Três jeitos de montar a sua loja.', 'Você escolhe quem faz. A plataforma é a mesma.', 't-tres'),
@@ -526,3 +527,275 @@ ass = """<main id="conteudo" class="md in">
 monta('assistente', 'Assistente de compra com IA na sua loja | Convertize',
       'Um botão flutuante na loja abre a conversa com a IA do Microsoft Clarity, que responde com os produtos do seu catálogo e ajuda o cliente a comprar.',
       ass, F_ASS, 'Veja o assistente na sua loja.', 'Um especialista da Convertize mostra a conversa funcionando com produtos do seu segmento.', arq='inst')
+
+# ====================================================================================================
+# Páginas que existiam em convertize.com.br e faltavam aqui (lidas em 15/12/2026): planos, convertize-log,
+# developer-portal, store-framework, pbm, central-de-ajuda e seja-parceiro. O texto parte do site atual.
+# Ficaram de fora os "resultados" sem fonte (nota 95+, +38%, -60%) e o ressarcimento do PBM:
+# o fundador confirmou que o PBM é só o desconto na hora da compra.
+# ====================================================================================================
+def secao_q(Q, titulo, fx, tema, rot):
+    return '''<section class="cv-sheet cv-section dk fx %s %s" aria-labelledby="t-q">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-q">%s</h2></div>
+    %s
+  </section>''' % (fx, tema, titulo, quadros(Q, rot, auto=True))
+
+# ---------------------------------------------------------------- Planos
+PLANOS = [('Gold', '', 'R$ 1.399<small> /mês</small>', 'Para quem quer começar a vender online', ['Multi CDN e arquivos estáticos', 'Certificação PCI DSS', 'APIs abertas por parceiros autorizados', 'App Store com aplicações certificadas', 'Suporte para 2 usuários'], '#f6ecc9'),
+          ('Platinum', 'rec', 'Sob consulta', 'Para operações em crescimento', ['Tudo do Gold', 'Aplicações certificadas e personalizadas', 'Suítes B2B, Global e Marketplace sob demanda', 'Multidoca e Seller Store habilitáveis', 'Suporte para mais usuários'], ''),
+          ('Black', '', 'Sob consulta', 'Para operações de alta complexidade', ['Tudo do Platinum', 'Arquivos estáticos e páginas dinâmicas', 'Acesso completo às APIs abertas', 'Suíte B2B inclusa', 'Esquema de segurança personalizado'], '#e4e9dc')]
+SD, NA = 'Sob demanda', '–'
+TAB = [('Recursos gerais', None), ('Multi CDN', ('Arquivos estáticos', 'Arquivos estáticos', 'Arquivos estáticos e páginas dinâmicas')), ('APIs abertas', ('Por parceiros autorizados', 'Por parceiros autorizados', 'Acesso completo')),
+       ('Certificação PCI DSS', ('Incluída', 'Incluída', 'Incluída')), ('Esquema de segurança personalizado', (NA, SD, 'Incluído')), ('Suíte B2B', (SD, SD, 'Incluída')), ('Suíte Global', (NA, SD, SD)), ('Suíte Marketplace', (SD, SD, SD)),
+       ('App Store da Convertize', ('Aplicações certificadas', 'Aplicações certificadas', 'Certificadas e personalizadas')),
+       ('Diferenciais', None), ('Entrega por geolocalização', (SD, SD, SD)), ('Assinatura', (SD, SD, SD)), ('Multidoca', (NA, SD, SD)), ('Omnichannel', (NA, SD, SD)), ('Seller Store', (NA, SD, SD))]
+F_PLA = [('O que todos os planos incluem?', 'O projeto de layout, a configuração da plataforma e o go-live. O time da Convertize conduz cada etapa.'),
+         ('Quanto custa o plano Gold?', 'R$ 1.399 por mês. Os planos Platinum e Black têm o valor definido em conversa com um especialista, conforme a operação.'),
+         ('Quanto tempo leva para a loja entrar no ar?', 'Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento.'),
+         ('Preciso de B2B ou marketplace. Em qual plano entra?', 'As suítes B2B e Marketplace são habilitadas sob demanda em todos os planos, e a suíte B2B já vem no Black.'),
+         ('A minha loja sai do ar durante a migração?', 'Não. A sua loja atual segue no ar até o go-live.')]
+pla = '''<main id="conteudo" class="md in">
+  %(hero)s
+  <section class="in-w" aria-label="Planos"><div class="pl">%(pl)s</div></section>
+  <section class="in-w in-sec" aria-labelledby="t-comp">
+    %(th)s
+    <div class="pl-w" tabindex="0" role="region" aria-label="Comparação dos planos"><table class="pl-t"><thead><tr><th scope="col">Recurso</th><th scope="col">Gold<small>R$ 1.399/mês</small></th><th scope="col">Platinum<small>Sob consulta</small></th><th scope="col">Black<small>Sob consulta</small></th></tr></thead><tbody>%(tab)s</tbody></table></div>
+  </section>
+  %(faq)s
+  @@CONTATO@@
+</main>
+''' % dict(hero=hero('Planos', 'Um plano para cada momento da operação.', 'Planos mensais. Todos incluem o projeto de layout, a configuração e o go-live.', 'Comparar os planos', '#t-comp'),
+           pl=''.join('<article class="%s"%s><h3>%s%s</h3><p class="pr">%s</p><p class="pq">%s</p><ul>%s</ul><a class="cv-btn primary" href="#contato">Falar com um especialista</a></article>' % (r, ' style="--c:%s"' % c if c else '', n, '<small>Recomendado</small>' if r else '', v, q, ''.join('<li>%s%s</li>' % (CK, x) for x in L)) for n, r, v, q, L, c in PLANOS),
+           th=th('Compare os planos.', 'O que vem em cada um e o que pode ser habilitado quando a operação pedir.', 't-comp'),
+           tab=''.join('<tr class="g"><th scope="rowgroup" colspan="4">%s</th></tr>' % n if v is None else '<tr><th scope="row">%s</th>%s</tr>' % (n, ''.join('<td>%s</td>' % x for x in v)) for n, v in TAB), faq=faq(F_PLA))
+monta('planos', 'Planos da Convertize: Gold, Platinum e Black | Convertize', 'Planos mensais da Convertize. Todos incluem o projeto de layout, a configuração e o go-live. Gold a partir de R$ 1.399 por mês.',
+      pla, F_PLA, 'Vamos achar o plano da sua operação.', 'Conte o tamanho da sua operação e os canais em que você vende. Um especialista indica o plano e o que habilitar.', arq='inst')
+
+# ---------------------------------------------------------------- Convertize Log
+EV = [['14:32', 'Preço atualizado · SKU 2291 · R$ 49,90 → R$ 39,90', 'admin@loja.com'], ['14:18', 'Estoque ajustado · SKU 1187 · 32 → 18 unidades', 'estoque@loja.com'], ['13:57', 'Pedido #48213 · status alterado para Enviado', 'logistica@loja.com'],
+      ['13:40', 'Novo usuário com acesso de administrador', 'ti@loja.com'], ['13:12', 'Promoção aplicada · categoria Calçados · −20%', 'marketing@loja.com'], ['12:48', 'Preço atualizado · SKU 0914 · R$ 89,00 → R$ 79,00', 'admin@loja.com']]
+T_LOG = [('aud', 'Preço e estoque com autor e horário', 'Cada mudança de valor, promoção ou saldo fica registrada com data, hora e usuário.', t_sel('Histórico de alterações', 'Camisa de linho · Musgo M', [('', 'Preço · R$ 89 → R$ 79', 'Hoje, 14:22', '', 'Alterado por admin@loja.com'), ('', 'Estoque · 40 → 12', 'Hoje, 11:08', '', 'Alterado por estoque@loja.com'), ('', 'Preço · R$ 79 → R$ 89', 'Ontem, 17:40', '', 'Alterado por marketing@loja.com')]), ''),
+         ('ace', 'Permissão por perfil', 'Cada perfil vê e altera só o que a função pede.', t_tog('Atendimento', 'Gerência', [('Pedidos', 'Só visualiza', 'Altera'), ('Produtos', 'Sem acesso', 'Edita'), ('Alterar preço', 'Sem acesso', 'Liberado')]), 'cor'),
+         ('exp', 'Exportação para auditoria', 'Relatório por período, usuário ou tipo de evento.', t_seq('Relatório de auditoria', '01 a 29 de fevereiro', [('Período escolhido', '1.284 alterações'), ('Filtro por usuário e ação', 'Só alterações de preço'), ('Relatório exportado', 'CSV e PDF')]), '')]
+F_LOG = [('Todo tipo de alteração fica registrado automaticamente?', 'Sim. Alterações de preço, estoque, status de pedido e permissão de usuário são registradas automaticamente, sem configuração adicional.'),
+         ('Por quanto tempo os logs ficam armazenados?', 'O período de retenção é configurável de acordo com a política interna da sua empresa.'),
+         ('Como funciona o controle de acesso por usuário?', 'Você define perfis de acesso, como financeiro, estoque, marketing e logística. Cada perfil só visualiza e altera o que é da sua função.'),
+         ('Consigo exportar os logs para uma auditoria externa?', 'Sim. Você gera relatórios por período, tipo de evento ou usuário, prontos para auditoria contábil, fiscal ou de compliance.'),
+         ('O Convertize Log é indicado só para operações grandes?', 'Ele faz mais diferença quanto mais pessoas mexem no sistema, mas qualquer operação que precise de rastreabilidade se beneficia.')]
+log = '''<main id="conteudo" class="md in">
+  %(hero)s
+  <section class="in-w"><div class="lg-pal"><div class="lg-feed" data-ev='%(ev)s' role="img" aria-label="Lista de alterações recentes: preço atualizado, estoque ajustado, status de pedido alterado, cada uma com hora e autor">
+    <header><b>Alterações da operação</b><span></span></header><ol></ol></div></div>
+    <p class="in-nota">Demonstração com dados fictícios.</p></section>
+  <section class="in-w in-sec in-man" aria-labelledby="t-man">
+    <h2 id="t-man">Quem mudou, quando mudou e o que mudou.</h2>
+    <div><p>Preço errado, estoque zerado sem explicação, pedido alterado sem ninguém saber por quê. Quando mais de uma pessoa mexe no sistema, descobrir o que aconteceu vira investigação.</p>
+      <p>O Convertize Log registra cada alteração automaticamente. A divergência deixa de ser um mistério e vira uma consulta.</p></div>
+  </section>
+  %(q)s
+  <section class="in-w in-sec" aria-labelledby="t-cap">
+    %(th)s
+    %(c)s
+  </section>
+  %(faq)s
+  @@CONTATO@@
+</main>
+''' % dict(hero=hero('Convertize Log', 'Toda alteração na operação, registrada e rastreável.', 'Preço mudou, estoque foi ajustado, pedido foi alterado? O Convertize Log guarda quem fez, quando fez e o que mudou.', 'Ver os recursos', '#t-q'),
+           ev=json.dumps(EV, ensure_ascii=False), q=secao_q(T_LOG, 'Auditoria que se consulta, <span>sem depender de memória.</span>', 'fx-onda', 't-casa', 'Recursos do Convertize Log'),
+           th=th('O que fica registrado.', '', 't-cap'),
+           c=cards([('tag', 'Alteração de preço', 'Rastreabilidade completa de cada mudança de valor e promoção.'), ('package', 'Movimentação de estoque', 'Histórico de cada ajuste de saldo.'), ('clipboard-list', 'Alteração de pedido', 'Auditoria de cada mudança, com autor identificado.'),
+                    ('file-text', 'Exportação de logs', 'Relatórios para auditoria interna ou externa.'), ('users', 'Controle de acesso', 'Permissão por usuário e por perfil.'), ('database', 'Retenção configurável', 'Os logs ficam guardados pelo tempo que a sua política pede.')], 'c3', PASTEL), faq=faq(F_LOG))
+monta('log', 'Convertize Log: auditoria de preço, estoque e pedidos | Convertize', 'O Convertize Log registra cada alteração de preço, estoque, pedido e permissão, com autor e horário, e exporta relatórios para auditoria.',
+      log, F_LOG, 'Tenha o histórico de cada alteração.', 'Conte quantas pessoas operam a loja e como vocês auditam hoje. Mostramos o Convertize Log funcionando.', arq='inst')
+
+# ---------------------------------------------------------------- Desenvolvedores
+F_DEV = [('Preciso ter uma loja Convertize para acessar a API?', 'Não necessariamente. Você cria uma conta de desenvolvedor e testa no ambiente sandbox mesmo sem uma loja em produção. Para acessar dados reais, é preciso conectar a uma loja ativa.'),
+         ('O ambiente sandbox tem custo?', 'Não. O sandbox é gratuito e ilimitado para testes de integração.'),
+         ('Existe SDK para outras linguagens além de JavaScript e PHP?', 'Hoje os SDKs oficiais são em JavaScript e PHP. Em outras linguagens, a API REST é consumida diretamente por HTTP.'),
+         ('Como publico um app na App Store da Convertize?', 'Depois de desenvolver e testar o app no sandbox, você o envia para revisão pelo painel de desenvolvedor. O time avalia segurança e qualidade antes da publicação.')]
+dev = '''<main id="conteudo" class="md in">
+  <div class="in-dark">
+  <section class="in-w in-sh" aria-labelledby="t-in">
+    <div><p class="cv-eyebrow">Desenvolvedores</p>
+      <h1 id="t-in">Construa sobre a plataforma Convertize.</h1>
+      <p class="cv-lg">API REST, webhooks em tempo real, SDKs e um sandbox para testar sem risco. O que você precisa para integrar um sistema ou publicar um app.</p>
+      %(bt)s</div>
+    <div class="dv-code" aria-hidden="true"><header><b>Requisição</b><span>Exemplo ilustrativo</span></header>
+<pre><i>GET</i> /pedidos?status=pago
+Authorization: Bearer <s>seu_token</s>
+
+<s>// resposta</s>
+{
+  <u>"pedido"</u>: 66291,
+  <u>"cliente"</u>: "Ana Souza",
+  <u>"total"</u>: 229.00,
+  <u>"pagamento"</u>: "pix",
+  <u>"status"</u>: "pago"
+}</pre></div>
+  </section>
+  <section class="in-w in-sec" aria-labelledby="t-cap" style="padding-top:0">
+    %(th1)s
+    %(c)s
+  </section>
+  </div>
+  <section class="in-w in-sec" aria-labelledby="t-como">
+    %(th2)s
+    <ol class="in-et"><li><h3>Crie uma conta de desenvolvedor</h3><p>O cadastro é gratuito e não exige uma loja ativa na Convertize.</p></li>
+      <li><h3>Gere as suas chaves de API</h3><p>Chaves com escopos específicos, criadas direto no painel, sem abrir chamado.</p></li>
+      <li><h3>Teste no sandbox</h3><p>Valide a integração em um ambiente isolado antes de apontar para a produção.</p></li></ol>
+  </section>
+  <section class="in-w in-sec" aria-labelledby="t-mais" style="padding-top:0">
+    %(th3)s
+    %(c2)s
+  </section>
+  %(faq)s
+  @@CONTATO@@
+</main>
+''' % dict(bt=bt(b='Ver o que a API oferece', hb='#t-cap'),
+           th1=th('O que você precisa para integrar.', 'Você desenvolve, testa e publica sem tocar em produção antes de estar pronto.', 't-cap'),
+           c=cards([('code-xml', 'API REST', 'Endpoints documentados para catálogo, pedidos, clientes e estoque, com respostas em JSON.'), ('bell', 'Webhooks em tempo real', 'Eventos de pedido criado, pagamento aprovado e estoque alterado, assim que acontecem.'), ('server', 'Ambiente sandbox', 'Teste chamadas e webhooks em um ambiente isolado, sem afetar os dados da loja.'),
+                    ('package', 'SDKs em JavaScript e PHP', 'Bibliotecas oficiais com tipagem e exemplos prontos.'), ('key-round', 'Autenticação OAuth2', 'Fluxo de autorização padrão de mercado, com escopos por tipo de acesso.'), ('chart-column', 'Limites documentados', 'Limites de chamada por endpoint, com cabeçalhos para acompanhar o consumo.')], 'c3'),
+           th2=th('Da conta à primeira chamada.', '', 't-como'), th3=th('Continue por aqui.', '', 't-mais'),
+           c2=cards([('layout-template', 'Store Framework', 'A base de front-end da loja, separada do back-end por API.', ('store-framework.html', 'Ver o Store Framework')), ('bot', 'IA conectada por MCP', 'Conecte uma IA à loja e altere a vitrine por comando.', ('seguranca.html#ia', 'Ver a IA na loja')), ('handshake', 'Programa de parceiros', 'Agências e integradores com treinamento e suporte dedicado.', ('seja-parceiro.html', 'Quero ser parceiro'))], 'c3', ['#dde6f2', '#f0e1f3', '#dcede6']),
+           faq=faq(F_DEV))
+monta('desenvolvedores', 'Desenvolvedores: API REST, webhooks e sandbox | Convertize', 'API REST, webhooks em tempo real, SDKs em JavaScript e PHP, OAuth2 e sandbox gratuito para integrar com a plataforma Convertize.',
+      dev, F_DEV, 'Vai integrar com a Convertize?', 'Conte o que você quer conectar. O time técnico responde com o caminho e o acesso à documentação.', arq='inst')
+
+# ---------------------------------------------------------------- Store Framework
+T_SF = [('cmp', 'Componentes reutilizáveis', 'Banner, vitrine, card de produto: a página nova nasce de peças já testadas.', t_add('Página de campanha', 'Montada com componentes', [('layout-template', 'Banner com chamada', 'Componente pronto', ''), ('layout-template', 'Vitrine de produtos', 'Componente pronto', ''), ('layout-template', 'Carrossel de marcas', 'Componente pronto', '')], ['0 blocos', '1 bloco', '2 blocos', '3 blocos'], 'Página montada com'), ''),
+        ('prf', 'Desempenho desde o primeiro dia', 'Imagem otimizada, código enxuto e cache já vêm na base.', t_bar('Velocidade da loja', 'Indicadores do Google', [[40, 'Carregando a página', 0, ''], [78, 'Conteúdo principal em 1,4 s', 0, ''], [98, 'Indicadores no verde', 1, '98 / 100']], 'Nota de exemplo'), 'cor'),
+        ('seo', 'SEO técnico nativo', 'URL amigável, dados estruturados e sitemap fazem parte da base.', t_seq('SEO técnico', 'Pronto desde o primeiro dia', [('Sitemap automático', 'Atualizado com o catálogo'), ('Título e descrição por página', 'Configuráveis'), ('Dados estruturados', 'Produto e avaliação')]), '')]
+F_SF = [('O Store Framework é um tema como os outros?', 'Não. Um tema pronto tem estrutura fixa, que você adapta dentro de limites. O Store Framework é uma base de componentes sobre a qual o layout é feito sob medida para a sua marca.'),
+        ('Qualquer layout é possível?', 'Praticamente sim. Como a base é feita de componentes e não depende de uma estrutura fixa de tema, ela atende praticamente qualquer direção visual definida no seu projeto.'),
+        ('O desempenho muda em relação a um tema pronto?', 'Sim. Temas prontos costumam carregar código genérico que a sua loja não usa. O framework carrega só o necessário para o seu layout.'),
+        ('Preciso de equipe técnica própria para manter o framework?', 'Não. A Convertize cuida da manutenção técnica. O seu time cuida de conteúdo, campanha e operação.'),
+        ('Dá para migrar de outra plataforma?', 'Sim. O time cuida da migração de catálogo e histórico e redireciona todas as URLs, para manter o seu SEO.')]
+sf = '''<main id="conteudo" class="md in">
+  %(hero)s
+  <section class="in-w" aria-label="Arquitetura"><div class="sf" role="img" aria-label="Diagrama: a loja web, o aplicativo e o PDV conversam com a API da Convertize, que conversa com catálogo, estoque, pedidos e checkout">
+    <div class="f"><small>Front-end · Store Framework</small><ul><li>Loja web</li><li>Aplicativo próprio</li><li>PDV e totem na loja</li></ul></div>
+    <div class="api"><b>API da Convertize</b><small>Separa a vitrine da operação, em tempo real</small></div>
+    <div><small>Back-end Convertize</small><ul><li>Catálogo</li><li>Estoque</li><li>Pedidos</li><li>Checkout</li></ul></div></div></section>
+  <section class="in-w in-sec in-man" aria-labelledby="t-man">
+    <h2 id="t-man">A vitrine muda sem mexer na operação.</h2>
+    <div><p>Um tema pronto engessa o layout e limita o desempenho e o SEO às regras da plataforma.</p>
+      <p>O Store Framework é uma base de componentes que sustenta o layout que a sua marca precisar. Como o front-end é separado do back-end por API, a loja é redesenhada sem tocar no catálogo, no estoque ou no checkout.</p></div>
+  </section>
+  %(q)s
+  <section class="in-w in-sec" aria-labelledby="t-cap">
+    %(th)s
+    %(c)s
+  </section>
+  %(faq)s
+  @@CONTATO@@
+</main>
+''' % dict(hero=hero('Store Framework', 'A sua loja usa arquitetura sob medida, sem tema pronto.', 'O Store Framework é a base de front-end que sustenta o layout personalizado da Convertize: componentes, desempenho e SEO técnico nativo.', 'Ver os recursos', '#t-q'),
+           q=secao_q(T_SF, 'A engenharia que fica invisível <span>e funciona.</span>', 'fx-onda', 't-dist', 'Recursos do Store Framework'),
+           th=th('O que vem na base.', '', 't-cap'),
+           c=cards([('pen-tool', 'Layout sem limite de tema', 'O desenho parte da sua marca.'), ('layout-template', 'Componentes reutilizáveis', 'Consistência em toda a loja.'), ('search', 'SEO técnico', 'URLs, dados estruturados e meta tags.'),
+                    ('trending-up', 'Core Web Vitals', 'Desempenho pensado para os indicadores do Google.'), ('smartphone', 'Celular primeiro', 'Grade responsiva pensada para a tela pequena.'), ('plug-zap', 'Front-end separado por API', 'A vitrine evolui sem parar a operação.')], 'c3', PASTEL), faq=faq(F_SF))
+monta('store-framework', 'Store Framework: layout sob medida, desempenho e SEO técnico | Convertize', 'O Store Framework é a base de front-end da Convertize: componentes reutilizáveis, desempenho para Core Web Vitals e SEO técnico nativo.',
+      sf, F_SF, 'Vamos tirar a sua loja do tema pronto.', 'Conte o layout que você imagina. Mostramos como o Store Framework sustenta a direção visual da sua marca.', arq='inst')
+
+# ---------------------------------------------------------------- PBM
+T_PBM = [('chk', 'O benefício aparece antes do pagamento', 'Se há benefício ativo, o preço já chega ajustado no carrinho.', t_seq('Losartana 50 mg · 30 comprimidos', 'No carrinho', [('CPF informado', 'O cliente se identifica'), ('Programa consultado', 'Benefício ativo para este remédio'), ('Desconto aplicado', 'De R$ 38,90 por R$ 23,34')], ('O cliente paga', 'R$ 23,34')), 'cor'),
+         ('omn', 'A mesma condição em todos os canais', 'Quem comprou pelo aplicativo encontra o mesmo desconto no balcão.', t_sel('Benefício ativo', 'Um só cadastro do cliente', [('globe', 'Site', 'Losartana 50 mg', 'R$ 23,34', 'Mesma condição no site'), ('smartphone', 'Aplicativo', 'Losartana 50 mg', 'R$ 23,34', 'Mesma condição no aplicativo'), ('store', 'Balcão da loja', 'Losartana 50 mg', 'R$ 23,34', 'Mesma condição no balcão')]), ''),
+         ('reg', 'Registro de cada aplicação', 'O pedido guarda qual programa foi usado, em qual item e o valor do desconto.', t_msg('Pedido #4192', 'Registro do benefício', [('pill', 'Losartana 50 mg', 'Item com benefício · 1 de 4', '−R$ 15,56')], [('Programa identificado', 'Guardado no pedido'), ('Desconto registrado', 'R$ 15,56 neste item')]), '')]
+F_PBM = [('O que é PBM?', 'PBM é a sigla de Programa de Benefício em Medicamentos. É um programa em que a indústria farmacêutica, ou uma empresa para os seus funcionários, dá desconto no preço de um medicamento para o paciente pagar menos e manter o tratamento.'),
+         ('Quando o desconto é aplicado?', 'Na hora da compra. O cliente se identifica, a plataforma consulta o programa e o preço já aparece com o desconto no carrinho, antes do pagamento.'),
+         ('O cliente precisa de carteirinha?', 'Depende do programa. Na maioria basta o CPF. Em alguns, o cliente precisa ter feito um cadastro antes.'),
+         ('Vale para qualquer medicamento?', 'Não. Cada programa tem a sua lista de produtos participantes, definida pelo laboratório. Medicamentos de uso contínuo são os mais comuns.'),
+         ('Funciona só no site?', 'Não. A condição vale no site, no aplicativo e na loja física, porque a consulta acontece no mesmo lugar em que o pedido é montado.'),
+         ('Como a minha farmácia passa a oferecer?', 'A integração com os parceiros já existe na plataforma. A adesão é feita entre a sua farmácia e cada programa, e o time da Convertize orienta o caminho.')]
+pbm = '''<main id="conteudo" class="md in">
+  %(hero)s
+  <section class="in-w in-sec in-man" aria-labelledby="t-man" style="padding-top:clamp(28px,4vw,48px)">
+    <h2 id="t-man">O tratamento continua quando o preço cabe.</h2>
+    <div><p>Remédio de uso contínuo é caro, e o tratamento dura anos. Quando o preço aperta, o paciente espaça a dose ou para, e a farmácia perde uma venda que era previsível.</p>
+      <p>Com o PBM, o cliente paga menos, mantém o tratamento e volta todo mês.</p></div>
+  </section>
+  <section class="in-w" aria-labelledby="t-como">
+    %(th1)s
+    <ol class="in-et"><li><h3>O cliente se identifica</h3><p>No carrinho ou no balcão, ele informa o CPF ou o cadastro do programa que já usa.</p></li>
+      <li><h3>A plataforma consulta o programa</h3><p>A Convertize verifica com o parceiro de PBM se o cliente tem benefício ativo para aquele medicamento.</p></li>
+      <li><h3>O desconto entra no preço</h3><p>O cliente vê o valor final, já com o benefício, antes de pagar.</p></li></ol>
+    <p class="in-nota">O mesmo fluxo vale para o site, o aplicativo e a venda no balcão.</p>
+  </section>
+  %(q)s
+  <section class="in-w in-sec" aria-labelledby="t-prog">
+    %(th2)s
+    <ul class="in-chips" style="--c:#dcede6"><li>Interplayers</li><li>ePharma</li><li>Funcional Card</li><li>Dermaclub</li></ul>
+  </section>
+  <section class="in-w in-sec" aria-labelledby="t-onde" style="padding-top:0">
+    %(th3)s
+    %(c)s
+  </section>
+  %(faq)s
+  @@CONTATO@@
+</main>
+''' % dict(hero=hero('PBM', 'O desconto do programa, aplicado direto no carrinho.', 'PBM é o Programa de Benefício em Medicamentos. Na Convertize, o desconto é verificado e aplicado na hora da compra.', 'Ver a página de farmácia', 'farmacia.html'),
+           th1=th('Três passos, todos dentro da compra.', '', 't-como'),
+           q=secao_q(T_PBM, 'Como o benefício aparece <span>na sua operação.</span>', 'fx-onda', 't-farmacia', 'PBM na plataforma'),
+           th2=th('Programas integrados à Convertize.', 'A integração já existe na plataforma. A adesão é feita entre a sua farmácia e cada programa.', 't-prog'),
+           th3=th('Onde o PBM pesa mais.', '', 't-onde'),
+           c=cards([('pill', 'Uso contínuo', 'Hipertensão, diabetes e colesterol: tratamentos que duram anos e têm recompra mensal.'), ('tag', 'Dermocosméticos', 'Marcas com programa próprio, com cadastro do consumidor e ticket alto.'), ('store', 'Rede com loja física', 'O benefício funciona igual no balcão e no site, na mesma plataforma.')], 'c3', ['#dcede6', '#f0e1f3', '#dde6f2']), faq=faq(F_PBM))
+monta('pbm', 'PBM no e-commerce de farmácia: desconto aplicado no carrinho | Convertize', 'Programa de Benefício em Medicamentos na Convertize: o desconto é consultado e aplicado no carrinho, no site, no aplicativo e no balcão.',
+      pbm, F_PBM, 'Quer oferecer PBM na sua farmácia?', 'Conte como é a sua operação hoje. Mostramos o benefício entrando no checkout, no site e no balcão.', arq='inst')
+
+# ---------------------------------------------------------------- Central de ajuda
+AJ = 'https://convertize.com.br/central-de-ajuda/'
+CAT = [('API', 5), ('Aplicativos', 2), ('Atendimento', 1), ('Atualizações e liberações', 4), ('Carrinho', 2), ('Catálogo', 24), ('Clientes', 4), ('CMS', 4), ('Configurações da loja', 14), ('Domínios', 2), ('Envio', 16), ('Gateway', 38),
+       ('Geral', 3), ('Gestores', 4), ('Importações e exportações', 9), ('Marketing', 7), ('Marketplace', 7), ('Ofertas', 19), ('Pedidos', 7), ('Provedores de login', 4), ('Televendas', 4), ('Vitrines', 14)]
+F_AJU = [('Onde ficam os artigos?', 'Na Central de Ajuda da Convertize. Cada categoria desta página leva aos artigos daquele assunto.'), ('Não achei o que procurava. E agora?', 'Fale com o time pelo formulário desta página ou pelo WhatsApp comercial, (11) 4010-7676.')]
+aju = '''<main id="conteudo" class="md in">
+  <section class="in-w in-hero" aria-labelledby="t-in">
+    <p class="cv-eyebrow">Central de ajuda</p>
+    <h1 id="t-in">Orientações e respostas do time Convertize.</h1>
+    <div class="aj-b" role="search"><label class="cv-skip" for="aj-q">Buscar um assunto</label><input id="aj-q" type="search" placeholder="Busque um assunto: frete, Pix, catálogo" autocomplete="off"></div>
+    <ul class="aj-pop" aria-label="Perguntas mais procuradas">%(pop)s</ul>
+  </section>
+  <section class="in-w in-sec" aria-labelledby="t-cat" style="padding-top:clamp(20px,3vw,40px)">
+    %(th)s
+    <ul class="aj-g">%(cat)s</ul>
+    <p class="aj-0" hidden>Nenhuma categoria com esse nome. Tente outra palavra ou fale com o time.</p>
+  </section>
+  %(faq)s
+  @@CONTATO@@
+</main>
+''' % dict(pop=''.join('<li><a href="%s">%s</a></li>' % (AJ, x) for x in ['Como integrar com o Mercado Livre?', 'Como gerar a tabela de frete?', 'Como configurar pagamento com Pix?', 'Como exportar vídeos e imagens?']),
+           th=th('Escolha um assunto.', '194 artigos em 22 categorias, escritos por quem dá suporte todo dia.', 't-cat'),
+           cat=''.join('<li style="--c:%s"><a href="%s"><b>%s</b><span>%d artigo%s</span></a></li>' % (PASTEL[k % 6] if k % 3 == 0 else '#f3f0ea', AJ, n, q, '' if q == 1 else 's') for k, (n, q) in enumerate(CAT)), faq=faq(F_AJU, 'Sobre a central'))
+monta('ajuda', 'Central de ajuda | Convertize', 'Orientações e respostas do time Convertize: catálogo, envio, gateway, ofertas, pedidos, marketplace e mais.',
+      aju, F_AJU, 'Não achou a resposta?', 'Escreva a sua dúvida. O time da Convertize responde e indica o artigo certo.', arq='inst')
+
+# ---------------------------------------------------------------- Seja parceiro
+F_SEJ = [('Quem pode se tornar parceiro da Convertize?', 'Agências digitais, freelancers, consultorias de e-commerce e integradores de sistemas. O que importa é a capacidade de indicar ou implementar projetos com qualidade.'),
+         ('Preciso ser uma agência para participar?', 'Não. Freelancers e consultores individuais também podem se cadastrar.'),
+         ('Quanto tempo leva a certificação?', 'O treinamento é online, no seu ritmo, e leva em média de uma a duas semanas.'),
+         ('Posso ser parceiro e também cliente da Convertize?', 'Sim. As duas relações são independentes e não afetam as condições comerciais.')]
+sej = '''<main id="conteudo" class="md in">
+  %(hero)s
+  <section class="in-w"><ul class="in-chips" style="--c:#f6ecc9"><li>Comissão recorrente</li><li>Treinamento gratuito</li><li>Selo de parceiro certificado</li><li>Leads qualificados</li></ul></section>
+  <section class="in-w in-sec in-man" aria-labelledby="t-man">
+    <h2 id="t-man">Formalize o que você já faz todos os dias.</h2>
+    <div><p>Você já implementa lojas ou indica plataformas para os seus clientes. A diferença está no que vem depois: suporte técnico direto com o time da Convertize, treinamento de certificação e um selo que traz leads qualificados.</p></div>
+  </section>
+  <section class="in-w" aria-labelledby="t-como">
+    %(th1)s
+    <ol class="in-et"><li><h3>Cadastro e aprovação</h3><p>Você preenche o formulário com os dados da sua agência, consultoria ou operação. O time revisa e aprova em poucos dias.</p></li>
+      <li><h3>Treinamento e certificação</h3><p>Treinamento sobre a plataforma, do começo técnico às boas práticas de implementação. No fim, você recebe o selo de parceiro certificado.</p></li>
+      <li><h3>Indique, implemente e receba</h3><p>Cada contrato ativo gera comissão recorrente, repassada todo mês.</p></li></ol>
+  </section>
+  <section class="in-w in-sec" aria-labelledby="t-van">
+    %(th2)s
+    %(c)s
+  </section>
+  %(faq)s
+  @@CONTATO@@
+</main>
+''' % dict(hero=hero('Seja parceiro', 'Cresça junto com a Convertize.', 'Agências, freelancers e integradores que indicam clientes ou implementam lojas na Convertize recebem comissão recorrente, treinamento e suporte técnico dedicado.', 'Já sou cliente e procuro um parceiro', 'parceiros.html'),
+           th1=th('Do cadastro ao selo, em três passos.', '', 't-como'), th2=th('O que o parceiro recebe.', '', 't-van'),
+           c=cards([('message-circle', 'Canal direto', 'Prioridade no atendimento e contato direto com o time da plataforma.'), ('file-text', 'Treinamento gratuito', 'A plataforma e as boas práticas de implementação.'), ('plug-zap', 'Suporte técnico dedicado', 'Um canal só para parceiros.'),
+                    ('shield-check', 'Selo de parceiro certificado', 'Para o seu site e os seus materiais.'), ('target', 'Leads qualificados', 'Clientes que procuram um parceiro chegam até você.'), ('layout-template', 'Materiais de venda', 'Apresentações prontas para levar aos seus clientes.')], 'c3', PASTEL), faq=faq(F_SEJ))
+monta('seja-parceiro', 'Seja parceiro da Convertize: comissão recorrente e certificação | Convertize', 'Programa de parceiros da Convertize para agências, freelancers e integradores: comissão recorrente, treinamento gratuito, selo de certificação e leads qualificados.',
+      sej, F_SEJ, 'Entre para o programa de parceiros.', 'Conte sobre a sua agência, consultoria ou operação. O time explica o programa e o treinamento de certificação.', arq='inst')

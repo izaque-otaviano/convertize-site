@@ -26,8 +26,10 @@
           ['Gestão de pedidos e expedição', '', 'pedidos.html'],
         ] },
         { t: 'Extensibilidade', i: [
-          ['Integrações e APIs', '', C + 'developer-portal/'],
+          ['Integrações e APIs', '', 'desenvolvedores.html'],
           ['Datastore', 'Dados, gatilhos e execuções', '#novidades'],
+          ['Store Framework', 'A base de front-end da loja', 'store-framework.html'],
+          ['Convertize Log', 'Auditoria de preço, estoque e pedidos', 'log.html'],
           ['Segurança e IA', 'PCI DSS, LGPD e a sua IA conectada à loja', 'seguranca.html'],
         ] },
       ],
@@ -83,8 +85,8 @@
       groups: [{ i: [
         ['Parceiros da Convertize', '', 'parceiros.html'],
         ['Etrio', 'Agência de marketing de performance', 'etrio.html'],
-        ['Seja um parceiro', '', 'parceiros.html#contato'],
-        ['Desenvolvedores e documentação', '', C + 'developer-portal/'],
+        ['Seja um parceiro', '', 'seja-parceiro.html'],
+        ['Desenvolvedores e documentação', '', 'desenvolvedores.html'],
       ] }],
       ed: [{ t: 'Seja um parceiro', d: 'Entre para o ecossistema e escale suas soluções.', h: 'parceiros.html', img: 'ia-operacao-editorial-v1.webp', cta: 'Quero ser parceiro' }],
     },
@@ -93,6 +95,8 @@
       groups: [{ i: [
         ['Sobre a Convertize', '', 'sobre.html'],
         ['Segurança e IA', '', 'seguranca.html'],
+        ['Planos', 'Gold, Platinum e Black', 'planos.html'],
+        ['Central de ajuda', '', 'ajuda.html'],
         ['Novidades da plataforma', '', '#novidades'],
         ['Fale conosco', '', '#contato'],
       ] }],
@@ -368,7 +372,7 @@
       b.groups.forEach((g) => g.i.forEach((it) => indexar(it, m.t)));
     });
   });
-  indexar(['Planos', 'Gold, Platinum e Black.', C + 'planos/'], 'Planos');
+  indexar(['Planos', 'Gold, Platinum e Black.', 'planos.html'], 'Planos');
 
   /* Busca: campo amplo com o cursor ativo, sugestões discretas e, abaixo,
      duas colunas menores: acessos rápidos e um único destaque. Digitar troca tudo pelos resultados. */

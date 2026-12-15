@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desenvolvedores: API REST, webhooks e sandbox | Convertize</title>
+<meta name="description" content="API REST, webhooks em tempo real, SDKs em JavaScript e PHP, OAuth2 e sandbox gratuito para integrar com a plataforma Convertize.">
+<link rel="icon" href="assets/convertize-logo.svg">
+<link rel="stylesheet" href="cv3.css?v=1797276323">
+<link rel="stylesheet" href="home-v3.css?v=1797280427">
+<link rel="stylesheet" href="ilustra.css?v=1797281050">
+<link rel="stylesheet" href="reference-opening.css?v=1797276323">
+<link rel="stylesheet" href="segmento.css?v=1797375431">
+<link rel="stylesheet" href="inst.css?v=1797375431">
+<script defer src="cv3.js?v=1796844944"></script>
+<script defer src="home-v3.js?v=1797280427"></script>
+<script defer src="menu-v3.js?v=1797375431"></script>
+<script defer src="segmento.js?v=1797375431"></script>
+<script defer src="inst.js?v=1797375431"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso ter uma loja Convertize para acessar a API?", "acceptedAnswer": {"@type": "Answer", "text": "Não necessariamente. Você cria uma conta de desenvolvedor e testa no ambiente sandbox mesmo sem uma loja em produção. Para acessar dados reais, é preciso conectar a uma loja ativa."}}, {"@type": "Question", "name": "O ambiente sandbox tem custo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O sandbox é gratuito e ilimitado para testes de integração."}}, {"@type": "Question", "name": "Existe SDK para outras linguagens além de JavaScript e PHP?", "acceptedAnswer": {"@type": "Answer", "text": "Hoje os SDKs oficiais são em JavaScript e PHP. Em outras linguagens, a API REST é consumida diretamente por HTTP."}}, {"@type": "Question", "name": "Como publico um app na App Store da Convertize?", "acceptedAnswer": {"@type": "Answer", "text": "Depois de desenvolver e testar o app no sandbox, você o envia para revisão pelo painel de desenvolvedor. O time avalia segurança e qualidade antes da publicação."}}]}</script>
+</head>
+<body>
+<a class="cv-skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="xm" id="xm">
+  <div class="xm-bar">
+    <button class="xm-ib" type="button" id="xm-search" aria-label="Buscar">
+      <span class="cv-ic" style="--i:var(--ic-search);--s:22px" aria-hidden="true"></span>
+    </button>
+    <a class="xm-logo" href="index.html" aria-label="Convertize, página inicial">
+      <img src="assets/logo/logo-principal.svg" alt="Convertize" width="150" height="38">
+    </a>
+    <button class="xm-ib" type="button" id="xm-toggle" aria-expanded="false" aria-controls="xm-panel" aria-label="Abrir menu">
+      <span class="xm-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="xm-panel" id="xm-panel" inert>
+    <div class="xm-find">
+      <div class="xm-find-wrap">
+        <form class="xm-q" role="search" id="xm-form">
+          <span class="cv-ic" style="--i:var(--ic-search);--s:20px" aria-hidden="true"></span>
+          <input type="search" id="xm-q" placeholder="O que você procura?" aria-label="Buscar no site" autocomplete="off">
+        </form>
+        <p class="xm-trend" id="xm-trend"></p>
+        <div class="xm-find-body" id="xm-find-body">
+          <nav class="xm-find-side" id="xm-sug" aria-label="Acessos rápidos"></nav>
+          <section id="xm-vit" aria-label="Novidade"></section>
+        </div>
+        <p class="xm-res-info" id="xm-res-info" aria-live="polite"></p>
+        <div class="xm-res" id="xm-res"></div>
+      </div>
+    </div>
+    <div class="xm-in" data-view="1">
+      <div class="xm-l1">
+        <p class="xm-label">Explore</p>
+        <div class="xm-list" id="xm-l1" role="tablist" aria-orientation="vertical" aria-label="Menu principal"></div>
+        <a class="xm-direct" id="xm-planos" href="planos.html">Planos<span class="cv-ic" style="--i:var(--ic-arrow--right);--s:16px" aria-hidden="true"></span></a>
+      </div>
+      <div class="xm-l2" id="xm-l2" role="tabpanel">
+        <button class="xm-back" type="button" id="xm-back"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span>Voltar</button>
+        <div class="xm-c" id="xm-c"></div>
+      </div>
+      <aside class="xm-l3" id="xm-l3" aria-label="Destaque"></aside>
+      <div class="xm-cta"><a class="cv-btn primary" href="#contato">Fale com um especialista</a></div>
+    </div>
+  </div>
+</div>
+<div class="xm-backdrop" aria-hidden="true"></div>
+<main id="conteudo" class="md in">
+  <div class="in-dark">
+  <section class="in-w in-sh" aria-labelledby="t-in">
+    <div><p class="cv-eyebrow">Desenvolvedores</p>
+      <h1 id="t-in">Construa sobre a plataforma Convertize.</h1>
+      <p class="cv-lg">API REST, webhooks em tempo real, SDKs e um sandbox para testar sem risco. O que você precisa para integrar um sistema ou publicar um app.</p>
+      <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#t-cap">Ver o que a API oferece</a></div></div>
+    <div class="dv-code" aria-hidden="true"><header><b>Requisição</b><span>Exemplo ilustrativo</span></header>
+<pre><i>GET</i> /pedidos?status=pago
+Authorization: Bearer <s>seu_token</s>
+
+<s>// resposta</s>
+{
+  <u>"pedido"</u>: 66291,
+  <u>"cliente"</u>: "Ana Souza",
+  <u>"total"</u>: 229.00,
+  <u>"pagamento"</u>: "pix",
+  <u>"status"</u>: "pago"
+}</pre></div>
+  </section>
+  <section class="in-w in-sec" aria-labelledby="t-cap" style="padding-top:0">
+    <div class="in-th"><h2 id="t-cap">O que você precisa para integrar.</h2><p>Você desenvolve, testa e publica sem tocar em produção antes de estar pronto.</p></div>
+    <ul class="in-g c3"><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></i><h3>API REST</h3><p>Endpoints documentados para catálogo, pedidos, clientes e estoque, com respostas em JSON.</p></li><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326Z"/><path class="f fo d" d="M10.268 21a2 2 0 0 0 3.464 0Z"/><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></i><h3>Webhooks em tempo real</h3><p>Eventos de pedido criado, pagamento aprovado e estoque alterado, assim que acontecem.</p></li><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i><h3>Ambiente sandbox</h3><p>Teste chamadas e webhooks em um ambiente isolado, sem afetar os dados da loja.</p></li><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73Z"/><path class="f fo d" d="M3.29 7 12 2.2 20.71 7 12 12Z"/><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></i><h3>SDKs em JavaScript e PHP</h3><p>Bibliotecas oficiais com tipagem e exemplos prontos.</p></li><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></i><h3>Autenticação OAuth2</h3><p>Fluxo de autorização padrão de mercado, com escopos por tipo de acesso.</p></li><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></i><h3>Limites documentados</h3><p>Limites de chamada por endpoint, com cabeçalhos para acompanhar o consumo.</p></li></ul>
+  </section>
+  </div>
+  <section class="in-w in-sec" aria-labelledby="t-como">
+    <div class="in-th"><h2 id="t-como">Da conta à primeira chamada.</h2></div>
+    <ol class="in-et"><li><h3>Crie uma conta de desenvolvedor</h3><p>O cadastro é gratuito e não exige uma loja ativa na Convertize.</p></li>
+      <li><h3>Gere as suas chaves de API</h3><p>Chaves com escopos específicos, criadas direto no painel, sem abrir chamado.</p></li>
+      <li><h3>Teste no sandbox</h3><p>Valide a integração em um ambiente isolado antes de apontar para a produção.</p></li></ol>
+  </section>
+  <section class="in-w in-sec" aria-labelledby="t-mais" style="padding-top:0">
+    <div class="in-th"><h2 id="t-mais">Continue por aqui.</h2></div>
+    <ul class="in-g c3"><li class="in-c" style="--c:#dde6f2"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo d" d="M4 3h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path class="f fo" d="M4 14h7a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Z"/><path class="f fo" d="M17 14h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Z"/><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg></i><h3>Store Framework</h3><p>A base de front-end da loja, separada do back-end por API.</p><a href="store-framework.html">Ver o Store Framework</a></li><li class="in-c" style="--c:#f0e1f3"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></i><h3>IA conectada por MCP</h3><p>Conecte uma IA à loja e altere a vitrine por comando.</p><a href="seguranca.html#ia">Ver a IA na loja</a></li><li class="in-c" style="--c:#dcede6"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></i><h3>Programa de parceiros</h3><p>Agências e integradores com treinamento e suporte dedicado.</p><a href="seja-parceiro.html">Quero ser parceiro</a></li></ul>
+  </section>
+  <section class="cv-sheet cv-section" id="perguntas" aria-labelledby="t-perguntas">
+    <div class="cv-head"><h2 class="cv-h2" id="t-perguntas">Perguntas frequentes</h2></div>
+    <div class="cv-acc"><details><summary>Preciso ter uma loja Convertize para acessar a API? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Não necessariamente. Você cria uma conta de desenvolvedor e testa no ambiente sandbox mesmo sem uma loja em produção. Para acessar dados reais, é preciso conectar a uma loja ativa.</p></details><details><summary>O ambiente sandbox tem custo? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Não. O sandbox é gratuito e ilimitado para testes de integração.</p></details><details><summary>Existe SDK para outras linguagens além de JavaScript e PHP? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Hoje os SDKs oficiais são em JavaScript e PHP. Em outras linguagens, a API REST é consumida diretamente por HTTP.</p></details><details><summary>Como publico um app na App Store da Convertize? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Depois de desenvolver e testar o app no sandbox, você o envia para revisão pelo painel de desenvolvedor. O time avalia segurança e qualidade antes da publicação.</p></details></div>
+  </section>
+  <section class="cv-section hz-ct" id="contato" aria-labelledby="t-contato">
+    <div class="hz-ct-bloco">
+      <div class="hz-ct-lado">
+        <h2 class="hz-ct-h" id="t-contato">Vai integrar com a Convertize?</h2>
+        <p>Conte o que você quer conectar. O time técnico responde com o caminho e o acesso à documentação.</p>
+        <div class="hz-ct-links">
+          <a href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Falar agora no WhatsApp</a>
+          <a href="planos.html">Ver planos</a>
+        </div>
+      </div>
+      <form class="hz-form" id="form-contato" aria-labelledby="t-form" novalidate>
+          <h3 class="hz-ct-t" id="t-form">Conte sobre a sua operação</h3>
+          <div class="hz-fl"><input class="cv-input" id="f-nome" name="nome" type="text" autocomplete="name" placeholder=" " required><label for="f-nome">Nome*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl"><input class="cv-input" id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="f-email">E-mail profissional*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl-two">
+            <div class="hz-fl"><input class="cv-input" id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="f-whats">WhatsApp*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+            <div class="hz-fl"><input class="cv-input" id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder=" " required><label for="f-empresa">Empresa ou site*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          </div>
+          <div class="hz-form-actions">
+            <button class="cv-btn primary" type="submit">Falar com um especialista</button>
+            <span class="hz-note" id="f-status" aria-live="polite">Protótipo: os campos ainda não são enviados.</span>
+          </div>
+        </form>
+    </div>
+  </section>
+</main>
+<footer class="cv-footer cv-footer-light">
+  <div>
+    <div>
+      <a class="cv-logo" href="index.html" aria-label="Convertize, página inicial">
+        <img src="assets/logo/logo-principal.svg" alt="Convertize" width="194" height="44">
+      </a>
+      <p class="cv-footer-note">Plataforma de e-commerce e implantação, do layout à loja no ar.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <div>
+        <h3>Plataforma</h3>
+        <a href="store-framework.html">Store Framework</a>
+        <a href="busca.html">Busca inteligente</a>
+        <a href="aplicativo.html">Aplicativo</a>
+        <a href="b2c.html">Omnichannel</a>
+        <a href="index.html#plataforma">Visão geral</a>
+        <a href="index.html#integracoes">Integrações</a>
+        <a href="seguranca.html">Segurança e IA</a>
+      </div>
+      <div>
+        <h3>Soluções</h3>
+        <a href="b2c.html">B2C</a>
+        <a href="b2b.html">B2B</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="log.html">Convertize Log</a>
+        <a href="index.html#painel-venda">Canais de venda</a>
+        <a href="pedidos.html">Gestão de pedidos</a>
+        <a href="whatsapp.html">Loja WhatsApp</a>
+        <a href="index.html#t-ia">Personalização com IA</a>
+        <a href="farmacia.html">Farmácias</a>
+        <a href="moda.html">Moda e acessórios</a>
+        <a href="beleza.html">Beleza e cosméticos</a>
+        <a href="casa.html">Casa e eletro</a>
+        <a href="distribuidores.html">Distribuidores</a>
+        <a href="pet.html">Pet shops</a>
+        <a href="mercado.html">Varejo alimentar</a>
+        <span class="cv-footer-draft">Distribuidores</span>
+      </div>
+      <div>
+        <h3>Recursos</h3>
+        <a href="clientes.html">Clientes</a>
+        <a href="index.html#novidades">Novidades</a>
+        <a href="index.html#perguntas">Perguntas frequentes</a>
+        <a href="desenvolvedores.html">Portal do desenvolvedor</a>
+      </div>
+      <div>
+        <h3>Empresa</h3>
+        <a href="sobre.html">Sobre a Convertize</a>
+        <a href="planos.html">Planos</a>
+        <a href="parceiros.html">Parceiros</a>
+        <a href="evolucao.html">Do zero ou migrando</a>
+        <a href="seja-parceiro.html">Seja parceiro</a>
+        <a href="ajuda.html">Central de ajuda</a>
+        <a href="#contato">Falar com um especialista</a>
+        <a href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener">WhatsApp comercial</a>
+      </div>
+    </nav>
+    <div class="cv-footer-social">
+      <p>Redes sociais</p>
+      <div><a href="https://br.linkedin.com/company/convertize-plataforma-de-e-commerce" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v10M5 5v.1M10 19V9m0 4a4 4 0 0 1 8 0v6"/></svg></a>
+        <a href="https://www.instagram.com/goconvertize/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.youtube.com/@convertize" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg></a></div>
+    </div>
+    <div class="cv-legal">
+      <span>© 2026 Convertize. Plataforma de e-commerce.</span>
+      <a href="https://compliance.convertize.com.br/">Privacidade e compliance</a>
+    </div>
+  </div>
+  <img class="cv-footer-watermark" src="assets/logo/logo-principal.svg" alt="" width="1765" height="450" loading="lazy">
+</footer>
+<div class="hz-bar">
+  <p>Plataforma e implantação em um parceiro.</p>
+  <a class="cv-btn primary sm" href="#contato">Falar com um especialista</a>
+</div>
+
+</body>
+</html>

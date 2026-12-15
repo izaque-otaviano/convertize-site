@@ -78,4 +78,22 @@
       }
     });
   }
+
+  /* Convertize Log: as alterações entram no topo da lista, uma a uma */
+  const feed = document.querySelector('.lg-feed');
+  if (feed) {
+    const ol = feed.querySelector('ol'), E = JSON.parse(feed.dataset.ev), cont = feed.querySelector('header span'); let k = 0, total = 1284;
+    const poe = () => { const [h, t, a] = E[k % E.length]; k++; const li = document.createElement('li'); li.innerHTML = `<time>${h}</time><b>${t}</b><span>${a}</span>`; ol.prepend(li); while (ol.children.length > 6) ol.lastChild.remove(); cont.textContent = (total++).toLocaleString('pt-BR') + ' alterações no mês'; };
+    for (let n = 0; n < 5; n++) poe();
+    if (!calmo) aoVer(feed, async () => { for (;;) { await espera(2600); if (!document.hidden) poe(); } });
+  }
+
+  /* Central de ajuda: o campo filtra as categorias enquanto a pessoa digita */
+  const busca = document.querySelector('.aj-b input');
+  if (busca) {
+    const itens = [...document.querySelectorAll('.aj-g li')], vazio = document.querySelector('.aj-0');
+    const limpa = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    busca.addEventListener('input', () => { const q = limpa(busca.value.trim()); let n = 0;
+      itens.forEach((li) => { const ok = !q || limpa(li.textContent).includes(q); li.hidden = !ok; n += ok; }); vazio.hidden = n > 0; });
+  }
 })();

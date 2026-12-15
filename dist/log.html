@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convertize Log: auditoria de preço, estoque e pedidos | Convertize</title>
+<meta name="description" content="O Convertize Log registra cada alteração de preço, estoque, pedido e permissão, com autor e horário, e exporta relatórios para auditoria.">
+<link rel="icon" href="assets/convertize-logo.svg">
+<link rel="stylesheet" href="cv3.css?v=1797276323">
+<link rel="stylesheet" href="home-v3.css?v=1797280427">
+<link rel="stylesheet" href="ilustra.css?v=1797281050">
+<link rel="stylesheet" href="reference-opening.css?v=1797276323">
+<link rel="stylesheet" href="segmento.css?v=1797375431">
+<link rel="stylesheet" href="inst.css?v=1797375431">
+<script defer src="cv3.js?v=1796844944"></script>
+<script defer src="home-v3.js?v=1797280427"></script>
+<script defer src="menu-v3.js?v=1797375431"></script>
+<script defer src="segmento.js?v=1797375431"></script>
+<script defer src="inst.js?v=1797375431"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Todo tipo de alteração fica registrado automaticamente?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Alterações de preço, estoque, status de pedido e permissão de usuário são registradas automaticamente, sem configuração adicional."}}, {"@type": "Question", "name": "Por quanto tempo os logs ficam armazenados?", "acceptedAnswer": {"@type": "Answer", "text": "O período de retenção é configurável de acordo com a política interna da sua empresa."}}, {"@type": "Question", "name": "Como funciona o controle de acesso por usuário?", "acceptedAnswer": {"@type": "Answer", "text": "Você define perfis de acesso, como financeiro, estoque, marketing e logística. Cada perfil só visualiza e altera o que é da sua função."}}, {"@type": "Question", "name": "Consigo exportar os logs para uma auditoria externa?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Você gera relatórios por período, tipo de evento ou usuário, prontos para auditoria contábil, fiscal ou de compliance."}}, {"@type": "Question", "name": "O Convertize Log é indicado só para operações grandes?", "acceptedAnswer": {"@type": "Answer", "text": "Ele faz mais diferença quanto mais pessoas mexem no sistema, mas qualquer operação que precise de rastreabilidade se beneficia."}}]}</script>
+</head>
+<body>
+<a class="cv-skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="xm" id="xm">
+  <div class="xm-bar">
+    <button class="xm-ib" type="button" id="xm-search" aria-label="Buscar">
+      <span class="cv-ic" style="--i:var(--ic-search);--s:22px" aria-hidden="true"></span>
+    </button>
+    <a class="xm-logo" href="index.html" aria-label="Convertize, página inicial">
+      <img src="assets/logo/logo-principal.svg" alt="Convertize" width="150" height="38">
+    </a>
+    <button class="xm-ib" type="button" id="xm-toggle" aria-expanded="false" aria-controls="xm-panel" aria-label="Abrir menu">
+      <span class="xm-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="xm-panel" id="xm-panel" inert>
+    <div class="xm-find">
+      <div class="xm-find-wrap">
+        <form class="xm-q" role="search" id="xm-form">
+          <span class="cv-ic" style="--i:var(--ic-search);--s:20px" aria-hidden="true"></span>
+          <input type="search" id="xm-q" placeholder="O que você procura?" aria-label="Buscar no site" autocomplete="off">
+        </form>
+        <p class="xm-trend" id="xm-trend"></p>
+        <div class="xm-find-body" id="xm-find-body">
+          <nav class="xm-find-side" id="xm-sug" aria-label="Acessos rápidos"></nav>
+          <section id="xm-vit" aria-label="Novidade"></section>
+        </div>
+        <p class="xm-res-info" id="xm-res-info" aria-live="polite"></p>
+        <div class="xm-res" id="xm-res"></div>
+      </div>
+    </div>
+    <div class="xm-in" data-view="1">
+      <div class="xm-l1">
+        <p class="xm-label">Explore</p>
+        <div class="xm-list" id="xm-l1" role="tablist" aria-orientation="vertical" aria-label="Menu principal"></div>
+        <a class="xm-direct" id="xm-planos" href="planos.html">Planos<span class="cv-ic" style="--i:var(--ic-arrow--right);--s:16px" aria-hidden="true"></span></a>
+      </div>
+      <div class="xm-l2" id="xm-l2" role="tabpanel">
+        <button class="xm-back" type="button" id="xm-back"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span>Voltar</button>
+        <div class="xm-c" id="xm-c"></div>
+      </div>
+      <aside class="xm-l3" id="xm-l3" aria-label="Destaque"></aside>
+      <div class="xm-cta"><a class="cv-btn primary" href="#contato">Fale com um especialista</a></div>
+    </div>
+  </div>
+</div>
+<div class="xm-backdrop" aria-hidden="true"></div>
+<main id="conteudo" class="md in">
+  <section class="in-w in-hero" aria-labelledby="t-in">
+    <p class="cv-eyebrow">Convertize Log</p>
+    <h1 id="t-in">Toda alteração na operação, registrada e rastreável.</h1>
+    <div class="in-hero-b"><p class="cv-lg">Preço mudou, estoque foi ajustado, pedido foi alterado? O Convertize Log guarda quem fez, quando fez e o que mudou.</p><div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#t-q">Ver os recursos</a></div></div>
+  </section>
+  <section class="in-w"><div class="lg-pal"><div class="lg-feed" data-ev='[["14:32", "Preço atualizado · SKU 2291 · R$ 49,90 → R$ 39,90", "admin@loja.com"], ["14:18", "Estoque ajustado · SKU 1187 · 32 → 18 unidades", "estoque@loja.com"], ["13:57", "Pedido #48213 · status alterado para Enviado", "logistica@loja.com"], ["13:40", "Novo usuário com acesso de administrador", "ti@loja.com"], ["13:12", "Promoção aplicada · categoria Calçados · −20%", "marketing@loja.com"], ["12:48", "Preço atualizado · SKU 0914 · R$ 89,00 → R$ 79,00", "admin@loja.com"]]' role="img" aria-label="Lista de alterações recentes: preço atualizado, estoque ajustado, status de pedido alterado, cada uma com hora e autor">
+    <header><b>Alterações da operação</b><span></span></header><ol></ol></div></div>
+    <p class="in-nota">Demonstração com dados fictícios.</p></section>
+  <section class="in-w in-sec in-man" aria-labelledby="t-man">
+    <h2 id="t-man">Quem mudou, quando mudou e o que mudou.</h2>
+    <div><p>Preço errado, estoque zerado sem explicação, pedido alterado sem ninguém saber por quê. Quando mais de uma pessoa mexe no sistema, descobrir o que aconteceu vira investigação.</p>
+      <p>O Convertize Log registra cada alteração automaticamente. A divergência deixa de ser um mistério e vira uma consulta.</p></div>
+  </section>
+  <section class="cv-sheet cv-section dk fx fx-onda t-casa" aria-labelledby="t-q">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-q">Auditoria que se consulta, <span>sem depender de memória.</span></h2></div>
+    <div class="dd" data-auto aria-label="Recursos do Convertize Log"><article class="bt-q q-aud "><h3><b>Preço e estoque com autor e horário</b> Cada mudança de valor, promoção ou saldo fica registrada com data, hora e usuário.</h3><div class="bt-d" aria-hidden="true"><div class="bt-ui ui" data-ui="sel"><p class="ui-h"><b>Histórico de alterações</b><small>Camisa de linho · Musgo M</small></p><ul class="ui-ls"><li class="ui-rw si" data-r data-out="Alterado por admin@loja.com"><span><b>Preço · R$ 89 → R$ 79</b><small>Hoje, 14:22</small></span></li><li class="ui-rw si" data-r data-out="Alterado por estoque@loja.com"><span><b>Estoque · 40 → 12</b><small>Hoje, 11:08</small></span></li><li class="ui-rw si" data-r data-out="Alterado por marketing@loja.com"><span><b>Preço · R$ 79 → R$ 89</b><small>Ontem, 17:40</small></span></li></ul><p class="ui-nt"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><span data-o></span></p></div></div></article><article class="bt-q q-ace cor"><h3><b>Permissão por perfil</b> Cada perfil vê e altera só o que a função pede.</h3><div class="bt-d" aria-hidden="true"><div class="bt-ui ui" data-ui="tog"><p class="ui-sg"><span>Atendimento</span><span>Gerência</span></p><div style="margin-top:10px"><p class="ui-kv"><span>Pedidos</span><b data-a="Só visualiza" data-b="Altera"></b></p><p class="ui-kv"><span>Produtos</span><b data-a="Sem acesso" data-b="Edita"></b></p><p class="ui-kv"><span>Alterar preço</span><b data-a="Sem acesso" data-b="Liberado"></b></p></div></div></div></article><article class="bt-q q-exp "><h3><b>Exportação para auditoria</b> Relatório por período, usuário ou tipo de evento.</h3><div class="bt-d" aria-hidden="true"><div class="bt-ui ui" data-ui="seq"><p class="ui-h"><b>Relatório de auditoria</b><small>01 a 29 de fevereiro</small></p><ul class="ui-ls ui-et"><li class="ui-rw" data-r><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Período escolhido</b><small>1.284 alterações</small></span></li><li class="ui-rw" data-r><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Filtro por usuário e ação</b><small>Só alterações de preço</small></span></li><li class="ui-rw" data-r><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>Relatório exportado</b><small>CSV e PDF</small></span></li></ul></div></div></article></div>
+  </section>
+  <section class="in-w in-sec" aria-labelledby="t-cap">
+    <div class="in-th"><h2 id="t-cap">O que fica registrado.</h2></div>
+    <ul class="in-g c3"><li class="in-c" style="--c:#dcede6"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42Z"/><path class="f fo d" d="M5.5 7.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z"/><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></i><h3>Alteração de preço</h3><p>Rastreabilidade completa de cada mudança de valor e promoção.</p></li><li class="in-c" style="--c:#f0e1f3"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73Z"/><path class="f fo d" d="M3.29 7 12 2.2 20.71 7 12 12Z"/><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></i><h3>Movimentação de estoque</h3><p>Histórico de cada ajuste de saldo.</p></li><li class="in-c" style="--c:#f6ecc9"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M6 4h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="f fo d" d="M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></i><h3>Alteração de pedido</h3><p>Auditoria de cada mudança, com autor identificado.</p></li><li class="in-c" style="--c:#f8e2d2"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2Z"/><path class="f fo d" d="M14 2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8h-5a1 1 0 0 1-1-1Z"/><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></i><h3>Exportação de logs</h3><p>Relatórios para auditoria interna ou externa.</p></li><li class="in-c" style="--c:#dde6f2"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0Z"/><path class="f fo d" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2Z"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></i><h3>Controle de acesso</h3><p>Permissão por usuário e por perfil.</p></li><li class="in-c" style="--c:#e4e9dc"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></i><h3>Retenção configurável</h3><p>Os logs ficam guardados pelo tempo que a sua política pede.</p></li></ul>
+  </section>
+  <section class="cv-sheet cv-section" id="perguntas" aria-labelledby="t-perguntas">
+    <div class="cv-head"><h2 class="cv-h2" id="t-perguntas">Perguntas frequentes</h2></div>
+    <div class="cv-acc"><details><summary>Todo tipo de alteração fica registrado automaticamente? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Sim. Alterações de preço, estoque, status de pedido e permissão de usuário são registradas automaticamente, sem configuração adicional.</p></details><details><summary>Por quanto tempo os logs ficam armazenados? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>O período de retenção é configurável de acordo com a política interna da sua empresa.</p></details><details><summary>Como funciona o controle de acesso por usuário? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Você define perfis de acesso, como financeiro, estoque, marketing e logística. Cada perfil só visualiza e altera o que é da sua função.</p></details><details><summary>Consigo exportar os logs para uma auditoria externa? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Sim. Você gera relatórios por período, tipo de evento ou usuário, prontos para auditoria contábil, fiscal ou de compliance.</p></details><details><summary>O Convertize Log é indicado só para operações grandes? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Ele faz mais diferença quanto mais pessoas mexem no sistema, mas qualquer operação que precise de rastreabilidade se beneficia.</p></details></div>
+  </section>
+  <section class="cv-section hz-ct" id="contato" aria-labelledby="t-contato">
+    <div class="hz-ct-bloco">
+      <div class="hz-ct-lado">
+        <h2 class="hz-ct-h" id="t-contato">Tenha o histórico de cada alteração.</h2>
+        <p>Conte quantas pessoas operam a loja e como vocês auditam hoje. Mostramos o Convertize Log funcionando.</p>
+        <div class="hz-ct-links">
+          <a href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Falar agora no WhatsApp</a>
+          <a href="planos.html">Ver planos</a>
+        </div>
+      </div>
+      <form class="hz-form" id="form-contato" aria-labelledby="t-form" novalidate>
+          <h3 class="hz-ct-t" id="t-form">Conte sobre a sua operação</h3>
+          <div class="hz-fl"><input class="cv-input" id="f-nome" name="nome" type="text" autocomplete="name" placeholder=" " required><label for="f-nome">Nome*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl"><input class="cv-input" id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="f-email">E-mail profissional*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl-two">
+            <div class="hz-fl"><input class="cv-input" id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="f-whats">WhatsApp*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+            <div class="hz-fl"><input class="cv-input" id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder=" " required><label for="f-empresa">Empresa ou site*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          </div>
+          <div class="hz-form-actions">
+            <button class="cv-btn primary" type="submit">Falar com um especialista</button>
+            <span class="hz-note" id="f-status" aria-live="polite">Protótipo: os campos ainda não são enviados.</span>
+          </div>
+        </form>
+    </div>
+  </section>
+</main>
+<footer class="cv-footer cv-footer-light">
+  <div>
+    <div>
+      <a class="cv-logo" href="index.html" aria-label="Convertize, página inicial">
+        <img src="assets/logo/logo-principal.svg" alt="Convertize" width="194" height="44">
+      </a>
+      <p class="cv-footer-note">Plataforma de e-commerce e implantação, do layout à loja no ar.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <div>
+        <h3>Plataforma</h3>
+        <a href="store-framework.html">Store Framework</a>
+        <a href="busca.html">Busca inteligente</a>
+        <a href="aplicativo.html">Aplicativo</a>
+        <a href="b2c.html">Omnichannel</a>
+        <a href="index.html#plataforma">Visão geral</a>
+        <a href="index.html#integracoes">Integrações</a>
+        <a href="seguranca.html">Segurança e IA</a>
+      </div>
+      <div>
+        <h3>Soluções</h3>
+        <a href="b2c.html">B2C</a>
+        <a href="b2b.html">B2B</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="log.html">Convertize Log</a>
+        <a href="index.html#painel-venda">Canais de venda</a>
+        <a href="pedidos.html">Gestão de pedidos</a>
+        <a href="whatsapp.html">Loja WhatsApp</a>
+        <a href="index.html#t-ia">Personalização com IA</a>
+        <a href="farmacia.html">Farmácias</a>
+        <a href="moda.html">Moda e acessórios</a>
+        <a href="beleza.html">Beleza e cosméticos</a>
+        <a href="casa.html">Casa e eletro</a>
+        <a href="distribuidores.html">Distribuidores</a>
+        <a href="pet.html">Pet shops</a>
+        <a href="mercado.html">Varejo alimentar</a>
+        <span class="cv-footer-draft">Distribuidores</span>
+      </div>
+      <div>
+        <h3>Recursos</h3>
+        <a href="clientes.html">Clientes</a>
+        <a href="index.html#novidades">Novidades</a>
+        <a href="index.html#perguntas">Perguntas frequentes</a>
+        <a href="desenvolvedores.html">Portal do desenvolvedor</a>
+      </div>
+      <div>
+        <h3>Empresa</h3>
+        <a href="sobre.html">Sobre a Convertize</a>
+        <a href="planos.html">Planos</a>
+        <a href="parceiros.html">Parceiros</a>
+        <a href="evolucao.html">Do zero ou migrando</a>
+        <a href="seja-parceiro.html">Seja parceiro</a>
+        <a href="ajuda.html">Central de ajuda</a>
+        <a href="#contato">Falar com um especialista</a>
+        <a href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener">WhatsApp comercial</a>
+      </div>
+    </nav>
+    <div class="cv-footer-social">
+      <p>Redes sociais</p>
+      <div><a href="https://br.linkedin.com/company/convertize-plataforma-de-e-commerce" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v10M5 5v.1M10 19V9m0 4a4 4 0 0 1 8 0v6"/></svg></a>
+        <a href="https://www.instagram.com/goconvertize/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.youtube.com/@convertize" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg></a></div>
+    </div>
+    <div class="cv-legal">
+      <span>© 2026 Convertize. Plataforma de e-commerce.</span>
+      <a href="https://compliance.convertize.com.br/">Privacidade e compliance</a>
+    </div>
+  </div>
+  <img class="cv-footer-watermark" src="assets/logo/logo-principal.svg" alt="" width="1765" height="450" loading="lazy">
+</footer>
+<div class="hz-bar">
+  <p>Plataforma e implantação em um parceiro.</p>
+  <a class="cv-btn primary sm" href="#contato">Falar com um especialista</a>
+</div>
+
+</body>
+</html>
