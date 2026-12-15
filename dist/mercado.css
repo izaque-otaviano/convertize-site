@@ -69,8 +69,7 @@
   :is(.md-subs,.md-janela,.md-lista){height:auto;padding:24px 14px}:is(.me-ped,.me-jn,.me-ls){padding:18px 16px}.me-ls li{width:42px;height:42px}.me-ls li .rp{width:30px}.me-mod{height:140px}
 }
 
-/* superfície 20 · células de areia; estados em laranja claro */
-.md{--fundo:linear-gradient(rgba(254,253,251,.12),rgba(254,253,251,.12)),url(assets/img/20-celulas-de-areia.webp) 50% 50%/cover}
+/* estados em laranja claro */
 .me-ped li{grid-template-columns:24px 1fr auto}.me-ped li>i{width:24px;height:24px;background:#f1efe9;color:var(--ink)}.me-ped li svg{width:15px;height:15px}
 .md-subs.s3 .me-sug>i{background:#fde3d8!important;color:var(--logo-orange)!important}
 .me-rt>i{background:#fde3d8;color:var(--logo-orange)}.me-rt svg{width:24px;height:24px}

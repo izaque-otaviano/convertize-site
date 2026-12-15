@@ -28,7 +28,3 @@
   :is(.md-tom,.md-rep){height:auto;grid-template-columns:1fr;padding:26px 14px 14px}.bz-fr .rp{max-width:112px}.bz-cx{padding:18px 16px}.bz-t{grid-template-columns:50px repeat(6,minmax(0,1fr));gap:7px}
   .md-look .md-foto{aspect-ratio:1/1.12}
 }
-
-/* superfície 14 · placas de areia */
-.md{--fundo:linear-gradient(rgba(254,253,251,.12),rgba(254,253,251,.12)),url(assets/img/14-placas-de-areia.webp) 50% 50%/cover}
-.bz-fr{display:grid;justify-items:center}.bz-fr p{height:auto;padding:8px 18px;border-radius:16px;background:#fff;box-shadow:0 18px 44px -12px rgba(37,37,37,.24),0 2px 6px rgba(37,37,37,.05)}

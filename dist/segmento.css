@@ -44,13 +44,10 @@
 @media(prefers-reduced-motion:reduce){.md *{transition:none!important;animation:none!important}}
 
 /* Demonstrações (brand book, dez/2026): Lucide em 0,7px, face só no contorno fechado,
-   laranja claro nos detalhes e a superfície da página atrás dos quadros */
+   laranja claro nos detalhes; o fundo das áreas continua bege */
 .lu{display:block;overflow:visible}
 .lu :is(path,circle,rect,line,ellipse,polyline){fill:none;stroke:currentColor;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .lu .f{fill:#fff}.lu .fo{stroke:none}
 .md-tx li .cv-ic{flex:none;--s:16px}
-.md-arte{background:var(--fundo,var(--tan))}
-.md-arte :is(.md-g,.md-lk,.md-foto,.md-ped,.bz-cx,.fa-bx,.fa-rc,.fa-mp,.fa-uso,.me-ped,.me-jn,.me-ls){box-shadow:0 18px 44px -12px rgba(37,37,37,.24),0 2px 6px rgba(37,37,37,.05)}
 .md-lk li{grid-template-columns:26px 1fr}.md-lk li>i{width:26px;height:26px}.md-lk li svg{width:16px;height:16px}
 .md-lk li.on>i{background:#fde3d8;color:var(--logo-orange);box-shadow:none}
-.pil{display:inline-block;padding:8px 16px;border-radius:16px;background:#fff;box-shadow:0 18px 44px -12px rgba(37,37,37,.24),0 2px 6px rgba(37,37,37,.05)}

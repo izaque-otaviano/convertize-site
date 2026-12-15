@@ -110,8 +110,7 @@
   :is(.md-busca,.md-receita,.md-uso,.md-manip){height:auto;padding:24px 14px}:is(.md-receita,.md-manip){grid-template-columns:1fr}.fa-pote{max-width:120px}.fa-mp{padding:18px 14px}.fa-et{font-size:10px}.fa-rx{max-width:130px}.fa-bx,.fa-uso{padding:18px 16px}.fa-uso ol{gap:7px 5px;padding:10px}
 }
 
-/* superfície 19 · gelo com veios; ícone ativo em laranja claro */
-.md{--fundo:linear-gradient(rgba(254,253,251,.1),rgba(254,253,251,.1)),url(assets/img/19-gelo-com-veios.webp) 50% 50%/cover}
+/* ícone ativo em laranja claro */
 .fa-rc li{grid-template-columns:26px 1fr}.fa-rc li i{width:26px;height:26px}.fa-rc li svg{width:16px;height:16px}.fa-rc li.on i{background:#fde3d8;color:var(--logo-orange);box-shadow:none}
 .fa-msg i{width:30px;height:30px;background:#fde3d8;color:var(--logo-orange)}.fa-msg svg{width:16px;height:16px}
 .fa-av.on>i{background:#fde3d8;color:var(--logo-orange)}.fa-av svg{width:21px;height:21px}
