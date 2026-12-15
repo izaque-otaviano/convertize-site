@@ -41,12 +41,24 @@ look = '<figure class="md-foto"><img src="assets/moda.jpg" alt="" width="1000" h
 FASES = [('Fundação', 'Loja no ar com a sua cara', 'Layout sob medida, catálogo organizado por grade e integrações com ERP, pagamento e frete. É a base que deixa as próximas coleções mais rápidas.', 'etapa-2-criar'),
          ('Conexão', 'Lojas físicas na mesma operação', 'O estoque de cada loja chega pelo ERP, o pedido sai da loja mais perto e o cliente pode retirar no balcão.', 'omni'),
          ('Expansão', 'Mais canais, mesma identidade', 'Loja WhatsApp, Mercado Livre e TikTok Shop no mesmo painel, com o mesmo catálogo e a mesma identidade.', 'marketplace')]
-CAP = [('table', 'Matriz de variações', 'Tamanho, cor e modelagem como variações da mesma peça, com preço, foto e estoque próprios em cada combinação.'),
-       ('ruler', 'Tabela de medidas', 'Cada peça mostra a sua tabela de medidas na página do produto. O cliente escolhe o tamanho certo e troca menos.'),
-       ('image', 'Vitrine pelo painel', 'Banners, coleções e landing pages montados por seções, sem mexer no código e sem esperar pela equipe técnica.'),
-       ('renew', 'Promoções da coleção', '14 mecânicas promocionais, como brinde, Compre e Ganhe e desconto progressivo, configuradas pelo painel.'),
-       ('favorite', 'Avaliações', 'O cliente avalia a peça com estrelas, e as notas aparecem também no resultado do Google.'),
-       ('chat', 'Loja WhatsApp', 'O cliente abre a loja pelo link da conversa, monta a sacola e paga sem sair do WhatsApp.')]
+# ---------- quadros do dia a dia: um cartão por recurso, cada um com a sua demonstração ----------
+_sw = [('Off-white', '#f4efe5', 12), ('Areia', '#d8c4a2', 8), ('Musgo', '#7b8560', 5), ('Terracota', '#b5583a', 0), ('Grafite', '#55565a', 9)]
+q_var = '<div class="bt-ui bt-var"><div class="bt-vp" style="--c:#f4efe5">%s</div><div><small>Camisa de linho</small><b>R$ 229,00</b><p class="bt-cor">Cor: <span>Off-white</span></p><ul class="bt-sw">%s</ul><ul class="bt-tm">%s</ul><p class="bt-est"><i></i><span>12 em estoque</span></p></div></div>' % (
+    roupa('camisa', False), ''.join('<li data-n="%s" data-q="%d" style="--c:%s"></li>' % (n, q, c) for n, c, q in _sw), ''.join('<li>%s</li>' % x for x in TAM))
+_md = [('PP', 88, 72, 68), ('P', 92, 76, 70), ('M', 96, 80, 72), ('G', 102, 86, 74), ('GG', 108, 92, 76)]
+q_med = '<div class="bt-ui bt-med"><p><b>Tabela de medidas</b><small>Camisa de linho · em cm</small></p><table><thead><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Compr.</th></tr></thead><tbody>%s</tbody></table><p class="bt-fit"><i></i>Seu tamanho é <b>M</b></p></div>' % ''.join('<tr><td>%s</td><td>%d</td><td>%d</td><td>%d</td></tr>' % x for x in _md)
+_pr = [('Brinde', 'Compras acima de R$ 299', 'Ganhe a ecobag da coleção'), ('Compre e Ganhe', 'Leve 3 camisetas', 'Pague 2'), ('Progressivo', '2 peças: 10% · 3 peças: 15%', 'Desconto aplicado no carrinho')]
+q_pro = '<div class="bt-pro"><span class="bt-pill">14 mecânicas no painel</span>%s</div>' % ''.join('<div class="bt-ui bt-cupom"><small>%s</small><b>%s</b><span>%s</span></div>' % x for x in _pr)
+q_vit = '<div class="bt-ui bt-vit"><p><b>Página inicial</b><small>Vitrine de outono</small></p><ol><li class="bt-s1"><i></i>Banner da coleção</li><li class="bt-s2"><i></i>Novidades</li><li class="bt-s3"><i></i>Compre o look</li><li class="bt-s4"><i></i>Mais vendidos</li></ol><em>Publicar</em></div>'
+_av = [('Ana', 'Caimento perfeito, comprei o M e serviu certinho.'), ('Júlia', 'O linho é leve e a cor é igual à da foto.'), ('Bruna', 'Chegou rápido e troquei o tamanho sem custo.')]
+q_ava = '<div class="bt-ui bt-gg"><small>sualoja.com.br › camisa-de-linho</small><b>Camisa de linho off-white | Sua Loja</b><p><span class="bt-st">★★★★★</span> 4,8 · 126 avaliações · R$ 229,00</p></div><div class="bt-rev">%s</div>' % ''.join('<div class="bt-ui"><span class="bt-st">★★★★★</span><p>%s</p><small>%s</small></div>' % (b, a) for a, b in _av)
+QUADROS = [('var', 'Cor e tamanho', 'na mesma ficha, com foto e estoque em cada combinação.', q_var, ''),
+           ('med', 'Tabela de medidas', 'em cada peça, para o cliente acertar o tamanho e trocar menos.', q_med, ''),
+           ('pro', 'Promoções da coleção.', 'Brinde, Compre e Ganhe e desconto progressivo, configurados pelo painel.', q_pro, 'cor'),
+           ('vit', 'Vitrine por seções,', 'montada pelo painel sem esperar o desenvolvedor.', q_vit, ''),
+           ('ava', 'Avaliações com estrelas,', 'que aparecem também no resultado do Google.', q_ava, '')]
+bento = '<div class="dd" aria-label="Recursos para moda">%s</div>' % ''.join(
+    '<article class="bt-q q-%s %s"><h3><b>%s</b> %s</h3><div class="bt-d" aria-hidden="true">%s</div></article>' % (k, c, a, b, d) for k, a, b, d, c in QUADROS)
 FAQ = [('Dá para mostrar a tabela de medidas de cada peça?', 'Sim. A tabela de medidas aparece na página do produto, junto da escolha do tamanho, e pode ser diferente para cada peça ou modelagem.'),
        ('Preciso cadastrar cada cor e tamanho como um produto?', 'Não. Cada peça tem uma ficha só, e as combinações de cor, tamanho e modelagem ficam dentro dela. Você controla preço, foto e estoque de cada variação, e o cliente vê apenas o que está disponível.'),
        ('O cliente pode comprar no site e retirar na loja?', 'Pode. O cliente escolhe a loja entre as que têm a peça. O pedido também pode sair da loja mais perto com estoque, calculada pela distância do CEP.'),
@@ -108,6 +120,6 @@ corpo = '''<main id="conteudo" class="md">
     l1=linha('grade', 'Uma ficha por peça, com a grade inteira dentro', 'Cor e tamanho deixam de virar produto repetido. Preço, foto e estoque ficam em cada variação, e o cliente só escolhe o que existe de verdade.', ['Foto e estoque em cada cor e tamanho', 'Aviso quando o tamanho volta'], '<div class="md-cam">%s<p><b></b><span></span></p></div>%s' % (roupa('camisa'), grade)),
     l2=linha('estoque', 'Cada loja vira estoque do e-commerce', 'A peça que falta no centro de distribuição pode estar na loja da esquina. O estoque de cada loja chega pelo ERP, e o pedido sai da loja mais perto que tem a peça ou espera o cliente no balcão.', ['Envio a partir da loja física', 'Compra online com retirada na loja'], '<div class="md-mapa">%s</div><p class="md-st"></p>' % mapa, 'inv'),
     l3=linha('look', 'Venda o look, não só a peça', 'Com o Compre Junto, a página da peça já mostra as outras do look. O cliente leva a produção completa sem procurar item por item.', ['Compre Junto com as peças do look', 'Kits com preço próprio'], look),
-    fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ), contato='@@CONTATO@@')
+    fases=fases(FASES), cap=bento, faq=perguntas(FAQ), contato='@@CONTATO@@')
 
 monta('moda', TIT, DESC, corpo, FAQ, 'Vamos planejar a próxima coleção da sua rede.', 'Conte quantas lojas você tem e qual ERP usa. Mostramos a grade, o envio pela loja mais perto e os marketplaces funcionando.', zap=True)

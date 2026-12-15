@@ -55,4 +55,25 @@
   const mostra = () => { it.forEach((e, i) => e.classList.toggle('on', i < k)); pt.forEach((e, i) => e.classList.toggle('on', i < k)); tot.textContent = 'R$ ' + val.slice(0, k).reduce((a, b) => a + b, 0); };
   mostra();
   ciclo(l, 1800, () => { k = k >= it.length ? 0 : k + 1; mostra(); return k === it.length ? 3800 : k ? 1300 : 900; });
+
+  /* quadros do dia a dia: um cartão se mexe por vez, em sequência */
+  const bt = document.querySelector('.dd');
+  if (bt) {
+    const vq = bt.querySelector('.bt-ui.bt-var'), sw = [...vq.querySelectorAll('.bt-sw li')], tm = [...vq.querySelectorAll('.bt-tm li')], vp = vq.querySelector('.bt-vp'), nm = vq.querySelector('.bt-cor span'), es = vq.querySelector('.bt-est');
+    let ci = 0;
+    const cor = () => { const e = sw[ci], q = +e.dataset.q; sw.forEach((x) => x.classList.toggle('on', x === e)); vp.style.setProperty('--c', e.style.getPropertyValue('--c')); nm.textContent = e.dataset.n;
+      tm.forEach((x, k) => { x.classList.toggle('z', !q || (q < 6 && k === 0)); x.classList.toggle('on', !!q && k === 2); });
+      es.classList.toggle('z', !q); es.querySelector('span').textContent = q ? q + ' em estoque' : 'Avise-me quando voltar'; };
+    const tr = [...bt.querySelectorAll('.bt-med tbody tr')], fit = bt.querySelector('.bt-fit b'); let mi = 2;
+    const med = () => { tr.forEach((x, k) => x.classList.toggle('on', k === mi)); fit.textContent = tr[mi].firstChild.textContent; };
+    const cp = [...bt.querySelectorAll('.bt-cupom')]; let pi = 0;
+    const li = [...bt.querySelectorAll('.bt-vit li')], ord = [0, 1, 2, 3]; let vi = 0;
+    const vit = () => { ord.forEach((s, pos) => { li[s].style.transform = 'translateY(' + (pos - s) * 48 + 'px)'; }); li.forEach((x, k) => x.classList.toggle('on', k === vi)); };
+    const rv = [...bt.querySelectorAll('.bt-rev .bt-ui')]; let ri = 0;
+    cor(); med(); so(cp, 0); vit(); so(rv, 0);
+    const PASSOS = [() => { ci = (ci + 1) % sw.length; cor(); }, () => { mi = mi === 2 ? 3 : mi === 3 ? 1 : 2; med(); }, () => { pi = (pi + 1) % cp.length; so(cp, pi); },
+      () => { const a = ord.indexOf(2); if (a > 0) { [ord[a - 1], ord[a]] = [ord[a], ord[a - 1]]; } else { ord.splice(0, 4, 0, 1, 2, 3); } vi = 2; vit(); }, () => { ri = (ri + 1) % rv.length; so(rv, ri); }];
+    let pq = 0;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ciclo(bt, 1400, () => { PASSOS[pq](); pq = (pq + 1) % PASSOS.length; return 1500; });
+  }
 })();

@@ -31,3 +31,60 @@
 }
 .md-no.on i{background:#fde3d8;color:var(--logo-orange);box-shadow:inset 0 0 0 1.2px var(--logo-orange)}
 .md-no>span{display:grid;justify-items:center}
+
+/* ---------- Feita para o dia a dia: cartões com demonstração (inspirado em grades de produto) ----------
+   Fundo tan como as outras áreas de demonstração; um cartão em caramelo, cor de apoio do brand book. */
+.dd{display:grid;gap:14px;padding:0 16px}
+.bt-q{position:relative;display:flex;flex-direction:column;min-height:400px;padding:28px 28px 0;border-radius:20px;background:var(--tan);overflow:hidden}
+.bt-q h3{max-width:24ch;margin:0;font:400 21px/1.32 var(--font-body);letter-spacing:0;color:#8f8a82}
+.bt-q h3 b{font-weight:500;color:var(--ink)}
+.bt-q.cor{background:#d0945c}.bt-q.cor h3{color:rgba(37,37,37,.66)}
+.bt-d{flex:1;display:flex;align-items:flex-end;justify-content:center;margin-top:28px;min-height:0}
+.bt-ui{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(30,30,30,.05),0 14px 34px rgba(30,30,30,.08)}
+.bt-d>.bt-ui{border-radius:14px 14px 0 0}
+.dd small{font-size:12px;color:var(--mut)}
+/* cor e tamanho */
+.bt-var{display:grid;grid-template-columns:150px 1fr;gap:20px;width:min(100%,470px);padding:20px 20px 26px}
+.bt-vp{display:grid;place-items:center;height:190px;border-radius:10px;background:#f6f3ee}
+.bt-vp .rp{width:112px}.bt-vp .rp .t{fill:var(--c);transition:fill .6s}
+.bt-var b{display:block;margin-top:2px;font-weight:500;font-size:15px}
+.bt-cor{margin:14px 0 8px;font-size:12.5px;color:var(--mut)}.bt-cor span{color:var(--ink)}
+.bt-sw,.bt-tm{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.bt-sw li{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 .7px rgba(0,0,0,.25);outline:1px solid transparent;outline-offset:2px;transition:outline-color .3s}
+.bt-sw li.on{outline-color:var(--ink)}
+.bt-tm{margin-top:12px}.bt-tm li{min-width:32px;height:28px;padding:0 6px;border-radius:14px;box-shadow:inset 0 0 0 .7px #cfc9c0;font-size:11.5px;line-height:28px;text-align:center;transition:background-color .3s,color .3s}
+.bt-tm li.on{background:var(--ink);color:#fff;box-shadow:none}.bt-tm li.z{color:#c4bfb7;text-decoration:line-through}
+.bt-est{display:flex;align-items:center;gap:7px;margin:14px 0 0;font-size:12.5px}.bt-est i{width:7px;height:7px;border-radius:50%;background:#7b8560;transition:background-color .3s}.bt-est.z i{background:#c9573a}
+/* tabela de medidas */
+.bt-med{width:min(100%,430px);padding:20px 20px 22px}
+.bt-med>p:first-child{margin:0 0 12px}.bt-med>p b{display:block;font-weight:500;font-size:15px}
+.bt-med table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.bt-med th{padding:0 8px 8px;font-weight:400;color:var(--mut);text-align:left}
+.bt-med td{padding:8px;border-top:1px solid #f0ece6;transition:background-color .35s}
+.bt-med tr.on td{background:#fde3d8}.bt-med tr.on td:first-child{border-radius:8px 0 0 8px}.bt-med tr.on td:last-child{border-radius:0 8px 8px 0}
+.bt-fit{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:12.5px}.bt-fit i{width:7px;height:7px;border-radius:50%;background:var(--logo-orange)}.bt-fit b{font-weight:500}
+/* promoções */
+.bt-pro{position:relative;width:min(100%,320px);height:230px;align-self:center}
+.bt-pill{position:absolute;left:0;top:0;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.35);font-size:12px}
+.bt-cupom{position:absolute;left:0;right:0;bottom:24px;padding:18px 20px;opacity:0;transform:translateY(16px) scale(.97);transition:opacity .45s,transform .7s var(--e)}
+.bt-cupom.on{opacity:1;transform:none}
+.bt-cupom small{display:block}.bt-cupom b{display:block;margin:6px 0 2px;font-weight:500;font-size:17px}.bt-cupom span{font-size:13px;color:#b35a2e}
+.bt-cupom::before,.bt-cupom::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#d0945c}.bt-cupom::before{left:-7px}.bt-cupom::after{right:-7px}
+/* vitrine por seções */
+.bt-vit{width:min(100%,320px);padding:18px 18px 20px}
+.bt-vit>p{margin:0 0 12px}.bt-vit>p b{display:block;font-weight:500;font-size:14px}
+.bt-vit ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.bt-vit li{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:10px;background:#f6f3ee;font-size:12.5px;transition:transform .7s var(--e),background-color .35s,box-shadow .35s}
+.bt-vit li i{width:22px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 .7px #a39c92;background:#fff}
+.bt-vit li.on{background:#fff;box-shadow:0 0 0 1px var(--logo-orange),0 8px 18px rgba(30,30,30,.08)}.bt-vit li.on i{background:#fde3d8;box-shadow:inset 0 0 0 .7px var(--logo-orange)}
+.bt-vit em{display:block;margin-top:12px;height:34px;border-radius:17px;background:var(--ink);color:#fff;font-style:normal;font-size:12px;line-height:34px;text-align:center}
+/* avaliações */
+.q-ava .bt-d{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px}
+.bt-gg{padding:14px 16px;border-radius:14px!important}.bt-gg b{display:block;margin:3px 0 4px;font-weight:400;font-size:15px;color:#3f53c9}.bt-gg p{margin:0;font-size:12px;color:var(--mut)}
+.bt-st{color:#d9822b;letter-spacing:1px}
+.bt-rev{position:relative;height:118px}
+.bt-rev .bt-ui{position:absolute;inset:0 0 0;padding:14px 16px;border-radius:14px 14px 0 0;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .7s var(--e)}
+.bt-rev .bt-ui.on{opacity:1;transform:none}
+.bt-rev p{margin:6px 0 6px;font-size:13.5px;line-height:1.45}
+@media(min-width:768px){.dd{grid-template-columns:repeat(6,minmax(0,1fr));padding:0}.bt-q{grid-column:span 3;min-height:440px}.q-pro,.q-vit,.q-ava{grid-column:span 2;min-height:420px}}
+@media(max-width:767px){.bt-q{min-height:0;padding:24px 20px 0}.bt-q h3{font-size:19px}.bt-var{grid-template-columns:110px 1fr;gap:14px}.bt-vp{height:150px}.bt-vp .rp{width:84px}.bt-pro{height:210px}}
