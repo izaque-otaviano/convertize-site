@@ -4,7 +4,7 @@ Molde inspirado nas páginas de caso de uso da Telli; textos próprios da Conver
 Uso: python3 docs/necessidades.py   (estilos em dist/nc.css, movimento em dist/nc.js)"""
 from casca import *
 
-LOGOS = [('logo-farma', 'Farma Ponte'), ('logo-casa', 'Casa Affonso'), ('logo-mix', 'Mix Lar'), ('logo-pet', 'Petcamp'), ('logo-edmil', 'Edmil')]
+LOGOS = [('logo-farma', 'Farma Ponte'), ('logo-drogalider', 'Droga Lider'), ('logo-casa', 'Casa Affonso'), ('logo-morifarma', 'Morifarma'), ('logo-mix', 'Mix Lar'), ('logo-novaera', 'Nova Era Cosméticos'), ('logo-pet', 'Petcamp'), ('logo-newnutrition', 'New Nutrition'), ('logo-edmil', 'Edmil'), ('logo-oboto', 'O Boto')]
 logos = '<section class="cv-sheet nc-lg" aria-label="Clientes"><p>Lojas que vendem com a Convertize</p><ul>%s</ul></section>' % ''.join('<li><img src="assets/%s.svg" alt="%s" loading="lazy"></li>' % x for x in LOGOS)
 
 def pagina(p):
