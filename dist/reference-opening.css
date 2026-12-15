@@ -122,7 +122,7 @@
 #inicio .hz-hero-proof { margin:0 0 20px; font:400 14px/1.5 var(--font-body); color:var(--muted-foreground); }
 #inicio .hz-hero-proof strong { color:var(--brandblack); font-weight:500; }
 .rf-logo-window { overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
-.rf-logo-track { display:flex; width:max-content; animation:rf-logo-scroll 29s linear infinite; }
+.rf-logo-track { display:flex; width:max-content; animation:rf-logo-scroll 58s linear infinite; }
 .rf-clients .rf-logo-track ul { display:flex; flex:none; width:auto; min-width:min(1200px,calc(100vw - 32px)); border:0; }
 .rf-clients .rf-logo-track li { flex:1 0 145px; border:0; height:70px; padding:12px 20px; }
 .rf-clients .rf-logo-track img { width:auto; max-width:120px; max-height:34px; }
