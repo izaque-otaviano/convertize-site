@@ -39,30 +39,30 @@ look = '<figure class="md-foto"><img src="assets/moda.jpg" alt="" width="1000" h
     ''.join('<i style="left:%d%%;top:%d%%"></i>' % (x, y) for x, y, *_ in LOOK), ''.join('<li><i>%s</i><span>%s</span><b>%s</b></li>' % (ic('check'), n, rs(v)) for _, _, n, v in LOOK), rs(sum(v for *_, v in LOOK)))
 
 FASES = [('Fundação', 'Loja no ar com a sua cara', 'Layout sob medida, catálogo organizado por grade e integrações com ERP, pagamento e frete. É a base que deixa as próximas coleções mais rápidas.', 'etapa-2-criar'),
-         ('Conexão', 'Lojas físicas na mesma operação', 'O estoque das lojas aparece no site, o cliente retira no balcão e a equipe vende também o que não está na arara.', 'omni'),
-         ('Expansão', 'Mais canais, mesma identidade', 'Aplicativo próprio, Loja WhatsApp, Mercado Livre, TikTok Shop e marcas parceiras para ampliar o sortimento sem perder o controle.', 'marketplace')]
+         ('Conexão', 'Lojas físicas na mesma operação', 'O estoque de cada loja chega pelo ERP, o pedido sai da loja mais perto e o cliente pode retirar no balcão.', 'omni'),
+         ('Expansão', 'Mais canais, mesma identidade', 'Loja WhatsApp, Mercado Livre e TikTok Shop no mesmo painel, com o mesmo catálogo e a mesma identidade.', 'marketplace')]
 CAP = [('table', 'Matriz de variações', 'Tamanho, cor e modelagem como variações da mesma peça, com preço, foto e estoque próprios em cada combinação.'),
        ('ruler', 'Tabela de medidas', 'Cada peça mostra a sua tabela de medidas na página do produto. O cliente escolhe o tamanho certo e troca menos.'),
-       ('image', 'Vitrine com conteúdo', 'Lookbook, vídeo e banner montados por seções, sem mexer no código e sem esperar pela equipe técnica.'),
-       ('renew', 'Troca de coleção', 'Preços, fotos e vitrines atualizados em lote, com lançamentos preparados para a hora combinada.'),
-       ('calendar', 'Pré-venda', 'Venda antes de o estoque chegar e descubra cedo quais peças pedem reposição.'),
-       ('chat', 'Loja WhatsApp', 'O cliente compra sem sair da conversa e recebe por lá cada etapa do pedido, do pagamento à entrega.')]
+       ('image', 'Vitrine pelo painel', 'Banners, coleções e landing pages montados por seções, sem mexer no código e sem esperar pela equipe técnica.'),
+       ('renew', 'Promoções da coleção', '14 mecânicas promocionais, como brinde, Compre e Ganhe e desconto progressivo, configuradas pelo painel.'),
+       ('favorite', 'Avaliações', 'O cliente avalia a peça com estrelas, e as notas aparecem também no resultado do Google.'),
+       ('chat', 'Loja WhatsApp', 'O cliente abre a loja pelo link da conversa, monta a sacola e paga sem sair do WhatsApp.')]
 FAQ = [('Dá para mostrar a tabela de medidas de cada peça?', 'Sim. A tabela de medidas aparece na página do produto, junto da escolha do tamanho, e pode ser diferente para cada peça ou modelagem.'),
        ('Preciso cadastrar cada cor e tamanho como um produto?', 'Não. Cada peça tem uma ficha só, e as combinações de cor, tamanho e modelagem ficam dentro dela. Você controla preço, foto e estoque de cada variação, e o cliente vê apenas o que está disponível.'),
-       ('O cliente pode comprar no site e retirar na loja?', 'Pode. O pedido feito online pode sair da loja mais próxima ou esperar o cliente no balcão, com o estoque das lojas conectado ao e-commerce.'),
+       ('O cliente pode comprar no site e retirar na loja?', 'Pode. O cliente escolhe a loja entre as que têm a peça. O pedido também pode sair da loja mais perto com estoque, calculada pela distância do CEP.'),
        ('Dá para lançar uma coleção sem depender de desenvolvedor?', 'Sim. Depois do go-live, a sua equipe troca banners, monta vitrines e cria landing pages pelo painel. O layout sob medida continua valendo em cada página nova.'),
-       ('A Convertize integra com o meu ERP?', 'As integrações fazem parte do projeto. No diagnóstico mapeamos os sistemas que você usa e definimos como conectá-los à loja.'),
+       ('A Convertize integra com o meu ERP?', 'Integra pela API: estoque e preço de cada loja chegam do seu ERP. As integrações nativas são Bling, Linx Microvix (produtos) e Millennium, e no diagnóstico definimos como conectar os outros sistemas.'),
        ('Consigo vender pelo WhatsApp?', 'Sim. Com a Loja WhatsApp, o cliente abre a loja pelo link da conversa, monta a sacola e paga sem sair do aplicativo. Os avisos do pedido chegam na mesma conversa.'),
-       ('Consigo vender também em marketplaces?', 'Sim. É possível conectar canais como Mercado Livre e TikTok Shop e trabalhar com o envio direto de marcas parceiras.'),
+       ('Consigo vender também em marketplaces?', 'Sim. Mercado Livre e TikTok Shop ficam no mesmo painel da loja, com o mesmo catálogo.'),
        ('Quanto tempo leva para a loja entrar no ar?', 'Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento.')]
 
 TIT = 'E-commerce de moda: grade, coleção e lojas em uma operação | Convertize'
-DESC = 'Plataforma de e-commerce para moda, calçados e artigos esportivos. Grade de tamanho e cor, estoque das lojas, lookbook e implantação completa com a Convertize.'
+DESC = 'Plataforma de e-commerce para redes de moda, calçados e esporte com loja física: grade de cor e tamanho, envio pela loja mais perto, Clique e Retire, Mercado Livre e TikTok Shop no mesmo painel.'
 corpo = '''<main id="conteudo" class="md">
   <section class="cv-sheet md-h" aria-labelledby="t-moda">
     <p class="cv-eyebrow">Moda, calçados e esporte</p>
     <h1 class="cv-h1" id="t-moda">A próxima coleção não pode esperar pela tecnologia.</h1>
-    <p class="cv-lg cv-muted">Tamanhos, cores, lojas e canais em uma operação só. A Convertize cuida do layout, da plataforma e da implantação para a sua marca lançar no ritmo da moda.</p>
+    <p class="cv-lg cv-muted">Grade de cor e tamanho, o pedido saindo da loja mais perto e Mercado Livre e TikTok Shop no mesmo painel. A Convertize cuida do layout, da plataforma e da implantação para a sua rede lançar no ritmo da moda.</p>
     <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#recursos">Ver os recursos</a></div>
     <div class="md-arara" aria-hidden="true"><i class="md-barra"></i><ol>%(arara)s</ol><p><b></b><span></span><span></span></p></div>
   </section>
@@ -73,7 +73,7 @@ corpo = '''<main id="conteudo" class="md">
   </section>
 
   <section class="cv-sheet cv-section" id="recursos" aria-labelledby="t-recursos">
-    <div class="cv-head left"><h2 class="cv-h2" id="t-recursos">O que só quem vende moda precisa resolver</h2><p class="cv-lg cv-muted">Da rede com muitas lojas à marca que nasceu no Instagram, os desafios se repetem.</p></div>
+    <div class="cv-head left"><h2 class="cv-h2" id="t-recursos">O que só quem vende moda precisa resolver</h2><p class="cv-lg cv-muted">Para redes com loja física, a coleção precisa chegar ao site e às lojas ao mesmo tempo.</p></div>
     %(l1)s
     %(l2)s
     %(l3)s
@@ -105,9 +105,9 @@ corpo = '''<main id="conteudo" class="md">
   %(contato)s
 </main>
 ''' % dict(arara=arara,
-    l1=linha('grade', 'Uma ficha por peça, com a grade inteira dentro', 'Cor e tamanho deixam de virar produto repetido. Preço, foto e estoque ficam em cada variação, e o cliente só escolhe o que existe de verdade.', ['Coleções inteiras atualizadas de uma vez', 'Aviso quando o tamanho volta'], '<div class="md-cam">%s<p><b></b><span></span></p></div>%s' % (roupa('camisa'), grade)),
-    l2=linha('estoque', 'Um estoque só, da arara ao e-commerce', 'A peça que falta no centro de distribuição pode estar na loja da esquina. Com as lojas à vista, o pedido sai de onde está mais perto ou espera o cliente no balcão.', ['Envio a partir da loja física', 'Compra online com retirada na loja'], '<div class="md-mapa">%s</div><p class="md-st"></p>' % mapa, 'inv'),
-    l3=linha('look', 'Venda o look, não só a peça', 'Lookbook, vídeo e vitrine no mesmo lugar em que se compra. O cliente vê a produção completa e leva tudo junto, sem procurar item por item.', ['Vídeo e foto direto na vitrine', 'Combinações montadas por coleção'], look),
+    l1=linha('grade', 'Uma ficha por peça, com a grade inteira dentro', 'Cor e tamanho deixam de virar produto repetido. Preço, foto e estoque ficam em cada variação, e o cliente só escolhe o que existe de verdade.', ['Foto e estoque em cada cor e tamanho', 'Aviso quando o tamanho volta'], '<div class="md-cam">%s<p><b></b><span></span></p></div>%s' % (roupa('camisa'), grade)),
+    l2=linha('estoque', 'Cada loja vira estoque do e-commerce', 'A peça que falta no centro de distribuição pode estar na loja da esquina. O estoque de cada loja chega pelo ERP, e o pedido sai da loja mais perto que tem a peça ou espera o cliente no balcão.', ['Envio a partir da loja física', 'Compra online com retirada na loja'], '<div class="md-mapa">%s</div><p class="md-st"></p>' % mapa, 'inv'),
+    l3=linha('look', 'Venda o look, não só a peça', 'Com o Compre Junto, a página da peça já mostra as outras do look. O cliente leva a produção completa sem procurar item por item.', ['Compre Junto com as peças do look', 'Kits com preço próprio'], look),
     fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ), contato='@@CONTATO@@')
 
-monta('moda', TIT, DESC, corpo, FAQ, 'Vamos planejar a sua próxima coleção.', 'Um especialista da Convertize conversa com você sobre grade, lojas e canais.', zap=True)
+monta('moda', TIT, DESC, corpo, FAQ, 'Vamos planejar a próxima coleção da sua rede.', 'Conte quantas lojas você tem e qual ERP usa. Mostramos a grade, o envio pela loja mais perto e os marketplaces funcionando.', zap=True)
