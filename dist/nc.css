@@ -3,11 +3,11 @@
 .nc .cv-head.left{padding-inline:0}
 /* abertura: imagem grande da marca, título em branco no canto, como na Telli.
    É a faixa do topo, a única que pode passar de 1200px (até 1480px). */
-.nc-hero{position:relative;width:min(1480px,calc(100% - 24px));min-height:min(86vh,780px);margin:12px auto 0;border-radius:16px;background:#1a1a1a var(--img) 50% 50%/cover;overflow:hidden;color:#fefdfb;display:flex;align-items:flex-end}
+.nc-hero{position:relative;width:min(1480px,calc(100% - 24px));height:500px;margin:156px auto 0;border-radius:16px;background:#1a1a1a var(--img) 50% 50%/cover;overflow:hidden;color:#fefdfb;display:flex;align-items:flex-end}
 .nc-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,26,26,.62),rgba(26,26,26,.28) 55%,rgba(26,26,26,.08)),linear-gradient(0deg,rgba(26,26,26,.55),rgba(26,26,26,0) 60%)}
-.nc-hi{position:relative;display:grid;gap:26px;width:min(1200px,100%);margin:0 auto;padding:0 20px 56px}
+.nc-hi{position:relative;display:grid;gap:24px;width:min(1200px,100%);margin:0 auto;padding:0 20px 48px}
 .nc-ht .cv-eyebrow{color:rgba(254,253,251,.8)}
-.nc-ht h1{max-width:16ch;margin:14px 0 0;color:#fefdfb;font-size:clamp(38px,5.6vw,76px);line-height:1.04}
+.nc-ht h1{max-width:18ch;margin:14px 0 0;color:#fefdfb;font-size:clamp(34px,4.4vw,60px);line-height:1.06}
 .nc-ht .cv-lg{max-width:48ch;margin:20px 0 0;color:rgba(254,253,251,.86)}
 .nc-hi .md-bt{justify-content:flex-start;margin:0}
 .nc-hi .cv-btn.primary{background:#fefdfb;color:#252525;border-color:#fefdfb}.nc-hi .cv-btn.primary:hover{background:var(--logo-orange);border-color:var(--logo-orange);color:#fff}
@@ -53,14 +53,14 @@
   .nc-rec{grid-template-columns:repeat(3,1fr)}
 }
 @media(min-width:992px){
-  .nc-flx{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px}.nc-hi{padding:0 0 64px}.nc-lg{padding-inline:0}
+  .nc-flx{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px}.nc-hi{padding:0 0 52px}.nc-lg{padding-inline:0}
   .nc-como{grid-template-columns:repeat(4,1fr);gap:0}.nc-como>div{padding:4px 28px}.nc-como>div:first-child{padding-left:0}.nc-como>div+div{border-left:1px dashed #e3ded6}.nc-como>div:last-child{padding-right:0}.nc-sit{grid-template-columns:repeat(3,1fr);padding:0}
   .nc-rh{padding-inline:0}.nc-faq{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;padding-inline:0}
 }
-@media(max-width:767px){.nc-hero{min-height:620px;width:calc(100% - 16px);margin-top:8px}.nc-hi{padding:0 18px 36px}.nc-ft{padding:0 16px}.nc-lg ul{justify-content:center}.nc-lg img{max-width:96px}.nc-fx{min-height:0;padding:28px 18px}.nc-fio{left:60px}.nc-pt{left:55px}.nc-fx li{grid-template-columns:44px 1fr;padding:12px 14px}.nc-fx li>i{width:44px;height:44px}.nc-rec>div{min-height:280px}}
+@media(max-width:767px){.nc-hero{height:auto;min-height:0;width:calc(100% - 16px);margin-top:132px;padding-top:56px}.nc-hi{padding:0 18px 36px}.nc-ft{padding:0 16px}.nc-lg ul{justify-content:center}.nc-lg img{max-width:96px}.nc-fx{min-height:0;padding:28px 18px}.nc-fio{left:60px}.nc-pt{left:55px}.nc-fx li{grid-template-columns:44px 1fr;padding:12px 14px}.nc-fx li>i{width:44px;height:44px}.nc-rec>div{min-height:280px}}
 /* iPhone com a home da loja, saindo da borda de baixo da abertura (B2C) */
-.nc-tel{position:absolute;right:max(24px,calc((100% - 1200px)/2 + 24px));bottom:0;z-index:1;width:300px;height:462px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
-.nc-tel .zw.fm-m{transform:scale(.765)}
+.nc-tel{position:absolute;right:max(24px,calc((100% - 1200px)/2 + 24px));bottom:0;z-index:1;width:280px;height:440px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+.nc-tel .zw.fm-m{transform:scale(.714)}
 .nc-tel .f-v{height:100%}
 .nc-hi{z-index:2}
 @media(max-width:991px){.nc-tel{display:none}}
