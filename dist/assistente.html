@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistente de compra com IA na sua loja | Convertize</title>
+<meta name="description" content="Um botão flutuante na loja abre a conversa com a IA do Microsoft Clarity, que responde com os produtos do seu catálogo e ajuda o cliente a comprar.">
+<link rel="icon" href="assets/convertize-logo.svg">
+<link rel="stylesheet" href="cv3.css?v=1797276323">
+<link rel="stylesheet" href="home-v3.css?v=1797280427">
+<link rel="stylesheet" href="ilustra.css?v=1797281050">
+<link rel="stylesheet" href="reference-opening.css?v=1797276323">
+<link rel="stylesheet" href="segmento.css?v=1797374165">
+<link rel="stylesheet" href="inst.css?v=1797374165">
+<script defer src="cv3.js?v=1796844944"></script>
+<script defer src="home-v3.js?v=1797280427"></script>
+<script defer src="menu-v3.js?v=1797374131"></script>
+<script defer src="segmento.js?v=1797374165"></script>
+<script defer src="inst.js?v=1797374165"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que IA é essa?", "acceptedAnswer": {"@type": "Answer", "text": "É o assistente de compra do Microsoft Clarity. Ele aparece na loja como um botão flutuante, e o cliente conversa com a IA para tirar dúvidas e escolher o produto."}}, {"@type": "Question", "name": "A IA responde com base em quê?", "acceptedAnswer": {"@type": "Answer", "text": "No catálogo da sua loja, nas suas políticas de entrega e de troca e no tom de voz da sua marca."}}, {"@type": "Question", "name": "O cliente precisa instalar alguma coisa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O botão aparece na própria loja. O cliente clica e começa a conversar."}}, {"@type": "Question", "name": "A IA substitui o meu atendimento?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ela responde às dúvidas de compra na hora, e a sua equipe continua cuidando dos casos que pedem uma pessoa."}}, {"@type": "Question", "name": "Consigo ver o que os clientes perguntam?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. As conversas ajudam a entender o que o cliente procura e onde ele fica em dúvida."}}, {"@type": "Question", "name": "A plataforma tem outros recursos de IA?", "acceptedAnswer": {"@type": "Answer", "text": "Tem. Assistente no painel, busca com IA na loja e a sua IA conectada à vitrine por comando. Os recursos disponíveis são os que o seu plano contempla."}}]}</script>
+</head>
+<body>
+<a class="cv-skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="xm" id="xm">
+  <div class="xm-bar">
+    <button class="xm-ib" type="button" id="xm-search" aria-label="Buscar">
+      <span class="cv-ic" style="--i:var(--ic-search);--s:22px" aria-hidden="true"></span>
+    </button>
+    <a class="xm-logo" href="index.html" aria-label="Convertize, página inicial">
+      <img src="assets/logo/logo-principal.svg" alt="Convertize" width="150" height="38">
+    </a>
+    <button class="xm-ib" type="button" id="xm-toggle" aria-expanded="false" aria-controls="xm-panel" aria-label="Abrir menu">
+      <span class="xm-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="xm-panel" id="xm-panel" inert>
+    <div class="xm-find">
+      <div class="xm-find-wrap">
+        <form class="xm-q" role="search" id="xm-form">
+          <span class="cv-ic" style="--i:var(--ic-search);--s:20px" aria-hidden="true"></span>
+          <input type="search" id="xm-q" placeholder="O que você procura?" aria-label="Buscar no site" autocomplete="off">
+        </form>
+        <p class="xm-trend" id="xm-trend"></p>
+        <div class="xm-find-body" id="xm-find-body">
+          <nav class="xm-find-side" id="xm-sug" aria-label="Acessos rápidos"></nav>
+          <section id="xm-vit" aria-label="Novidade"></section>
+        </div>
+        <p class="xm-res-info" id="xm-res-info" aria-live="polite"></p>
+        <div class="xm-res" id="xm-res"></div>
+      </div>
+    </div>
+    <div class="xm-in" data-view="1">
+      <div class="xm-l1">
+        <p class="xm-label">Explore</p>
+        <div class="xm-list" id="xm-l1" role="tablist" aria-orientation="vertical" aria-label="Menu principal"></div>
+        <a class="xm-direct" id="xm-planos" href="https://convertize.com.br/planos/">Planos<span class="cv-ic" style="--i:var(--ic-arrow--right);--s:16px" aria-hidden="true"></span></a>
+      </div>
+      <div class="xm-l2" id="xm-l2" role="tabpanel">
+        <button class="xm-back" type="button" id="xm-back"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span>Voltar</button>
+        <div class="xm-c" id="xm-c"></div>
+      </div>
+      <aside class="xm-l3" id="xm-l3" aria-label="Destaque"></aside>
+      <div class="xm-cta"><a class="cv-btn primary" href="#contato">Fale com um especialista</a></div>
+    </div>
+  </div>
+</div>
+<div class="xm-backdrop" aria-hidden="true"></div>
+<main id="conteudo" class="md in">
+  <section class="in-w as-h" aria-labelledby="t-in">
+    <div><p class="cv-eyebrow">Assistente de compra com IA</p>
+      <h1 id="t-in">Um vendedor que conhece a loja inteira, a um clique.</h1>
+      <p class="cv-lg">Um botão flutuante aparece na sua loja. O cliente clica, pergunta com as palavras dele e a IA responde com os produtos do seu catálogo.</p>
+      <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#como">Como funciona</a></div>
+      <p class="as-por"><i></i>Com a tecnologia do Microsoft Clarity</p></div>
+    <div><div class="as-loja" data-falas='[["eu", "Procuro um presente de casamento até R$ 300."], ["ia", "Separei duas opções que os clientes costumam dar de presente:"], ["pr", "", [["luminaria", "Luminária de mesa", "R$ 259,00"], ["tacas", "Jogo de taças", "R$ 119,00"]]], ["eu", "Se não servir, dá para trocar a luminária?"], ["ia", "Dá. Pela política da loja, a troca pode ser pedida em até 30 dias depois da entrega."]]'>
+        <div class="as-pg" aria-hidden="true"><header><b>Sua Loja</b><span>Casa · Mesa posta · Presentes</span></header>
+          <p class="as-bn">Lista de casamento<small>Presentes escolhidos pelos noivos</small></p>
+          <div class="as-vt"><div><img src="assets/demo/vaso.webp" alt=""><b>Vaso terracota</b><span>R$ 189,00</span></div><div><img src="assets/demo/luminaria.webp" alt=""><b>Luminária de mesa</b><span>R$ 259,00</span></div><div><img src="assets/demo/tacas.webp" alt=""><b>Jogo de taças</b><span>R$ 119,00</span></div></div></div>
+        <button class="as-bot" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>Precisa de ajuda?</button>
+        <div class="as-chat" role="group" aria-label="Demonstração da conversa com o assistente"><header><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></i><span>Assistente da Sua Loja<small>Responde na hora</small></span><button type="button" aria-label="Fechar a conversa">×</button></header>
+          <ol aria-live="off"></ol><footer>Escreva a sua pergunta</footer></div>
+      </div>
+      <p class="as-nota">Demonstração com loja, preços e política fictícios.</p></div>
+  </section>
+
+  <section class="in-w in-sec" id="como" aria-labelledby="t-como" style="padding-top:0">
+    <div class="in-th"><h2 id="t-como">Da dúvida à sacola, em uma conversa.</h2><p>O cliente não precisa saber o nome do produto nem navegar por categorias. Ele pergunta, como perguntaria a um vendedor.</p></div>
+    <ol class="in-et"><li><h3>O botão aparece na loja</h3><p>Ele fica flutuando no canto da tela, na página inicial, na busca e na página do produto.</p></li>
+      <li><h3>O cliente pergunta do jeito dele</h3><p>“Presente até R$ 300”, “qual serve para pele oleosa”, “dá para trocar”. Sem precisar acertar o nome do produto.</p></li>
+      <li><h3>A IA responde com o seu catálogo</h3><p>Ela sugere produtos da loja, com preço, e explica a diferença entre eles.</p></li>
+      <li><h3>O cliente segue para a compra</h3><p>Da conversa, ele abre o produto e coloca na sacola.</p></li></ol>
+  </section>
+
+  <section class="in-w in-sec" aria-labelledby="t-sabe" style="padding-top:0">
+    <div class="in-th"><h2 id="t-sabe">A IA fala do que é da sua loja.</h2><p>As respostas partem das informações da sua operação.</p></div>
+    <ul class="in-g c3"><li class="in-c" style="--c:#f8e2d2"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo d" d="M4 3h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path class="f fo" d="M4 14h7a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Z"/><path class="f fo" d="M17 14h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Z"/><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg></i><h3>O seu catálogo</h3><p>Produtos, preços e variações que estão na loja.</p></li><li class="in-c" style="--c:#e4e9dc"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M4 4h8a2 2 0 0 1 2 2v12H3a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2Z"/><path class="f fo d" d="M14 8h3.52a1 1 0 0 1 .78.376l3.48 4.35a1 1 0 0 1 .22.624V17a1 1 0 0 1-1 1h-7Z"/><path class="f fo" d="M5 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z"/><path class="f fo" d="M15 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z"/><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></i><h3>As suas políticas</h3><p>Entrega, troca e devolução, como você definiu.</p></li><li class="in-c" style="--c:#f0e1f3"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo d" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719Z"/><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></i><h3>A voz da sua marca</h3><p>O jeito de falar acompanha o tom da sua loja.</p></li></ul>
+  </section>
+
+  <section class="in-w in-sec" aria-labelledby="t-quando" style="padding-top:0">
+    <div class="in-th"><h2 id="t-quando">Onde a conversa ajuda a vender.</h2></div>
+    <ul class="in-g c4"><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></svg></i><h3>Presente</h3><p>O cliente diz para quem é e quanto quer gastar, e recebe sugestões.</p></li><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></i><h3>Dúvida de produto</h3><p>Qual tamanho, qual voltagem, qual combina com o que ele já tem.</p></li><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42Z"/><path class="f fo d" d="M5.5 7.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z"/><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></i><h3>Comparação</h3><p>A IA explica a diferença entre duas opções parecidas.</p></li><li class="in-c"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326Z"/><path class="f fo d" d="M10.268 21a2 2 0 0 0 3.464 0Z"/><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></i><h3>Cliente em dúvida</h3><p>Quando o cliente parece indeciso, o assistente oferece ajuda.</p></li></ul>
+  </section>
+
+  <section class="in-w in-sec" aria-labelledby="t-mais" style="padding-top:0">
+    <div class="in-th"><h2 id="t-mais">O que a conversa mostra para você.</h2><p>Cada pergunta é uma pista do que o cliente procura e não encontra.</p></div>
+    <ul class="in-g c3"><li class="in-c" style="--c:#dde6f2"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></i><h3>O que os clientes perguntam</h3><p>Veja as dúvidas mais comuns e onde a compra trava.</p></li><li class="in-c" style="--c:#f6ecc9"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></i><h3>Outras IAs da plataforma</h3><p>Assistente no painel, busca com IA e a sua IA alterando a vitrine.</p><a href="seguranca.html#ia">Ver a IA na loja</a></li><li class="in-c" style="--c:#dcede6"><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo d" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><h3>Segurança</h3><p>PCI DSS, LGPD e controle de quem acessa a loja.</p><a href="seguranca.html">Ver segurança e IA</a></li></ul>
+    <p class="in-nota">Os recursos de IA disponíveis são os que o seu plano contempla.</p>
+  </section>
+
+  <section class="cv-sheet cv-section" id="perguntas" aria-labelledby="t-perguntas">
+    <div class="cv-head"><h2 class="cv-h2" id="t-perguntas">Perguntas frequentes</h2></div>
+    <div class="cv-acc"><details><summary>Que IA é essa? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>É o assistente de compra do Microsoft Clarity. Ele aparece na loja como um botão flutuante, e o cliente conversa com a IA para tirar dúvidas e escolher o produto.</p></details><details><summary>A IA responde com base em quê? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>No catálogo da sua loja, nas suas políticas de entrega e de troca e no tom de voz da sua marca.</p></details><details><summary>O cliente precisa instalar alguma coisa? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Não. O botão aparece na própria loja. O cliente clica e começa a conversar.</p></details><details><summary>A IA substitui o meu atendimento? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Não. Ela responde às dúvidas de compra na hora, e a sua equipe continua cuidando dos casos que pedem uma pessoa.</p></details><details><summary>Consigo ver o que os clientes perguntam? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Sim. As conversas ajudam a entender o que o cliente procura e onde ele fica em dúvida.</p></details><details><summary>A plataforma tem outros recursos de IA? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Tem. Assistente no painel, busca com IA na loja e a sua IA conectada à vitrine por comando. Os recursos disponíveis são os que o seu plano contempla.</p></details></div>
+  </section>
+
+  <section class="cv-section hz-ct" id="contato" aria-labelledby="t-contato">
+    <div class="hz-ct-bloco">
+      <div class="hz-ct-lado">
+        <h2 class="hz-ct-h" id="t-contato">Veja o assistente na sua loja.</h2>
+        <p>Um especialista da Convertize mostra a conversa funcionando com produtos do seu segmento.</p>
+        <div class="hz-ct-links">
+          <a href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Falar agora no WhatsApp</a>
+          <a href="https://convertize.com.br/planos/">Ver planos</a>
+        </div>
+      </div>
+      <form class="hz-form" id="form-contato" aria-labelledby="t-form" novalidate>
+          <h3 class="hz-ct-t" id="t-form">Conte sobre a sua operação</h3>
+          <div class="hz-fl"><input class="cv-input" id="f-nome" name="nome" type="text" autocomplete="name" placeholder=" " required><label for="f-nome">Nome*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl"><input class="cv-input" id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="f-email">E-mail profissional*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl-two">
+            <div class="hz-fl"><input class="cv-input" id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="f-whats">WhatsApp*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+            <div class="hz-fl"><input class="cv-input" id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder=" " required><label for="f-empresa">Empresa ou site*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          </div>
+          <div class="hz-form-actions">
+            <button class="cv-btn primary" type="submit">Falar com um especialista</button>
+            <span class="hz-note" id="f-status" aria-live="polite">Protótipo: os campos ainda não são enviados.</span>
+          </div>
+        </form>
+    </div>
+  </section>
+</main>
+<footer class="cv-footer cv-footer-light">
+  <div>
+    <div>
+      <a class="cv-logo" href="index.html" aria-label="Convertize, página inicial">
+        <img src="assets/logo/logo-principal.svg" alt="Convertize" width="194" height="44">
+      </a>
+      <p class="cv-footer-note">Plataforma de e-commerce e implantação, do layout à loja no ar.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <div>
+        <h3>Plataforma</h3>
+        <a href="https://convertize.com.br/store-framework/">Store Framework</a>
+        <a href="https://convertize.com.br/intelligent-search/">Busca inteligente</a>
+        <a href="aplicativo.html">Aplicativo</a>
+        <a href="b2c.html">Omnichannel</a>
+        <a href="index.html#plataforma">Visão geral</a>
+        <a href="index.html#integracoes">Integrações</a>
+        <a href="seguranca.html">Segurança e IA</a>
+      </div>
+      <div>
+        <h3>Soluções</h3>
+        <a href="b2c.html">B2C</a>
+        <a href="b2b.html">B2B</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="https://convertize.com.br/convertize-log/">Convertize Log</a>
+        <a href="index.html#painel-venda">Canais de venda</a>
+        <a href="pedidos.html">Gestão de pedidos</a>
+        <a href="whatsapp.html">Loja WhatsApp</a>
+        <a href="index.html#t-ia">Personalização com IA</a>
+        <a href="farmacia.html">Farmácias</a>
+        <a href="moda.html">Moda e acessórios</a>
+        <a href="beleza.html">Beleza e cosméticos</a>
+        <a href="casa.html">Casa e eletro</a>
+        <a href="distribuidores.html">Distribuidores</a>
+        <a href="pet.html">Pet shops</a>
+        <a href="mercado.html">Varejo alimentar</a>
+        <span class="cv-footer-draft">Distribuidores</span>
+      </div>
+      <div>
+        <h3>Recursos</h3>
+        <a href="clientes.html">Clientes</a>
+        <a href="index.html#novidades">Novidades</a>
+        <a href="index.html#perguntas">Perguntas frequentes</a>
+        <a href="https://convertize.com.br/developer-portal/">Portal do desenvolvedor</a>
+      </div>
+      <div>
+        <h3>Empresa</h3>
+        <a href="sobre.html">Sobre a Convertize</a>
+        <a href="https://convertize.com.br/planos/">Planos</a>
+        <a href="parceiros.html">Parceiros</a>
+        <a href="evolucao.html">Do zero ou migrando</a>
+        <a href="#contato">Falar com um especialista</a>
+        <a href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener">WhatsApp comercial</a>
+      </div>
+    </nav>
+    <div class="cv-footer-social">
+      <p>Redes sociais</p>
+      <div><a href="https://br.linkedin.com/company/convertize-plataforma-de-e-commerce" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v10M5 5v.1M10 19V9m0 4a4 4 0 0 1 8 0v6"/></svg></a>
+        <a href="https://www.instagram.com/goconvertize/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.youtube.com/@convertize" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg></a></div>
+    </div>
+    <div class="cv-legal">
+      <span>© 2026 Convertize. Plataforma de e-commerce.</span>
+      <a href="https://compliance.convertize.com.br/">Privacidade e compliance</a>
+    </div>
+  </div>
+  <img class="cv-footer-watermark" src="assets/logo/logo-principal.svg" alt="" width="1765" height="450" loading="lazy">
+</footer>
+<div class="hz-bar">
+  <p>Plataforma e implantação em um parceiro.</p>
+  <a class="cv-btn primary sm" href="#contato">Falar com um especialista</a>
+</div>
+
+</body>
+</html>

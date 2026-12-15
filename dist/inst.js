@@ -51,4 +51,31 @@
     }));
     aoVer(rota, percorre);
   }
+
+  /* Assistente de compra: o botão flutuante abre a conversa, e a conversa acontece sozinha até alguém mexer */
+  const loja = document.querySelector('.as-loja');
+  if (loja) {
+    const bot = loja.querySelector('.as-bot'), lista = loja.querySelector('.as-chat ol'), fecha = loja.querySelector('.as-chat header button');
+    const falas = JSON.parse(loja.dataset.falas); let vez = 0;
+    const li = (cls, html) => { const e = document.createElement('li'); e.className = cls; e.innerHTML = html; lista.append(e); return e; };
+    const prod = (P) => P.map(([img, n, v]) => `<a href="#contato" tabindex="-1"><img src="assets/demo/${img}.webp" alt=""><b>${n}</b><span>${v}</span></a>`).join('');
+    const tudo = () => { lista.innerHTML = ''; falas.forEach(([q, t, P]) => { li(q, P ? prod(P) : t); }); };
+    const conversa = async () => {
+      const eu = ++vez; lista.innerHTML = '';
+      for (const [q, t, P] of falas) {
+        if (q !== 'eu') { const d = li('dg', '<i></i><i></i><i></i>'); await espera(1100); d.remove(); if (eu !== vez) return; }
+        li(q, P ? prod(P) : t); await espera(q === 'eu' ? 900 : 1700); if (eu !== vez) return;
+      }
+    };
+    let manual = false;
+    bot.addEventListener('click', () => { manual = true; loja.classList.add('ab'); calmo ? tudo() : conversa(); });
+    fecha.addEventListener('click', () => { manual = true; vez++; loja.classList.remove('ab'); });
+    aoVer(loja, async () => {
+      if (calmo) { loja.classList.add('ab'); tudo(); return; }
+      while (!manual) {
+        await espera(1800); if (manual) break; loja.classList.add('ab'); await conversa(); if (manual) break;
+        await espera(4200); if (manual) break; loja.classList.remove('ab'); vez++;
+      }
+    });
+  }
 })();

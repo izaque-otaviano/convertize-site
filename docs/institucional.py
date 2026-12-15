@@ -105,6 +105,7 @@ seg = '''<main id="conteudo" class="md in">
            c_seg=cards([('users', 'Permissões por função', 'Cada pessoa vê e altera só o que o cargo dela pede.'), ('building-2', 'Administração central', 'Um ponto de controle para cada loja, filial e usuário da rede.'),
                         ('globe', 'Nuvem com Multi CDN', 'A loja é entregue por mais de uma rede de distribuição de conteúdo.'), ('file-text', 'Central de segurança', 'As respostas que uma revisão de segurança pede, para o seu time consultar sozinho.')], 'c4'),
            c_ia=cards([('bot', 'Assistente no painel', 'A equipe pergunta e o assistente de IA responde dentro do painel da loja.'), ('search', 'Busca com IA na loja', 'A busca entende o que o cliente quis dizer e mostra o produto certo.'),
+                       ('message-circle', 'Assistente de compra', 'O cliente conversa com a IA na loja e recebe sugestões do seu catálogo.', ('assistente.html', 'Ver o assistente')),
                        ('plug-zap', 'Sua IA no comando da vitrine', 'Conecte a IA que você já usa e altere a vitrine, as páginas e as landing pages por comando.')], 'c1'),
            faq=faq(F_SEG))
 monta('seguranca', 'Segurança e IA: PCI DSS, LGPD e IA conectada à loja | Convertize',
@@ -437,3 +438,75 @@ evo = '''<main id="conteudo" class="md in">
 monta('evolucao', 'Do zero ou migrando: como a sua loja entra no ar em 90 dias | Convertize',
       'Veja como a Convertize coloca a sua loja no ar em média em 90 dias, começando do zero ou migrando de plataforma, com a loja atual no ar e todas as URLs redirecionadas.',
       evo, F_EVO, 'Conte de onde você parte.', 'Primeira loja ou migração: um especialista da Convertize mostra as etapas do seu projeto e o prazo.', arq='inst')
+
+# ============================================================ Assistente de compra com IA (Microsoft Clarity)
+# Fonte do que o assistente faz: blog e documentação do Microsoft Clarity (Brand Agents), lidos em 15/12/2026.
+# A confirmar com o fundador: em quais planos entra e se a Convertize ativa durante o projeto.
+BAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>'
+CONV = [['eu', 'Procuro um presente de casamento até R$ 300.'], ['ia', 'Separei duas opções que os clientes costumam dar de presente:'],
+        ['pr', '', [['luminaria', 'Luminária de mesa', 'R$ 259,00'], ['tacas', 'Jogo de taças', 'R$ 119,00']]],
+        ['eu', 'Se não servir, dá para trocar a luminária?'], ['ia', 'Dá. Pela política da loja, a troca pode ser pedida em até 30 dias depois da entrega.']]
+F_ASS = [('Que IA é essa?', 'É o assistente de compra do Microsoft Clarity. Ele aparece na loja como um botão flutuante, e o cliente conversa com a IA para tirar dúvidas e escolher o produto.'),
+         ('A IA responde com base em quê?', 'No catálogo da sua loja, nas suas políticas de entrega e de troca e no tom de voz da sua marca.'),
+         ('O cliente precisa instalar alguma coisa?', 'Não. O botão aparece na própria loja. O cliente clica e começa a conversar.'),
+         ('A IA substitui o meu atendimento?', 'Não. Ela responde às dúvidas de compra na hora, e a sua equipe continua cuidando dos casos que pedem uma pessoa.'),
+         ('Consigo ver o que os clientes perguntam?', 'Sim. As conversas ajudam a entender o que o cliente procura e onde ele fica em dúvida.'),
+         ('A plataforma tem outros recursos de IA?', 'Tem. Assistente no painel, busca com IA na loja e a sua IA conectada à vitrine por comando. Os recursos disponíveis são os que o seu plano contempla.')]
+ass = """<main id="conteudo" class="md in">
+  <section class="in-w as-h" aria-labelledby="t-in">
+    <div><p class="cv-eyebrow">Assistente de compra com IA</p>
+      <h1 id="t-in">Um vendedor que conhece a loja inteira, a um clique.</h1>
+      <p class="cv-lg">Um botão flutuante aparece na sua loja. O cliente clica, pergunta com as palavras dele e a IA responde com os produtos do seu catálogo.</p>
+      %(bt)s
+      <p class="as-por"><i></i>Com a tecnologia do Microsoft Clarity</p></div>
+    <div><div class="as-loja" data-falas='%(conv)s'>
+        <div class="as-pg" aria-hidden="true"><header><b>Sua Loja</b><span>Casa · Mesa posta · Presentes</span></header>
+          <p class="as-bn">Lista de casamento<small>Presentes escolhidos pelos noivos</small></p>
+          <div class="as-vt"><div><img src="assets/demo/vaso.webp" alt=""><b>Vaso terracota</b><span>R$ 189,00</span></div><div><img src="assets/demo/luminaria.webp" alt=""><b>Luminária de mesa</b><span>R$ 259,00</span></div><div><img src="assets/demo/tacas.webp" alt=""><b>Jogo de taças</b><span>R$ 119,00</span></div></div></div>
+        <button class="as-bot" type="button">%(bal)sPrecisa de ajuda?</button>
+        <div class="as-chat" role="group" aria-label="Demonstração da conversa com o assistente"><header><i>%(bal)s</i><span>Assistente da Sua Loja<small>Responde na hora</small></span><button type="button" aria-label="Fechar a conversa">×</button></header>
+          <ol aria-live="off"></ol><footer>Escreva a sua pergunta</footer></div>
+      </div>
+      <p class="as-nota">Demonstração com loja, preços e política fictícios.</p></div>
+  </section>
+
+  <section class="in-w in-sec" id="como" aria-labelledby="t-como" style="padding-top:0">
+    %(th1)s
+    <ol class="in-et"><li><h3>O botão aparece na loja</h3><p>Ele fica flutuando no canto da tela, na página inicial, na busca e na página do produto.</p></li>
+      <li><h3>O cliente pergunta do jeito dele</h3><p>“Presente até R$ 300”, “qual serve para pele oleosa”, “dá para trocar”. Sem precisar acertar o nome do produto.</p></li>
+      <li><h3>A IA responde com o seu catálogo</h3><p>Ela sugere produtos da loja, com preço, e explica a diferença entre eles.</p></li>
+      <li><h3>O cliente segue para a compra</h3><p>Da conversa, ele abre o produto e coloca na sacola.</p></li></ol>
+  </section>
+
+  <section class="in-w in-sec" aria-labelledby="t-sabe" style="padding-top:0">
+    %(th2)s
+    %(c1)s
+  </section>
+
+  <section class="in-w in-sec" aria-labelledby="t-quando" style="padding-top:0">
+    %(th3)s
+    %(c2)s
+  </section>
+
+  <section class="in-w in-sec" aria-labelledby="t-mais" style="padding-top:0">
+    %(th4)s
+    %(c3)s
+    <p class="in-nota">Os recursos de IA disponíveis são os que o seu plano contempla.</p>
+  </section>
+
+  %(faq)s
+
+  @@CONTATO@@
+</main>
+""" % dict(bt=bt(b='Como funciona', hb='#como'), bal=BAL, conv=json.dumps(CONV, ensure_ascii=False),
+           th1=th('Da dúvida à sacola, em uma conversa.', 'O cliente não precisa saber o nome do produto nem navegar por categorias. Ele pergunta, como perguntaria a um vendedor.', 't-como'),
+           th2=th('A IA fala do que é da sua loja.', 'As respostas partem das informações da sua operação.', 't-sabe'),
+           c1=cards([('layout-template', 'O seu catálogo', 'Produtos, preços e variações que estão na loja.'), ('truck', 'As suas políticas', 'Entrega, troca e devolução, como você definiu.'), ('message-circle', 'A voz da sua marca', 'O jeito de falar acompanha o tom da sua loja.')], 'c3', ['#f8e2d2', '#e4e9dc', '#f0e1f3']),
+           th3=th('Onde a conversa ajuda a vender.', '', 't-quando'),
+           c2=cards([('gift', 'Presente', 'O cliente diz para quem é e quanto quer gastar, e recebe sugestões.'), ('search', 'Dúvida de produto', 'Qual tamanho, qual voltagem, qual combina com o que ele já tem.'), ('tag', 'Comparação', 'A IA explica a diferença entre duas opções parecidas.'), ('bell', 'Cliente em dúvida', 'Quando o cliente parece indeciso, o assistente oferece ajuda.')], 'c4'),
+           th4=th('O que a conversa mostra para você.', 'Cada pergunta é uma pista do que o cliente procura e não encontra.', 't-mais'),
+           c3=cards([('chart-column', 'O que os clientes perguntam', 'Veja as dúvidas mais comuns e onde a compra trava.'), ('bot', 'Outras IAs da plataforma', 'Assistente no painel, busca com IA e a sua IA alterando a vitrine.', ('seguranca.html#ia', 'Ver a IA na loja')), ('shield-check', 'Segurança', 'PCI DSS, LGPD e controle de quem acessa a loja.', ('seguranca.html', 'Ver segurança e IA'))], 'c3', ['#dde6f2', '#f6ecc9', '#dcede6']),
+           faq=faq(F_ASS))
+monta('assistente', 'Assistente de compra com IA na sua loja | Convertize',
+      'Um botão flutuante na loja abre a conversa com a IA do Microsoft Clarity, que responde com os produtos do seu catálogo e ajuda o cliente a comprar.',
+      ass, F_ASS, 'Veja o assistente na sua loja.', 'Um especialista da Convertize mostra a conversa funcionando com produtos do seu segmento.', arq='inst')

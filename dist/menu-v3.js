@@ -18,6 +18,7 @@
           ['Aplicativo próprio', '', 'aplicativo.html'],
           ['Personalização da loja', '', 'personalizacao.html'],
           ['Busca e navegação', '', 'busca.html'],
+          ['Assistente de compra com IA', 'O cliente conversa e a IA sugere', 'assistente.html'],
         ] },
         { t: 'Canais e operação', i: [
           ['Loja WhatsApp', 'Sua loja no navegador do WhatsApp', 'whatsapp.html'],
