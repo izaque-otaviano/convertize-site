@@ -208,3 +208,25 @@
 }
 @media(prefers-reduced-motion:reduce){.fx-palco .bt-q.on .bt-d{animation:none}.fx-trilho .dd{scroll-behavior:auto}}
 @media(min-width:992px){.fx-bento.b .bt-q:nth-child(6) .bt-d{height:300px}}
+
+/* --- versão leve (15/12/2026): o cartão perde o fundo e a moldura. Fica só o palco em pastel claro, a tela branca
+   e o texto embaixo, direto sobre o bege. Duas camadas em vez de três. --- */
+.fx .dd{gap:40px 20px}
+.dk.fx:not(.fx-palco) .bt-q{flex-direction:column-reverse;justify-content:flex-end;padding:0;border-radius:0;background:none}
+.dk.fx:not(.fx-palco) .bt-q h3{min-height:0;margin:0 2px;font-size:15px;line-height:1.5}
+.dk.fx:not(.fx-palco) .bt-q h3 b{margin-bottom:2px;font-size:17px;line-height:1.35}
+.dk.fx:not(.fx-palco) .bt-d{height:372px;margin:0 0 16px;border-radius:20px}
+.dk.fx .bt-q .bt-d,.dk.fx .bt-q.cor .bt-d{background:color-mix(in srgb,var(--c),#fefdfb 40%)}
+.dk.fx .bt-ui{border-radius:16px;box-shadow:0 0 0 1px rgba(37,37,37,.05),0 12px 30px rgba(70,55,30,.08)}
+.fx-palco .bt-q .bt-d{background:color-mix(in srgb,var(--c),#fefdfb 40%)!important}
+.fx-palco .dd{gap:0}
+.fx-trilho .dd{gap:20px}
+@media(min-width:992px){
+  .dk.fx.fx-bento .bt-q{padding:0;gap:28px}
+  .dk.fx.fx-bento.a .bt-q:nth-child(1) .bt-d,.dk.fx.fx-bento.a .bt-q:nth-child(4) .bt-d,.dk.fx.fx-bento.b .bt-q:nth-child(6) .bt-d{margin:0}
+  .dk.fx.fx-bento.a .bt-q:nth-child(1) h3,.dk.fx.fx-bento.a .bt-q:nth-child(4) h3,.dk.fx.fx-bento.b .bt-q:nth-child(6) h3{align-self:center;margin:0}
+  .dk.fx.fx-bento.a .bt-q:nth-child(1),.dk.fx.fx-bento.b .bt-q:nth-child(6){flex-direction:row-reverse}
+  .dk.fx.fx-bento.a .bt-q:nth-child(4){flex-direction:row}
+  .fx-onda .dd{padding-bottom:40px}
+  .dk.fx.fx-onda .bt-q:nth-child(3n+2){transform:translateY(40px)}
+}
