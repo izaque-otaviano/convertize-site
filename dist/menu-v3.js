@@ -27,7 +27,7 @@
         { t: 'Extensibilidade', i: [
           ['Integrações e APIs', '', C + 'developer-portal/'],
           ['Datastore', 'Dados, gatilhos e execuções', '#novidades'],
-          ['Personalização com IA — MCP', 'Conecte uma IA ao front da loja', '#novidades'],
+          ['Segurança e IA', 'PCI DSS, LGPD e a sua IA conectada à loja', 'seguranca.html'],
         ] },
       ],
       ed: [
@@ -62,7 +62,7 @@
       groups: [{ i: [
         ['Como funciona', '', '#implantacao'],
         ['Layout personalizado', '', '#etapa-layout'],
-        ['Migração de plataforma', '', C + '#migracao'],
+        ['Do zero ou migrando', 'O caminho até o go-live, em 90 dias', 'evolucao.html'],
         ['Integrações e implantação', '', '#etapa-operacao'],
         ['Go-live e acompanhamento', '', '#etapa-golive'],
         ['Perguntas frequentes', '', '#perguntas'],
@@ -72,28 +72,30 @@
     {
       t: 'Clientes',
       groups: [{ i: [
-        ['Conheça nossos clientes', '', C + 'clientes/'],
+        ['Conheça nossos clientes', '', 'clientes.html'],
         ['Depoimentos', '', '#depoimento'],
       ] }],
-      ed: [{ t: 'Farma Ponte', d: 'Loja publicada com a Convertize.', h: C + 'clientes/', img: 'farmaponte.webp', pos: 'top', cta: 'Conhecer os clientes' }],
+      ed: [{ t: 'Farma Ponte', d: 'Loja publicada com a Convertize.', h: 'clientes.html', img: 'farmaponte.webp', pos: 'top', cta: 'Conhecer os clientes' }],
     },
     {
       t: 'Parceiros',
       groups: [{ i: [
-        ['Encontre um parceiro', '', C + 'encontre-parceiro/'],
-        ['Seja um parceiro', '', C + 'seja-parceiro/'],
+        ['Parceiros da Convertize', '', 'parceiros.html'],
+        ['Etrio', 'Agência de marketing de performance', 'etrio.html'],
+        ['Seja um parceiro', '', 'parceiros.html#contato'],
         ['Desenvolvedores e documentação', '', C + 'developer-portal/'],
       ] }],
-      ed: [{ t: 'Seja um parceiro', d: 'Entre para o ecossistema e escale suas soluções.', h: C + 'seja-parceiro/', img: 'ia-operacao-editorial-v1.webp', cta: 'Quero ser parceiro' }],
+      ed: [{ t: 'Seja um parceiro', d: 'Entre para o ecossistema e escale suas soluções.', h: 'parceiros.html', img: 'ia-operacao-editorial-v1.webp', cta: 'Quero ser parceiro' }],
     },
     {
       t: 'Empresa',
       groups: [{ i: [
-        ['Sobre a Convertize', '', C + 'empresa/'],
+        ['Sobre a Convertize', '', 'sobre.html'],
+        ['Segurança e IA', '', 'seguranca.html'],
         ['Novidades da plataforma', '', '#novidades'],
         ['Fale conosco', '', '#contato'],
       ] }],
-      ed: [{ t: 'Prontos para o futuro do comércio.', d: 'Conheça a Convertize.', h: C + 'empresa/', img: 'footer-landscape.webp', cta: 'Sobre a Convertize' }],
+      ed: [{ t: 'Prontos para o futuro do comércio.', d: 'Conheça a Convertize.', h: 'sobre.html', img: 'sobre-editorial-m.webp', cta: 'Sobre a Convertize' }],
     },
   ];
 

@@ -1,0 +1,54 @@
+/* Movimento das páginas institucionais (inst.css). Um momento por página, sempre ligado ao que entra na tela. */
+(() => {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const aoVer = (el, fn) => {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) return fn();
+    const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); fn(); } }), { threshold: .35 });
+    o.observe(el);
+  };
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+
+  /* Conversa com a IA: o pedido é digitado, enviado e a resposta chega */
+  const term = document.querySelector('.in-term');
+  if (term) {
+    const lista = term.querySelector('ol'), campo = term.querySelector('footer b');
+    const falas = JSON.parse(term.dataset.falas);
+    const linha = (cls, txt) => {
+      const li = document.createElement('li'); li.className = cls;
+      li.innerHTML = cls === 'ia' ? '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span></span>' : '<span></span>';
+      li.querySelector('span').textContent = txt; lista.append(li);
+      requestAnimationFrame(() => li.classList.add('on'));
+      while (lista.children.length > 6) lista.firstChild.remove();
+    };
+    aoVer(term, async () => {
+      if (calmo) { falas.forEach(([a, b]) => { linha('eu', a); linha('ia', b); }); return; }
+      for (let k = 0; ; k = (k + 1) % falas.length) {
+        const [a, b] = falas[k];
+        for (let n = 1; n <= a.length; n++) { campo.textContent = a.slice(0, n); await espera(34); }
+        await espera(500); campo.textContent = ''; linha('eu', a);
+        await espera(1100); linha('ia', b); await espera(2600);
+      }
+    });
+  }
+
+  /* Do zero ou migrando: troca o caminho e refaz o percurso das etapas */
+  const rota = document.querySelector('.in-rota');
+  if (rota) {
+    const itens = [...rota.querySelectorAll('.in-fx li')], fio = rota.querySelector('.in-fx>i');
+    let vez = 0; rota.classList.add('js');
+    const percorre = async () => {
+      const eu = ++vez;
+      itens.forEach(li => li.classList.remove('on')); fio.style.setProperty('--p', 0);
+      if (calmo) { itens.forEach(li => li.classList.add('on')); fio.style.setProperty('--p', 1); return; }
+      await espera(120); if (eu !== vez) return;
+      fio.style.setProperty('--p', 1);
+      for (const li of itens) { if (eu !== vez) return; li.classList.add('on'); await espera(780); }
+    };
+    document.querySelectorAll('.in-tabs button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.in-tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+      rota.dataset.v = b.dataset.v; percorre();
+    }));
+    aoVer(rota, percorre);
+  }
+})();

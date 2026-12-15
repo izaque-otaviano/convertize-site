@@ -270,5 +270,5 @@ PAGINAS = [
        ('Quem envia o pedido do seller?', 'O próprio seller, que acompanha os pedidos dele num painel separado.'), PRAZO],
   ct_h='Vamos transformar a sua loja em marketplace.', ct_p='Um especialista da Convertize conversa com você sobre sellers, comissão e repasse.'),
 ]
-for p in PAGINAS + NOVAS:
+for p in [x for x in PAGINAS + NOVAS if x['nome'] != 'aplicativo']:  # aplicativo.html agora vem de institucional.py
     pagina(p)
