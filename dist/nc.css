@@ -58,3 +58,9 @@
   .nc-rh{padding-inline:0}.nc-faq{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;padding-inline:0}
 }
 @media(max-width:767px){.nc-hero{min-height:620px;width:calc(100% - 16px);margin-top:8px}.nc-hi{padding:0 18px 36px}.nc-ft{padding:0 16px}.nc-lg ul{justify-content:center}.nc-lg img{max-width:96px}.nc-fx{min-height:0;padding:28px 18px}.nc-fio{left:60px}.nc-pt{left:55px}.nc-fx li{grid-template-columns:44px 1fr;padding:12px 14px}.nc-fx li>i{width:44px;height:44px}.nc-rec>div{min-height:280px}}
+/* iPhone com a home da loja, saindo da borda de baixo da abertura (B2C) */
+.nc-tel{position:absolute;right:max(24px,calc((100% - 1200px)/2 + 24px));bottom:0;z-index:1;width:300px;height:462px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+.nc-tel .zw.fm-m{transform:scale(.765)}
+.nc-tel .f-v{height:100%}
+.nc-hi{z-index:2}
+@media(max-width:991px){.nc-tel{display:none}}

@@ -21,6 +21,7 @@ def pagina(p):
   <section class="nc-hero" style="--img:url(assets/img/%(img)s.webp)" aria-labelledby="t-nc">
     <div class="nc-hi"><div class="nc-ht"><p class="cv-eyebrow">%(eyebrow)s</p><h1 class="cv-h1" id="t-nc">%(h1)s</h1><p class="cv-lg">%(sub)s</p></div>
       <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#como">Como funciona</a></div></div>
+    %(tel)s
   </section>
   <section class="cv-sheet cv-section nc-flx" aria-labelledby="t-flx">
     <div class="nc-ft"><h2 class="cv-h2" id="t-flx">%(fluxo_t)s</h2><p class="cv-lg cv-muted">%(fluxo_s)s</p></div>
@@ -45,14 +46,14 @@ def pagina(p):
   </section>
   @@CONTATO@@
 </main>
-''' % dict(p, fluxo=fluxo, logos=logos, como=como, sit=sit, rec=rec, zap=zap, faq=perguntas(p['faq']))
-    monta(p['nome'], p['titulo'], p['desc'], corpo, p['faq'], p['ct_h'], p['ct_p'], zap=bool(p.get('zap')), arq='nc')
+''' % dict(p, tel='<div class="nc-tel" aria-hidden="true"><div class="fm-m zw"></div></div>' if p.get('tel') else '', fluxo=fluxo, logos=logos, como=como, sit=sit, rec=rec, zap=zap, faq=perguntas(p['faq']))
+    monta(p['nome'], p['titulo'], p['desc'], corpo, p['faq'], p['ct_h'], p['ct_p'], zap=bool(p.get('zap') or p.get('tel')), arq='nc')
 
 PRAZO = ('Quanto tempo leva para entrar no ar?', 'Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento.')
 ERP = ('A Convertize integra com o meu ERP?', 'As integrações fazem parte do projeto. No diagnóstico mapeamos os sistemas que você usa e definimos como conectá-los à loja.')
 
 PAGINAS = [
- dict(nome='b2c', img='11-cratera-dourada', fluxo_t='Um cliente, todos os canais', fluxo_s='O mesmo catálogo, o mesmo preço e o mesmo estoque, onde quer que o cliente prefira comprar.', titulo='E-commerce B2C e omnichannel: loja própria e lojas físicas juntas | Convertize',
+ dict(nome='b2c', tel=True, img='11-cratera-dourada', fluxo_t='Um cliente, todos os canais', fluxo_s='O mesmo catálogo, o mesmo preço e o mesmo estoque, onde quer que o cliente prefira comprar.', titulo='E-commerce B2C e omnichannel: loja própria e lojas físicas juntas | Convertize',
   desc='Loja com layout sob medida, checkout com Pix, cartão e boleto, estoque único entre site, aplicativo e lojas físicas, retirada e envio pela loja.',
   eyebrow='B2C e omnichannel', h1='Uma loja com a sua cara, vendendo junto com as lojas físicas.',
   sub='Layout sob medida, checkout com Pix, cartão e boleto, busca que entende o cliente e o estoque das lojas no mesmo sistema. A Convertize cuida do layout, da plataforma e da implantação.',
