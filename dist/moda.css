@@ -97,3 +97,7 @@
 .bt-avn{display:flex;align-items:center;gap:10px;margin-top:12px!important;padding:10px 12px;border-radius:10px;background:#f6f3ee;font-size:12.5px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .6s var(--e)}
 .bt-avi.s2 .bt-avn{opacity:1;transform:none}
 .bt-avn i{width:8px;height:8px;border-radius:50%;background:var(--logo-orange)}
+/* foto grande logo depois da abertura */
+.md-gente{margin-block:clamp(20px,3vw,40px) 0;padding:0 16px;border:0}
+.md-gente img{display:block;width:100%;height:clamp(360px,60vw,720px);object-fit:cover;object-position:50% 70%;border-radius:16px}
+@media(min-width:992px){.md-gente{padding:0}}

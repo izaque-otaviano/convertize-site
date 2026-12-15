@@ -80,6 +80,8 @@ corpo = '''<main id="conteudo" class="md">
     <div class="md-arara" aria-hidden="true"><i class="md-barra"></i><ol>%(arara)s</ol><p><b></b><span></span><span></span></p></div>
   </section>
 
+  <figure class="cv-sheet md-gente"><img src="assets/moda-editorial.webp" srcset="assets/moda-editorial-m.webp 1100w, assets/moda-editorial.webp 2400w" sizes="(min-width:1240px) 1200px, 100vw" alt="Mulher agachada na rua, de conjunto bege e bota preta" width="2400" height="1600" loading="lazy"></figure>
+
   <section class="cv-sheet md-diz">
     <h2 class="cv-h2">Moda tem pressa e tem detalhe.</h2>
     <div><p>Cada peça vira dezenas de combinações de cor e tamanho. Cada estação troca a vitrine inteira. E o cliente espera encontrar na loja física o que viu no celular.</p><p>Quando a plataforma não acompanha, a coleção chega tarde, o estoque encalha e a venda vai para outro lugar.</p></div>
