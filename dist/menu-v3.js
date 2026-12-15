@@ -50,7 +50,7 @@
           ['Petshops', 'Recompra facilitada e recomendação por porte e espécie.', C + 'petshop/', 'dog-walker', 'pet.jpg'],
           ['Moda e vestuário', 'Grade de tamanho, cor e coleção sem complicação.', 'moda.html', 'shopping--bag', 'moda.jpg'],
           ['Cosméticos e beleza', 'Vitrine visual e conteúdo que vende tanto quanto o produto.', 'beleza.html', 'color-palette', 'beleza.jpg'],
-          ['Supermercados', 'Click & Retire e recompra da lista de sempre.', C + 'supermercados/', 'fruit-bowl', 'mercado.jpg'],
+          ['Supermercados', 'Click & Retire e recompra da lista de sempre.', 'mercado.html', 'fruit-bowl', 'mercado.jpg'],
         ] },
       ],
       ed: [],
