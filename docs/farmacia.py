@@ -10,7 +10,7 @@ def cartela(cls='fa-cx'):
 CAIXA = cartela()
 
 # ---------- abertura: uma compra com PBM, no celular na mão, com avisos dos dois lados ----------
-PASSOS = ['CPF', 'Consulta', 'Desconto', 'Ressarcimento']
+PASSOS = ['CPF', 'Consulta', 'Desconto', 'Compra']
 SVG = lambda d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % d
 I_ID = SVG('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.7-1.6 1.9-2.3 3.2-2.3s2.5.7 3.2 2.3M14.5 10h4M14.5 13.5h3"/>')
 I_PIL = SVG('<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7Z"/><path d="m7 10 7 7"/>')
@@ -25,7 +25,7 @@ AVISOS = [('e', 1, I_ID, 'CPF informado', 'O cliente se identifica no produto', 
           ('e', 3, I_TAG, 'Desconto de laboratório', 'Losartana 50 mg · −R$ 15,56', ''),
           ('d', 2, I_PIL, 'Programa consultado', 'Benefício ativo para este remédio', MINI),
           ('d', 4, I_BAG, 'Pedido #66212 confirmado', 'Pix · R$ 23,34 com o desconto', ''),
-          ('d', 4, I_LOJA, 'Ressarcimento registrado', 'R$ 15,56 a receber do programa', '')]
+          ('d', 4, I_TAG, 'Economia na hora', 'R$ 23,34 em vez de R$ 38,90', '')]
 avisos = ''.join('<div class="fa-av fa-%s%d" data-p="%d"><i>%s</i><span><b>%s</b><small>%s</small></span>%s</div>' % (l, k, p, i, t, s, x) for k, (l, p, i, t, s, x) in enumerate(AVISOS))
 tela = '''<div class="fa-tl"><div class="fa-ui">
   <div class="fa-top"><b>9:41</b><i></i><span>%s</span></div>
@@ -66,7 +66,7 @@ CAP = [('barcode', 'Validade e lote', 'Controle de prazo e lote por unidade, par
        ('chat', 'Loja WhatsApp', 'O cliente pede pela conversa e acompanha cada etapa do pedido por lá.'),
        ('security', 'Dados de saúde protegidos', 'Receitas e dados sensíveis tratados conforme a LGPD, com acesso controlado.')]
 FAQ = [('O que é PBM?', 'PBM é o Programa de Benefício em Medicamentos. A indústria, ou uma empresa para os seus funcionários, subsidia parte do preço para o paciente pagar menos e manter o tratamento.'),
-       ('Quem paga o desconto do PBM?', 'O programa, em geral o laboratório do medicamento. A farmácia recebe a diferença conforme as regras de cada parceiro, então o desconto não sai da sua margem.'),
+       ('Quando o desconto é aplicado?', 'Na hora da compra. O cliente informa o CPF na página do produto ou no carrinho, o programa confirma o benefício e o preço já aparece com o desconto antes do pagamento.'),
        ('Quais PBMs estão integrados?', 'Interplayers, ePharma, Funcional Card e Dermaclub. A adesão a cada programa é feita entre a sua farmácia e o parceiro, e a Convertize orienta o caminho.'),
        ('O desconto vale no app e no balcão?', 'Sim. A consulta acontece onde o pedido é montado, então a mesma condição vale no site, no aplicativo e na loja física.'),
        ('O cliente consegue enviar a receita pelo site?', 'Sim. Ele anexa a foto ou o PDF da receita no checkout, e o farmacêutico responsável valida antes de liberar o pedido.'),
@@ -88,7 +88,7 @@ corpo = '''<main id="conteudo" class="md">
 
   <section class="cv-sheet md-diz" id="pbm">
     <h2 class="cv-h2">Quando o remédio pesa, o tratamento para.</h2>
-    <div><p>Hipertensão, diabetes e colesterol pedem o mesmo remédio por anos. Quando o preço aperta, o paciente espaça a dose ou deixa de comprar, e a farmácia perde uma venda que era certa todo mês.</p><p>Com o PBM, o laboratório paga parte do preço. O cliente continua o tratamento, a recompra se mantém e o desconto não sai da sua margem.</p></div>
+    <div><p>Hipertensão, diabetes e colesterol pedem o mesmo remédio por anos. Quando o preço aperta, o paciente espaça a dose ou deixa de comprar, e a farmácia perde uma venda que era certa todo mês.</p><p>Com o PBM, o desconto do laboratório entra na hora da compra, só com o CPF. O cliente paga menos, continua o tratamento e volta para comprar de novo.</p></div>
   </section>
 
   <section class="cv-sheet cv-section" id="recursos" aria-labelledby="t-recursos">
