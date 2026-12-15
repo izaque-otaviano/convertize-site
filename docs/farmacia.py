@@ -6,7 +6,11 @@ from casca import *
 # ---------- abertura: uma compra com PBM, do CPF ao ressarcimento ----------
 PASSOS = [('O cliente informa o CPF', 'No carrinho, no app ou no balcão.'), ('A plataforma consulta o programa', 'O PBM confirma se há benefício para aquele remédio.'),
           ('O desconto entra no preço', 'O cliente vê o valor final antes de pagar.'), ('A farmácia é ressarcida', 'O pedido guarda o valor subsidiado para o acerto.')]
-CAIXA = '<svg class="fa-cx" viewBox="0 0 120 96" aria-hidden="true"><path class="f" d="M14 34 60 14l46 20v44L60 94 14 78Z"/><path class="l" d="M14 34l46 20 46-20M60 54v40"/><path class="o" d="M24 52l26 11v14l-26-11Z"/><path class="l" d="M70 64l26-11M70 72l20-9"/></svg>'
+# cartela de remédio: 2 x 4 comprimidos, um deles em laranja
+def cartela(cls='fa-cx'):
+    pil = ''.join('<rect class="%s" x="%d" y="%d" width="22" height="13" rx="6.5"/><path class="b" d="M%d %dh10"/>' % ('o' if (c, l) == (2, 1) else 'p', 13 + c * 25, 17 + l * 28, 19 + c * 25, 21 + l * 28) for l in range(2) for c in range(4))
+    return '<svg class="%s" viewBox="0 0 120 84" aria-hidden="true"><rect class="f" x="4" y="6" width="112" height="72" rx="9"/><path class="d" d="M10 42h100M35 12v60M60 12v60M85 12v60"/>%s</svg>' % (cls, pil)
+CAIXA = cartela()
 fone = '''<div class="fa-tel"><div class="fa-tl">
   <div class="fa-top"><b>9:41</b><i></i></div>
   <div class="fa-pr">%s<small>Genérico · 30 comprimidos</small><b>Losartana potássica 50 mg</b>
@@ -20,7 +24,7 @@ fone = '''<div class="fa-tel"><div class="fa-tl">
 LOJA = ic('loja')
 no = lambda c, i, t, a, b, x='': '<div class="fa-no %s"><i>%s</i><span><b>%s</b><small><em>%s</em><em>%s</em></small></span>%s</div>' % (c, i, t, a, b, x)
 PILULA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7Z"/><path d="m7 10 7 7"/></svg>'
-FIO_A, FIO_B = 'M556 212C610 212 612 150 668 150', 'M790 196C790 300 800 362 862 362'
+FIO_A, FIO_B = 'M698 230C736 230 734 150 770 150', 'M904 226C904 290 964 290 964 330'
 palco = '''<div class="fa-palco" aria-hidden="true"><i class="fa-luz"></i><div class="fa-in">
   <ol class="fa-ps">%s</ol>
   <svg class="fa-fios" viewBox="0 0 1140 520"><path d="%s"/><path d="%s"/><circle r="5" class="a" style="offset-path:path('%s')"/><circle r="5" class="b" style="offset-path:path('%s')"/></svg>
