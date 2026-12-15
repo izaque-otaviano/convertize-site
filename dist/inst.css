@@ -144,7 +144,7 @@
 .in-res span{display:block;margin-top:10px;font-size:14px;line-height:1.4;color:#55524d}
 
 /* ---------- Aplicativo ---------- */
-.in-app{position:relative;width:min(1480px,calc(100% - 16px));margin:132px auto 0;border-radius:16px;overflow:hidden;background:#2a2118 var(--img) 60% 30%/cover;color:#fefdfb}
+.in-app{position:relative;width:min(1200px,calc(100% - 16px));margin:132px auto 0;border-radius:16px;overflow:hidden;background:#2a2118 var(--img) 60% 30%/cover;color:#fefdfb}
 .in-app::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,18,12,.84),rgba(24,18,12,.5) 52%,rgba(24,18,12,.08)),linear-gradient(0deg,rgba(24,18,12,.6),rgba(24,18,12,0) 55%)}
 .in-app-i{position:relative;display:grid;gap:36px;width:min(1200px,calc(100% - 36px));margin:0 auto;padding-top:clamp(56px,8vw,112px)}
 .in-app h1{max-width:13ch;margin:14px 0 0;font:400 clamp(38px,5.4vw,76px)/1.03 var(--font-accent);letter-spacing:-.01em;text-wrap:balance}
@@ -374,3 +374,6 @@
 .in-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .in-chips li{padding:10px 16px;border-radius:999px;background:var(--c,#f3f0ea);font-size:15px}
 @media(prefers-reduced-motion:reduce){.lg-feed li,.sf .api::after{animation:none}}
+
+/* a abertura do aplicativo segue a coluna de 1200px; o texto ganha margem por dentro */
+@media(min-width:768px){.in-app-i{width:100%;padding-inline:clamp(28px,4vw,56px)}}
