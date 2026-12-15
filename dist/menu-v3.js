@@ -51,6 +51,7 @@
           ['Moda e vestuário', 'Grade de tamanho, cor e coleção sem complicação.', 'moda.html', 'shopping--bag', 'moda.jpg'],
           ['Cosméticos e beleza', 'Vitrine visual e conteúdo que vende tanto quanto o produto.', 'beleza.html', 'color-palette', 'beleza.jpg'],
           ['Supermercados', 'Click & Retire e recompra da lista de sempre.', 'mercado.html', 'fruit-bowl', 'mercado.jpg'],
+          ['Casa e eletro', 'Crediário e seguro direto no checkout.', 'casa.html', 'store', 'casa.jpg'],
         ] },
       ],
       ed: [],
