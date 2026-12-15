@@ -29,3 +29,13 @@
   .md-estoque{height:350px}.md-mapa{margin-top:26px}.md-no{width:104px;margin-left:-52px;font-size:12.5px;line-height:16px}.md-no i{width:46px;height:46px;margin-bottom:5px}.md-ped{width:128px;padding:10px 8px}
   .md-arara{height:350px;margin-top:38px}.md-arara ol{--p:132px}.md-arara li{padding:0 17px}.md-arara>p{bottom:22px;padding:0 16px;gap:10px;font-size:12.5px}.md-arara>p span{padding-left:10px}
 }
+
+/* superfície 17 · neve ondulada; textos em pílula branca sobre a textura */
+.md{--fundo:linear-gradient(rgba(254,253,251,.14),rgba(254,253,251,.14)),url(assets/img/17-neve-ondulada.webp) 50% 50%/cover}
+.md-cam{display:grid;justify-items:center}.md-cam p{height:auto;padding:8px 18px;border-radius:16px;background:#fff;box-shadow:0 18px 44px -12px rgba(37,37,37,.24),0 2px 6px rgba(37,37,37,.05)}
+.md-no>span{display:grid;padding:6px 12px;border-radius:12px;background:#fff;box-shadow:0 18px 44px -12px rgba(37,37,37,.24),0 2px 6px rgba(37,37,37,.05)}
+.md-no.on i{background:#fde3d8;color:var(--logo-orange);box-shadow:inset 0 0 0 1.2px var(--logo-orange)}
+.md-fios path{stroke:#6f6a64}
+.md-st{left:50%;right:auto;padding:8px 18px;border-radius:18px;background:#fff;white-space:nowrap;transform:translateX(-50%);box-shadow:0 18px 44px -12px rgba(37,37,37,.24),0 2px 6px rgba(37,37,37,.05)}
+.md-ped{box-shadow:0 18px 44px -12px rgba(37,37,37,.24),0 2px 6px rgba(37,37,37,.05)}
+@media(max-width:600px){.md-estoque{height:400px}.md-st{bottom:14px}}

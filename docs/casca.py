@@ -5,18 +5,28 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(AQUI, '..', 'dist')
 H = open(os.path.join(D, 'index.html'), encoding='utf8').read()
 V = str(int(time.time()))
-IC = {
- 'check': '<path d="M20 6 9 17l-5-5"/>', 'loja': '<path d="M4 10v10h16V10M2 10l2-6h16l2 6a3 3 0 0 1-5 1.5A3.500 3.500 0 0 1 12 12a3.500 3.500 0 0 1-5-.5A3 3 0 0 1 2 10zM9.500 20v-5h5v5"/>',
- 'caixa': '<path d="m3 7.500 9-4.500 9 4.500v9L12 21l-9-4.500zM3 7.500l9 4.500 9-4.500M12 12v9"/>', 'sacola': '<path d="M5 8h14l1 13H4zM9 8V7a3 3 0 0 1 6 0v1"/>',
-}
-ic = lambda n: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % re.sub(r'(\.\d)00', r'\1', IC[n])
+# Ícones das demonstrações: Lucide (docs/lucide, ISC) em linha de 0,7px. `face` diz quais traços
+# fechados recebem cor; `extra` desenha uma face à parte quando o ícone não tem contorno fechado.
+APELIDO = {'loja': 'store', 'caixa': 'package', 'sacola': 'shopping-bag', 'lupa': 'search'}
+def _traços(n):
+    s = open(os.path.join(AQUI, 'lucide', n + '.svg'), encoding='utf8').read()
+    return re.findall(r'<(?:path|circle|rect|line|ellipse|polyline)\b[^>]*?/>', s)
+def ic(n, face=(), extra='', cls='lu'):
+    out = [extra] if extra else []
+    for k, e in enumerate(_traços(APELIDO.get(n, n))):
+        e = re.sub(r'\s+', ' ', e).replace(' />', '/>')
+        out.append(e.replace('<', '<', 1)[:-2] + (' class="f"/>' if k in face else '/>'))
+    return '<svg class="%s" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % (cls, ''.join(out))
+IC = {}
+# marcador de lista do texto: ícone de interface do site, então Carbon
+marca = '<span class="cv-ic" style="--i:var(--ic-checkmark)" aria-hidden="true"></span>'
 mais = '<span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span>'
 
 def linha(id, tit, txt, itens, arte, cls=''):
     return '''<div class="md-l %s">
       <div class="md-tx"><h3>%s</h3><p>%s</p><ul>%s</ul></div>
       <div class="md-arte md-%s" aria-hidden="true">%s</div>
-    </div>''' % (cls, tit, txt, ''.join('<li>%s%s</li>' % (ic('check'), i) for i in itens), id, arte)
+    </div>''' % (cls, tit, txt, ''.join('<li>%s%s</li>' % (marca, i) for i in itens), id, arte)
 
 def il(nome):
     s = open(os.path.join(D, '..', 'docs', 'ilustracoes', nome + '.svg'), encoding='utf8').read()

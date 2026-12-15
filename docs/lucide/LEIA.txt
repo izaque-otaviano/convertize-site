@@ -1,0 +1,2 @@
+Ícones do Lucide (https://lucide.dev), licença ISC.
+Usados nas demonstrações do site com linha de 0,7px (ver brand book, "Demonstrações, ícones e fundos").

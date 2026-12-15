@@ -31,7 +31,7 @@ NOS = [(86, 78, 'loja', 'Loja Centro', '4 peças'), (434, 78, 'loja', 'Loja Jard
 fio = lambda x, y: 'M%d %dC%d 190 %d 190 260 190' % (x, y, x, (x + 260) // 2)
 mapa = '<svg class="md-fios" viewBox="0 0 520 380" aria-hidden="true">%s%s</svg>%s<div class="md-ped"><small>Pedido online</small><b>Camisa de linho</b><span>Musgo · M</span></div>' % (
     ''.join('<path d="%s"/>' % fio(x, y) for x, y, *_ in NOS), ''.join('<circle r="4" style="offset-path:path(\'%s\')"/>' % fio(x, y) for x, y, *_ in NOS),
-    ''.join('<div class="md-no" style="left:%.2f%%;top:%.2f%%"><i>%s</i><b>%s</b><small>%s</small></div>' % (x / 5.2, y / 3.8, ic(i), n, q) for x, y, i, n, q in NOS))
+    ''.join('<div class="md-no" style="left:%.2f%%;top:%.2f%%"><i>%s</i><span><b>%s</b><small>%s</small></span></div>' % (x / 5.2, y / 3.8, ic(i), n, q) for x, y, i, n, q in NOS))
 
 LOOK = [(27, 44, 'Blazer de alfaiataria', 389), (60, 74, 'Camiseta listrada', 99), (33, 90, 'Calça jeans reta', 219)]
 rs = lambda v: 'R$ ' + str(v)

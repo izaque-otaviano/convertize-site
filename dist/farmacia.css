@@ -109,3 +109,12 @@
   .fa-lg{padding-top:40px}.fa-lg ul{grid-template-columns:repeat(2,minmax(0,1fr))}.fa-lg li{height:76px;padding:0 16px}.fa-lg img{max-width:120px;max-height:26px}
   :is(.md-busca,.md-receita,.md-uso,.md-manip){height:auto;padding:24px 14px}:is(.md-receita,.md-manip){grid-template-columns:1fr}.fa-pote{max-width:120px}.fa-mp{padding:18px 14px}.fa-et{font-size:10px}.fa-rx{max-width:130px}.fa-bx,.fa-uso{padding:18px 16px}.fa-uso ol{gap:7px 5px;padding:10px}
 }
+
+/* superfície 19 · gelo com veios; ícone ativo em laranja claro */
+.md{--fundo:linear-gradient(rgba(254,253,251,.1),rgba(254,253,251,.1)),url(assets/img/19-gelo-com-veios.webp) 50% 50%/cover}
+.fa-rc li{grid-template-columns:26px 1fr}.fa-rc li i{width:26px;height:26px}.fa-rc li svg{width:16px;height:16px}.fa-rc li.on i{background:#fde3d8;color:var(--logo-orange);box-shadow:none}
+.fa-msg i{width:30px;height:30px;background:#fde3d8;color:var(--logo-orange)}.fa-msg svg{width:16px;height:16px}
+.fa-av.on>i{background:#fde3d8;color:var(--logo-orange)}.fa-av svg{width:21px;height:21px}
+.fa-ps li.on{background:#fde3d8;color:#b2421a}
+.fa-ok i{background:#fde3d8;color:var(--logo-orange)}.fa-ok svg{width:20px;height:20px}
+.fa-q svg{width:19px;height:19px}.fa-top svg{width:15px;height:15px}.fa-hd svg{width:18px;height:18px;color:var(--ink)}

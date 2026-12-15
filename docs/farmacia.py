@@ -11,12 +11,7 @@ CAIXA = cartela()
 
 # ---------- abertura: uma compra com PBM, no celular na mão, com avisos dos dois lados ----------
 PASSOS = ['CPF', 'Consulta', 'Desconto', 'Compra']
-SVG = lambda d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % d
-I_ID = SVG('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.7-1.6 1.9-2.3 3.2-2.3s2.5.7 3.2 2.3M14.5 10h4M14.5 13.5h3"/>')
-I_PIL = SVG('<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7Z"/><path d="m7 10 7 7"/>')
-I_USR = SVG('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5M17.5 4.5v4M15.5 6.5h4"/>')
-I_TAG = SVG('<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0Z"/><circle cx="8" cy="8" r="1.4"/>')
-I_BAG = SVG('<path d="M5 8h14l1 13H4zM9 8V7a3 3 0 0 1 6 0v1"/><path d="m9.5 14.5 1.8 1.8 3.4-3.6"/>')
+I_ID, I_PIL, I_USR, I_TAG, I_BAG = ic('id-card'), ic('pill'), ic('user-plus'), ic('tag'), ic('shopping-bag')
 I_LOJA = ic('loja')
 MINI = '<p class="fa-mini">' + ''.join('<img src="assets/pbm/%s.png" alt="">' % n for n in ('interplayers', 'epharma', 'funcional', 'dermaclub')) + '</p>'
 # (lado, passo em que acende, ícone, título, texto, extra)
@@ -29,7 +24,7 @@ AVISOS = [('e', 1, I_ID, 'CPF informado', 'O cliente se identifica no produto', 
 avisos = ''.join('<div class="fa-av fa-%s%d" data-p="%d"><i>%s</i><span><b>%s</b><small>%s</small></span>%s</div>' % (l, k, p, i, t, s, x) for k, (l, p, i, t, s, x) in enumerate(AVISOS))
 tela = '''<div class="fa-tl"><div class="fa-ui">
   <div class="fa-top"><b>9:41</b><i></i><span>%s</span></div>
-  <div class="fa-hd"><span>‹</span><b>Sua Farmácia</b><span>%s</span></div>
+  <div class="fa-hd"><span>%s</span><b>Sua Farmácia</b><span>%s</span></div>
   <div class="fa-pr">%s<small>Genérico · 30 comprimidos</small><b>Losartana potássica 50 mg</b></div>
   <div class="fa-op on"><p class="fa-ot"><i></i>Desconto de laboratório</p>
     <p class="fa-pc"><s>R$ 38,90</s><strong><span>R$ 38,90</span><span>R$ 23,34</span></strong><em>−R$ 15,56</em></p>
@@ -39,7 +34,7 @@ tela = '''<div class="fa-tl"><div class="fa-ui">
   <div class="fa-op"><p class="fa-ot"><i></i>Oferta da loja</p><p class="fa-pc"><strong><span>R$ 38,90</span></strong></p></div>
   <div class="fa-ok"><i>%s</i><b>Pedido confirmado</b><small>Pix · R$ 23,34 · você economizou R$ 15,56</small></div>
   <i class="fa-dedo"></i>
-</div></div>''' % (SVG('<path d="M2 20h2M7 20v-4M12 20v-8M17 20V8M22 20V4"/>'), SVG('<path d="M5 8h14l1 13H4zM9 8V7a3 3 0 0 1 6 0v1"/>'), CAIXA, ic('check'))
+</div></div>''' % (ic('signal'), ic('chevron-left'), ic('shopping-bag'), CAIXA, ic('check'))
 palco = '''<div class="fa-palco" aria-hidden="true" data-sem-pausa><div class="fa-in">
   %s
   <div class="fa-mao"><img src="assets/celular-mao.webp" alt="" width="930" height="1260">%s</div>
@@ -49,7 +44,7 @@ LOGOS = [('interplayers', 'Interplayers'), ('epharma', 'ePharma'), ('funcional',
 logos = ''.join('<li><img src="assets/pbm/%s.png" alt="%s" loading="lazy"></li>' % x for x in LOGOS)
 
 # ---------- recursos ----------
-busca = '<div class="fa-bx"><div class="fa-q">%s<span></span><u></u></div><ul>%s</ul><p></p></div>' % (ic('lupa') if 'lupa' in IC else '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>', ('<li><i>%s</i><span></span><small></small></li>' % CAIXA) * 3)
+busca = '<div class="fa-bx"><div class="fa-q">%s<span></span><u></u></div><ul>%s</ul><p></p></div>' % (ic('search'), ('<li><i>%s</i><span></span><small></small></li>' % CAIXA) * 3)
 RECEITA = '''<svg class="rp fa-rx" viewBox="0 0 160 200" aria-hidden="true"><path class="t" d="M22 10h116v180H22Z"/><path class="l" d="M36 30h40M36 40h28M106 26h18v18h-18ZM40 70l8 16m-8 0 8-16M40 70h7a5 5 0 0 1 0 10h-7"/>
 <path class="l" d="M62 76h62M62 88h50M36 104h88M36 116h70M36 128h80"/><path class="l" d="M36 166c8-10 14 6 22-4s12 8 20-2"/><path class="l" d="M92 172h34"/>
 <g class="selo"><circle class="o" cx="112" cy="154" r="17"/><path class="l" d="m104 154 6 6 11-12"/></g></svg>'''
