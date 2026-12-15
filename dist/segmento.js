@@ -44,6 +44,34 @@
       if (t === 'add') { const T = JSON.parse(el.dataset.tot); n = R.length; f = () => { R.forEach((e, k) => e.classList.toggle('in', k < n)); el.querySelector('[data-v]').textContent = T[n]; el.classList.toggle('ok', n === R.length); }; f(); P.push(() => { n = n >= R.length ? 1 : n + 1; f(); }); }
     });
     let q = 0;
-    if (P.length && !parado) S.ciclo(dd, 1400, () => { P[q](); q = (q + 1) % P.length; return 1300; });
+    const U = [...dd.querySelectorAll('[data-ui]')], palco = dd.closest('.fx-palco');
+    if (P.length && !parado) S.ciclo(dd, 1400, () => {
+      if (palco) { U.forEach((u, k) => { if (P[k] && u.closest('.bt-q.on')) P[k](); }); return 1500; } // no palco, só a tela à mostra se mexe
+      P[q](); q = (q + 1) % P.length; return 1300; });
+  });
+})();
+
+/* Composições dos cartões de recursos (.fx): lista com palco e trilho horizontal. */
+(() => {
+  const S = window.Seg;
+  document.querySelectorAll('.fx-palco .dd').forEach((dd) => {
+    const Q = [...dd.querySelectorAll('.bt-q')]; let n = 0, mexeu = false;
+    const vai = (k) => { n = k; Q.forEach((q, i) => { q.classList.toggle('on', i === k); q.querySelector('h3').setAttribute('aria-pressed', i === k); }); };
+    Q.forEach((q, i) => { const h = q.querySelector('h3'); h.tabIndex = 0; h.setAttribute('role', 'button');
+      h.addEventListener('click', () => { mexeu = true; vai(i); });
+      h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mexeu = true; vai(i); } }); });
+    vai(0);
+    if (S) S.ciclo(dd, 6000, () => { if (!mexeu) vai((n + 1) % Q.length); return 6000; }); // para de trocar sozinho depois da primeira escolha
+  });
+  document.querySelectorAll('.fx-trilho').forEach((sec) => {
+    const dd = sec.querySelector('.dd'), head = sec.querySelector('.cv-head'); if (!dd || !head) return;
+    const nav = document.createElement('div'); nav.className = 'fx-nav';
+    nav.innerHTML = '<button type="button" aria-label="Recursos anteriores"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Próximos recursos"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>';
+    head.append(nav); const [a, b] = nav.children;
+    const passo = () => (dd.querySelector('.bt-q').offsetWidth + 12);
+    const estado = () => { a.disabled = dd.scrollLeft < 8; b.disabled = dd.scrollLeft + dd.clientWidth > dd.scrollWidth - 8; };
+    a.addEventListener('click', () => dd.scrollBy({ left: -passo(), behavior: 'smooth' }));
+    b.addEventListener('click', () => dd.scrollBy({ left: passo(), behavior: 'smooth' }));
+    dd.addEventListener('scroll', estado, { passive: true }); estado();
   });
 })();

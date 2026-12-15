@@ -173,7 +173,7 @@ corpo = '''<main id="conteudo" class="md">
     %(fases)s
   </section>
 
-  <section class="cv-sheet cv-section dk t-farmacia" aria-labelledby="t-cap">
+  <section class="cv-sheet cv-section dk fx fx-onda t-farmacia" aria-labelledby="t-cap">
     <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia <span>de uma rede de farmácias.</span></h2></div>
     %(cap)s
   </section>

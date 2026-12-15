@@ -55,7 +55,7 @@ corpo = """<main id="conteudo" class="md">
     <div><p>Cada cliente tem um preço, um prazo e um limite. Hoje essas regras vivem na cabeça do representante, na planilha e no telefone, e o pedido demora a sair.</p><p>Na loja, a regra já vem aplicada. O cliente compra sozinho a qualquer hora, e o representante cuida de vender mais.</p></div>
   </section>
 
-  <section class="cv-sheet cv-section dk t-dist" id="recursos" aria-labelledby="t-cap">
+  <section class="cv-sheet cv-section dk fx fx-palco t-dist" id="recursos" aria-labelledby="t-cap">
     <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia <span>de uma distribuidora.</span></h2></div>
     @@CAP@@
   </section>

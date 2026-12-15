@@ -7,6 +7,9 @@ from casca import *
 LOGOS = [('logo-farma', 'Farma Ponte'), ('logo-drogalider', 'Droga Lider'), ('logo-casa', 'Casa Affonso'), ('logo-morifarma', 'Morifarma'), ('logo-mix', 'Mix Lar'), ('logo-novaera', 'Nova Era Cosméticos'), ('logo-pet', 'Petcamp'), ('logo-newnutrition', 'New Nutrition'), ('logo-edmil', 'Edmil'), ('logo-oboto', 'O Boto')]
 logos = '<section class="cv-sheet nc-lg" aria-label="Clientes"><p>Lojas que vendem com a Convertize</p><ul>%s</ul></section>' % ''.join('<li><img src="assets/%s.svg" alt="%s" loading="lazy"></li>' % x for x in LOGOS)
 
+# composição dos cartões de recursos em cada página (estilos em dist/segmento.css, bloco .fx)
+FX = {'loja': 'fx fx-bento b', 'personalizacao': 'fx fx-trilho', 'busca': 'fx fx-bento a', 'b2c': 'fx fx-onda', 'b2b': 'fx fx-trilho', 'whatsapp': 'fx fx-palco', 'pedidos': 'fx fx-bento b', 'marketplace': 'fx fx-palco'}
+
 def pagina(p):
     fluxo = ''.join('<li><i>%s</i><span><b>%s</b><small>%s</small></span></li>' % (ic(i), t, d) for i, t, d in p['fluxo'])
     como = '' if p.get('telas') else ''.join('<div><i>%s</i><h3>%s</h3><p>%s</p><ul>%s</ul></div>' % (ic(i), t, d, ''.join('<li>%s</li>' % x for x in tg)) for i, t, d, tg in p['como'])
@@ -22,7 +25,7 @@ def pagina(p):
   <section class="cv-sheet cv-section dk %s" id="como" aria-labelledby="t-como">
     <div class="cv-head left"><h2 class="cv-h2" id="t-como">%s</h2></div>
     %s
-  </section>''' % (p.get('tema', ''), p['cap_t'], quadros(p['telas'], p['eyebrow'], auto=True))
+  </section>''' % (FX.get(p['nome'], 'fx fx-bento a') + ' ' + p.get('tema', ''), p['cap_t'], quadros(p['telas'], p['eyebrow'], auto=True))
         fim_rec = ''
     else:
         meio = '''

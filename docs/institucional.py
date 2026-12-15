@@ -200,7 +200,7 @@ app = '''<main id="conteudo" class="md in">
     <p class="in-fonte">Números divulgados pela <a href="https://www.ecommerceapp.com.br/" rel="noopener">E-Commerce App</a>, parceira da Convertize no aplicativo.</p>
   </section>
 
-  <section class="cv-sheet cv-section dk t-farmacia" id="recursos" aria-labelledby="t-cap">
+  <section class="cv-sheet cv-section dk fx fx-palco t-dist" id="recursos" aria-labelledby="t-cap">
     <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Recursos que trazem o cliente de volta, <span>no celular dele.</span></h2></div>
     %(q)s
   </section>
