@@ -37,12 +37,37 @@ entrega = '''<div class="pe-en"><div class="pe-cep">%s<span>CEP</span><b></b><u>
 FASES = [('Fundação', 'A loja no ar com o pé direito', 'Varejo e atacado na mesma plataforma, catálogo organizado por espécie, porte e idade, promoções e gestão de pedidos.', 'etapa-2-criar'),
          ('Expansão', 'Lojas e online como um só', 'Entrega pela loja mais perto, retirada no balcão, venda assistida e as assinaturas rodando no automático.', 'omni'),
          ('Inteligência', 'Dados para vender mais', 'Recomendação pelo histórico do pet, campanhas na sua própria mídia e lembretes na hora da recompra.', 'b2c')]
-CAP = [('renew', 'Recompra em dois cliques', 'Quem já comprou repete o pedido na hora, sem procurar de novo no catálogo.'),
-       ('document', 'Remédio com receita', 'Envio e validação da receita veterinária para os produtos que exigem prescrição.'),
-       ('table', 'Peso, sabor e tamanho', 'Ração em vários pesos e sabores como variações do mesmo produto, com preço e estoque de cada uma.'),
-       ('enterprise', 'Varejo e atacado', 'Loja para o tutor e para o revendedor, com tabela de preço e pedido mínimo do atacado.'),
-       ('mobile', 'Aplicativo próprio', 'Mesmo catálogo e checkout do site, com aviso na hora de repor a ração.'),
-       ('chat', 'Loja WhatsApp', 'O tutor compra pela conversa e acompanha a entrega por lá.')]
+# ---------- quadros do dia a dia (padrão telas-demo: seis cartões iguais, tela no palco) ----------
+I_CX, I_CK = ic('package'), ic('check')
+_ps = [('3 kg', '64,90', '21,63', 18), ('10,1 kg', '169,90', '16,82', 7), ('15 kg', '219,90', '14,66', 12)]
+q_var = """<div class="pq-fone"><div class="bt-ui pq-pdp"><p class="pq-sb"><b>9:41</b><i></i><span></span></p><div class="pq-ph">%s</div>
+ <small>Ração adulto raças médias</small><b class="pq-pr">R$ <u>219,90</u></b><small class="pq-kg">R$ <u>14,66</u> por kg</small>
+ <p class="pq-lb">Sabor</p><ul class="pq-ch"><li class="on">Frango</li><li>Carne</li><li>Cordeiro</li></ul>
+ <p class="pq-lb">Peso</p><ul class="pq-ch pq-ps">%s</ul><p class="pq-es"><i></i><span></span></p></div></div>""" % (
+    SACO.replace('pe-dentro', 'pe-dentro2'), ''.join('<li data-p="%s" data-k="%s" data-q="%d">%s</li>' % (p, k, q, n) for n, p, k, q in _ps))
+q_avi = """<div class="bt-ui pq pq-avi"><p class="pq-it"><i>%s</i><span><b>Areia higiênica 4 kg</b><small>Sem perfume</small></span><em>Esgotado</em></p>
+ <p class="pq-cam">Seu e-mail</p><em class="pq-bt">Avise-me quando voltar</em>
+ <p class="pq-av"><i></i><span><b>A areia higiênica voltou</b><small>Aviso enviado para ana@email.com</small></span></p></div>""" % I_CX
+_kt = [('Ração 15 kg', '219,90'), ('Antipulgas', '89,90'), ('Petisco dental', '24,90')]
+q_kit = """<div class="bt-ui pq pq-kit"><p class="pq-h"><b>Compre junto</b><small>Quem leva a ração também leva</small></p><ul>%s</ul>
+ <p class="pq-tt"><span>Levando os 3</span><s>R$ 334,70</s><b>R$ 309,90</b></p><p class="pq-ec"><i>%s</i>Economia de R$ 24,80 no kit</p></div>""" % (
+    ''.join('<li><u>%s</u><i>%s</i><span><b>%s</b></span><strong>R$ %s</strong></li>' % (I_CK, I_CX, n, v) for n, v in _kt), ic('tag'))
+_jn = [('Hoje', '14h–18h', 'R$ 9,90', 3), ('Hoje', '18h–21h', 'R$ 12,90', 5), ('Amanhã', '8h–12h', 'R$ 7,90', 8)]
+q_ent = """<div class="bt-ui pq pq-ent"><p class="pq-h"><b>Entrega agendada</b><small>Sai da Loja Jardim · 1,8 km</small></p><ul>%s</ul>
+ <p class="pq-ok"><i>%s</i><span></span></p></div>""" % (''.join('<li data-t="%s, entre %s"><span><b>%s</b><small>%s</small></span><strong>%s</strong><em data-v="%d">%d vagas</em></li>' % (d.lower(), h.replace('–', ' e '), d, h, v, n, n) for d, h, v, n in _jn), I_CK)
+q_ata = """<div class="bt-ui pq pq-ata"><p class="pq-sg"><span class="on">Tutor</span><span>Revendedor</span></p>
+ <p class="pq-it"><i>%s</i><span><b>Ração adulto 15 kg</b><small class="pq-un">1 unidade</small></span></p>
+ <p class="pq-tt"><span class="pq-tb">Preço de varejo</span><b>R$ 219,90</b></p>
+ <ul class="pq-rg"><li><span>Pedido mínimo</span><b>R$ 800,00</b></li><li><span>Vendido em múltiplos de</span><b>4 sacos</b></li></ul></div>""" % I_CX
+q_rx = """<div class="bt-ui pq pq-rx"><p class="pq-it"><i>%s</i><span><b>Anti-inflamatório veterinário</b><small>10 comprimidos</small></span><em>Exige receita</em></p>
+ <div class="pq-up"><i>%s</i><p class="a"><b>Anexar receita veterinária</b><small>Foto ou PDF, até 4 MB</small></p><p class="b"><b>receita_thor.pdf</b><u><u></u></u></p><em>%s</em></div>
+ <p class="pq-pd"><small>Painel · Pedido #66240</small><b>Receita anexada ao pedido</b><span>A equipe confere antes de separar</span></p></div>""" % (ic('pill'), ic('upload', padrao=False), I_CK)
+QUADROS = [('var', 'Peso e sabor na mesma ficha', 'Cada variação tem o seu preço e o seu estoque.', q_var, ''),
+           ('kit', 'Compre junto', 'A ração puxa o antipulgas e o petisco, com preço de kit.', q_kit, 'cor'),
+           ('ent', 'Entrega agendada', 'O tutor escolhe a janela, e cada janela tem limite de pedidos.', q_ent, ''),
+           ('avi', 'Avise-me', 'O tutor deixa o contato e é avisado quando o produto volta.', q_avi, ''),
+           ('ata', 'Varejo e atacado', 'Tutor e revendedor na mesma loja, cada um com o seu preço.', q_ata, ''),
+           ('rx', 'Remédio com receita', 'A receita veterinária chega anexada ao pedido.', q_rx, '')]
 FAQ = [('Como funciona a assinatura de ração?', 'O tutor escolhe o produto e a frequência, ganha o desconto de assinante e recebe a reposição no automático, com cobrança recorrente. Ele pode mudar a frequência ou pausar quando quiser.'),
        ('O pedido sai da loja mais perto do cliente?', 'Sim. A plataforma identifica o endereço e direciona o pedido para a unidade ou o centro de distribuição mais próximo, o que permite entrega no mesmo dia.'),
        ('O cliente pode comprar online e retirar na loja?', 'Pode. O estoque das lojas e do site fica sincronizado, e o cliente busca no balcão quando o pedido estiver separado.'),
@@ -58,6 +83,8 @@ corpo = '''<main id="conteudo" class="md">
     <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#recursos">Ver os recursos</a></div>
     <div class="pe-palco" aria-hidden="true"><ol>%(pets)s</ol>%(vitrine)s</div>
   </section>
+
+  <figure class="cv-sheet md-gente"><img src="assets/pet-editorial.webp" srcset="assets/pet-editorial-m.webp 1100w, assets/pet-editorial.webp 2400w" sizes="(min-width:1240px) 1200px, 100vw" alt="Mulher segurando um cachorro branco no colo, ao pôr do sol" width="2400" height="1600" loading="lazy"></figure>
 
   <section class="cv-sheet md-diz">
     <h2 class="cv-h2">Ração acaba, remédio tem hora.</h2>
@@ -76,8 +103,8 @@ corpo = '''<main id="conteudo" class="md">
     %(fases)s
   </section>
 
-  <section class="cv-sheet cv-section" aria-labelledby="t-cap">
-    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia de um petshop</h2></div>
+  <section class="cv-sheet cv-section dk" aria-labelledby="t-cap">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia <span>de um petshop.</span></h2></div>
     %(cap)s
   </section>
 
@@ -92,7 +119,7 @@ corpo = '''<main id="conteudo" class="md">
     l1=linha('ass', 'A ração chega antes de acabar', 'O tutor escolhe a frequência uma vez e ganha o desconto de assinante. A reposição sai sozinha, com cobrança automática, e a sua receita fica previsível.', ['Ração, remédio e petisco por assinatura', 'Desconto fixo para assinantes'], ass),
     l2=linha('filtro', 'A vitrine certa para cada pet', 'Espécie, porte, idade e necessidade viram filtros simples. Do filhote ao sênior, do castrado ao alérgico, o tutor chega ao produto certo em poucos toques.', ['Filtros por espécie, porte e idade', 'Busca por marca e necessidade'], busca, 'inv'),
     l3=linha('entrega', 'Da loja mais perto, no mesmo dia', 'A plataforma identifica o endereço do tutor e manda o pedido para a unidade mais próxima com estoque. Ele recebe no mesmo dia ou passa para buscar.', ['Entrega pela loja mais próxima', 'Retirada na loja com estoque sincronizado'], entrega),
-    fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ))
+    fases=fases(FASES), cap=quadros(QUADROS, 'Recursos para petshop'), faq=perguntas(FAQ))
 
 monta('pet', 'E-commerce para petshop: assinatura, entrega pela loja e retirada | Convertize',
       'Plataforma de e-commerce para petshops e agropets: assinatura de ração e remédio, vitrine por espécie e porte, entrega pela loja mais perto, retirada no balcão e varejo com atacado.',

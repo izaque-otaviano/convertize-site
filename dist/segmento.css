@@ -77,3 +77,8 @@
 .dk .bt-q h3{color:#a09c95}.dk .bt-q h3 b{color:#fefdfb}
 .dk .bt-ui{box-shadow:0 14px 34px rgba(0,0,0,.32)}
 .dk+.cv-section{border-top:0}
+
+/* foto grande de gente logo depois da abertura */
+.md-gente{margin-block:clamp(20px,3vw,40px) 0;padding:0 16px;border:0}
+.md-gente img{display:block;width:100%;height:clamp(360px,60vw,720px);object-fit:cover;object-position:var(--foco,50% 50%);border-radius:16px}
+@media(min-width:992px){.md-gente{padding:0}}

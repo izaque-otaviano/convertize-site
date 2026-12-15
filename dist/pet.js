@@ -33,4 +33,28 @@
     if (e === 0 && c < CEP.length) { cep.textContent = CEP.slice(0, ++c); return 90; }
     e = (e + 1) % 4; if (e === 0) { c = 0; cep.textContent = ''; } est(); return [900, 1500, 1500, 3600][e];
   }); }
+
+  /* dia a dia: um cartão se mexe por vez, em sequência */
+  const dd = document.querySelector('.dd');
+  if (dd) {
+    const ps = [...dd.querySelectorAll('.pq-ps li')], pdp = dd.querySelector('.pq-pdp'); let pi = 2;
+    const peso = () => { const e = ps[pi]; so(ps, pi); pdp.querySelector('.pq-pr u').textContent = e.dataset.p; pdp.querySelector('.pq-kg u').textContent = e.dataset.k; pdp.querySelector('.pq-es span').textContent = e.dataset.q + ' em estoque'; pdp.querySelector('.pq-ph svg').style.transform = 'scale(' + [.62, .84, 1][pi] + ')'; };
+    const kit = dd.querySelector('.pq-kit'), ki = [...kit.querySelectorAll('li')], kv = [219.9, 89.9, 24.9]; let kn = 3;
+    const junto = () => { ki.forEach((e, k) => e.classList.toggle('on', k < kn)); const tudo = kn === 3; kit.classList.toggle('tudo', tudo); kit.querySelector('.pq-tt span').textContent = tudo ? 'Levando os 3' : kn === 1 ? '1 produto' : kn + ' produtos';
+      kit.querySelector('.pq-tt b').textContent = 'R$ ' + (tudo ? 309.9 : kv.slice(0, kn).reduce((a, b) => a + b, 0)).toFixed(2).replace('.', ','); };
+    const jn = [...dd.querySelectorAll('.pq-ent li')], ok = dd.querySelector('.pq-ok span'); let ji = 0;
+    const ent = (conta) => { so(jn, ji); const em = jn[ji].querySelector('em'); if (conta) { let v = +em.dataset.v; v = v > 1 ? v - 1 : 6; em.dataset.v = v; em.textContent = v + (v === 1 ? ' vaga' : ' vagas'); } ok.textContent = 'Chega ' + jn[ji].dataset.t; };
+    const av = dd.querySelector('.pq-avi'); let as = 2;
+    const avi = () => { av.classList.toggle('s1', as === 1); av.classList.toggle('s2', as === 2); av.querySelector('.pq-cam').textContent = as ? 'ana@email.com' : 'Seu e-mail'; av.querySelector('.pq-bt').textContent = ['Avise-me quando voltar', 'Aviso cadastrado', 'Comprar agora'][as]; av.querySelector('.pq-it>em').textContent = as === 2 ? 'Disponível' : 'Esgotado'; };
+    const at = dd.querySelector('.pq-ata'), sg = [...at.querySelectorAll('.pq-sg span')]; let rev = 0;
+    const ata = () => { so(sg, rev); at.classList.toggle('rev', !!rev); at.querySelector('.pq-un').textContent = rev ? 'Caixa com 4 sacos' : '1 unidade'; at.querySelector('.pq-tb').textContent = rev ? 'Tabela do revendedor' : 'Preço de varejo'; at.querySelector('.pq-tt b').textContent = rev ? 'R$ 174,90' : 'R$ 219,90'; };
+    const rx = dd.querySelector('.pq-rx'); let rs = 3;
+    const rxp = () => { for (let k = 1; k < 4; k++) rx.classList.toggle('s' + k, k === rs); };
+    const depois = (ms, n) => setTimeout(() => { rs = n; rxp(); }, ms);
+    peso(); junto(); ent(false); avi(); ata(); rxp();
+    const PASSOS = [() => { pi = (pi + 1) % ps.length; peso(); }, () => { kn = kn >= 3 ? 1 : kn + 1; junto(); }, () => { ji = (ji + 1) % jn.length; ent(true); },
+      () => { as = (as + 1) % 3; avi(); }, () => { rev = 1 - rev; ata(); }, () => { rs = 0; rxp(); depois(400, 1); depois(1600, 2); depois(2500, 3); }];
+    let pq = 0;
+    if (!reduz) ciclo(dd, 1400, () => { PASSOS[pq](); pq = (pq + 1) % PASSOS.length; return 1300; });
+  }
 })();
