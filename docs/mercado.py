@@ -38,12 +38,33 @@ lista = '''<div class="me-ls"><p class="me-lh"><b>Compra da semana</b><small>32 
 FASES = [('Fundação', 'O mercado no ar do jeito certo', 'Busca que entende como o cliente pede, gestão de pedidos e integração com o ERP. A base para crescer sem retrabalho.', 'etapa-2-criar'),
          ('Expansão', 'Lojas e online na mesma operação', 'Entrega e retirada integradas, estoque unificado, envio a partir da loja e a recompra rodando no automático.', 'omni'),
          ('Crescimento', 'Dados para vender mais', 'Recomendação pelo histórico, fidelidade e campanhas na sua própria mídia para aumentar a frequência de quem já compra.', 'b2c')]
-CAP = [('search', 'Busca que entende o cliente', 'Reconhece marca, medida, sinônimo e erro de digitação e leva direto ao produto certo.'),
-       ('barcode', 'Validade e lote', 'Controle de prazo e lote por unidade, para não vender item vencido ou indisponível.'),
-       ('inventory-management', 'Estoque unificado', 'Lojas e e-commerce enxergam o mesmo saldo, com menos ruptura e menos venda perdida.'),
-       ('mobile', 'Aplicativo próprio', 'Mesmo catálogo, estoque e checkout do site, com aviso na hora da recompra.'),
-       ('chat', 'Loja WhatsApp', 'O cliente faz a compra pela conversa e acompanha o pedido por lá.'),
-       ('phone', 'Televendas', 'A equipe monta o pedido por telefone ou mensagem, no mesmo estoque e no mesmo checkout.')]
+# ---------- quadros do dia a dia (padrão telas-demo) ----------
+I_CK = ic('check')
+q_un = """<div class="mq-fone"><div class="bt-ui mq-pdp"><p class="mq-sb"><b>9:41</b><i></i><span></span></p><div class="mq-ph">%s</div>
+ <small>Hortifrúti</small><b class="mq-nm">Laranja pera</b><p class="mq-sg"><span class="on">Por quilo</span><span>Por unidade</span></p>
+ <p class="mq-st"><i>−</i><b></b><i>+</i></p><p class="mq-pr"><small></small><b></b></p><em class="mq-bt">Adicionar à sacola</em></div></div>""" % item('laranja')
+_kt = [('leite', 'Leite 1 L', '5,49'), ('pao', 'Croissant', '9,90'), ('cafe', 'Café 500 g', '18,90')]
+q_kit = """<div class="bt-ui mq mq-kit"><p class="mq-h"><b>Kit café da manhã</b><small>Leve os 3 e pague R$ 29,90</small></p><ul>%s</ul>
+ <p class="mq-pg"><u><u></u></u><span></span></p><p class="mq-tt"><span>Total</span><s>R$ 34,29</s><b></b></p></div>""" % ''.join('<li><i>%s</i><b>%s</b><small>R$ %s</small><u>%s</u></li>' % (item(e), n, v, I_CK) for e, n, v in _kt)
+q_l3 = """<div class="bt-ui mq mq-l3"><p class="mq-h"><b>Sua sacola</b><small></small></p><p class="mq-sl">%s<span>Leve 3, pague 2 no leite integral</span></p>
+ <ul>%s</ul><p class="mq-tt"><span>Total</span><s>R$ 16,47</s><b></b></p></div>""" % (ic('tag'), ''.join('<li><i>%s</i><span><b>Leite integral 1 L</b><small>Leve 3, pague 2</small></span><strong>R$ 5,49</strong></li>' % item('leite') for _ in range(3)))
+_es = [('Loja Centro', 42, 80), ('Loja Jardins', 17, 80), ('Loja Vila Nova', 63, 80), ('Centro de distribuição', 420, 600)]
+q_est = """<div class="mq-est"><div class="mq-log"><i>%s</i><span><small>ERP via API · agora</small><b>Loja Centro 42 → 41</b></span></div>
+ <div class="bt-ui mq"><p class="mq-h"><b>Arroz tipo 1 · 5 kg</b><small>Saldo por unidade</small></p><ul>%s</ul></div></div>""" % (
+    ic('refresh-cw', padrao=False), ''.join('<li data-m="%d"><span>%s</span><u><u style="width:%d%%"></u></u><b>%d</b></li>' % (m, n, q * 100 // m, q) for n, q, m in _es))
+_tm = [('Carrinho montado', 'O atendente escolhe os itens com a cliente'), ('Link enviado no WhatsApp', 'O link leva direto ao pagamento'), ('Pagamento aprovado', 'Pix · pedido #66260 na fila de separação')]
+q_tv = """<div class="bt-ui mq mq-tv"><p class="mq-h"><b>Carrinho da Dona Vera</b><small>Montado pela loja · 12 itens</small></p>
+ <ul><li><i>%s</i><span><b>Arroz tipo 1 · 5 kg</b></span><strong>R$ 27,90</strong></li><li><i>%s</i><span><b>Café 500 g</b></span><strong>R$ 18,90</strong></li><li><span><b>+ 10 itens</b></span><strong>R$ 142,10</strong></li></ul>
+ <p class="mq-tt"><span>Total</span><b>R$ 188,90</b></p><div class="mq-ms">%s</div></div>""" % (item('arroz'), item('cafe'), ''.join('<p><i>%s</i><span><b>%s</b><small>%s</small></span></p>' % (I_CK, a_, b_) for a_, b_ in _tm))
+_cb = [('Pedido #66260', 'R$ 188,90 · entregue', '5,67'), ('Pedido #66231', 'R$ 96,40 · entregue', '2,89'), ('Pedido #66198', 'R$ 214,00 · entregue', '6,42')]
+q_cb = """<div class="mq-cb"><div class="mq-vale"><small>Saldo em vale</small><b>R$ <span>0,00</span></b><p>%s<span>Vera · Sua Loja</span></p></div>
+ <ul class="bt-ui">%s</ul></div>""" % (ic('wallet'), ''.join('<li data-v="%s"><span><b>%s</b><small>%s</small></span><em>+R$ %s</em></li>' % (v, a_, b_, v) for a_, b_, v in _cb))
+QUADROS = [('un', 'Por quilo ou por unidade', 'Cada produto é vendido na medida certa, com o preço calculado na hora.', q_un, ''),
+           ('kit', 'Kits e Compre junto', 'Produtos que saem juntos são vendidos com preço de kit.', q_kit, 'cor'),
+           ('l3', 'Leve 3, pague 2', 'As promoções do encarte entram sozinhas na sacola.', q_l3, ''),
+           ('est', 'Estoque por loja', 'O saldo de cada unidade é atualizado pelo seu ERP via API.', q_est, ''),
+           ('tv', 'Televendas', 'A equipe monta o carrinho e envia o link de pagamento.', q_tv, ''),
+           ('cb', 'Cashback', 'Um percentual de cada compra volta como vale para a próxima.', q_cb, '')]
 FAQ = [('A busca entende marca e medida?', 'Sim. A busca reconhece nome de marca, medida, sinônimos e erros de digitação comuns e leva o cliente ao produto certo.'),
        ('O que acontece quando um item está em falta?', 'A loja define as regras de substituição. Na separação, o item em falta pode ser trocado por uma sugestão, e o cliente aprova a troca antes de o pedido sair.'),
        ('Como funciona a retirada na loja?', 'O cliente compra pelo site ou pelo aplicativo e retira no mercado mais perto. Cada loja tem o próprio saldo, então só é oferecida a retirada do que a unidade tem.'),
@@ -59,6 +80,8 @@ corpo = '''<main id="conteudo" class="md">
     <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#recursos">Ver os recursos</a></div>
     <div class="me-palco" aria-hidden="true"><ol>%(cesta)s</ol><div class="me-cesta">%(fundo)s%(frente)s</div><p><b></b><span></span><span></span></p></div>
   </section>
+
+  <figure class="cv-sheet md-gente" style="--foco:50%% 25%%"><img src="assets/mercado-editorial.webp" srcset="assets/mercado-editorial-m.webp 1100w, assets/mercado-editorial.webp 2240w" sizes="(min-width:1240px) 1200px, 100vw" alt="Duas mulheres escolhendo produtos no corredor de um supermercado" width="2240" height="1866" loading="lazy"></figure>
 
   <section class="cv-sheet md-diz">
     <h2 class="cv-h2">Mercado se compra toda semana.</h2>
@@ -77,8 +100,8 @@ corpo = '''<main id="conteudo" class="md">
     %(fases)s
   </section>
 
-  <section class="cv-sheet cv-section" aria-labelledby="t-cap">
-    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia de um mercado</h2></div>
+  <section class="cv-sheet cv-section dk t-mercado" aria-labelledby="t-cap">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia <span>de um mercado.</span></h2></div>
     %(cap)s
   </section>
 
@@ -93,7 +116,7 @@ corpo = '''<main id="conteudo" class="md">
     l1=linha('subs', 'Faltou na gôndola? A troca é combinada', 'A loja define as regras de substituição. Na separação, o item em falta recebe uma sugestão, o cliente aprova e o total é recalculado antes de o pedido sair.', ['Regras de substituição por produto', 'Aprovação do cliente antes do envio'], subs),
     l2=linha('janela', 'Na casa do cliente ou no balcão da loja', 'O pedido sai da unidade mais perto, com o estoque dela. O cliente escolhe a janela de entrega ou passa para retirar quando estiver pronto.', ['Janelas de entrega com vagas por horário', 'Retirada na loja mais perto'], janela, 'inv'),
     l3=linha('lista', 'A lista de sempre, em um toque', 'Quem compra as mesmas coisas toda semana não precisa montar o carrinho de novo. A última compra volta inteira para a sacola, pronta para ajustar.', ['Repetir pedido com um toque', 'Recompra automática na frequência escolhida'], lista),
-    fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ))
+    fases=fases(FASES), cap=quadros(QUADROS, 'Recursos para mercado'), faq=perguntas(FAQ))
 
 monta('mercado', 'E-commerce para supermercados: recompra, substituição e retirada | Convertize',
       'Plataforma de e-commerce para supermercados e lojas de conveniência. Lista de sempre, substituição de item em falta, entrega por janela e retirada na loja, com implantação completa.',

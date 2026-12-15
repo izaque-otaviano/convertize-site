@@ -38,4 +38,26 @@
     if (f === 2) { bt.classList.add('ap'); setTimeout(() => { bt.classList.remove('ap'); dedo.classList.remove('ve'); }, 180); ls.classList.add('ok'); conta32(); return 3600; }
     ls.classList.remove('ok'); nn.textContent = 0; return 1400;
   });
+
+  /* dia a dia: um cartão se mexe por vez, em sequência */
+  const dd = document.querySelector('.dd');
+  if (dd) {
+    const brl = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+    const pdp = dd.querySelector('.mq-pdp'), sg = [...pdp.querySelectorAll('.mq-sg span')], UN = [[0, '0,5 kg', 3.49, 'R$ 6,98 o quilo'], [0, '1 kg', 6.98, 'R$ 6,98 o quilo'], [0, '1,5 kg', 10.47, 'R$ 6,98 o quilo'], [1, '6 unidades', 8.4, 'R$ 1,40 a unidade']]; let ui = 1;
+    const unq = () => { const [m, q, v, r] = UN[ui]; so(sg, m); pdp.querySelector('.mq-st b').textContent = q; pdp.querySelector('.mq-pr small').textContent = r; pdp.querySelector('.mq-pr b').textContent = brl(v); };
+    const kit = dd.querySelector('.mq-kit'), ki = [...kit.querySelectorAll('li')], kv = [5.49, 9.9, 18.9]; let kn = 3;
+    const kitq = () => { ki.forEach((e, k) => e.classList.toggle('on', k < kn)); const ok = kn === 3; kit.classList.toggle('ok', ok); kit.querySelector('.mq-pg u u').style.width = Math.round(kn / 3 * 100) + '%'; kit.querySelector('.mq-pg span').textContent = ok ? 'Kit completo: preço de kit aplicado' : kn + ' de 3 na sacola'; kit.querySelector('.mq-tt b').textContent = brl(ok ? 29.9 : kv.slice(0, kn).reduce((a, b) => a + b, 0)); };
+    const l3 = dd.querySelector('.mq-l3'), li = [...l3.querySelectorAll('li')]; let ln = 3;
+    const l3q = () => { li.forEach((e, k) => e.classList.toggle('on', k < ln)); const gr = ln === 3; l3.classList.toggle('ok', gr); li[2].classList.toggle('gr', gr); li[2].querySelector('strong').textContent = gr ? 'Grátis' : 'R$ 5,49'; l3.querySelector('.mq-h small').textContent = ln + (ln === 1 ? ' item' : ' itens'); l3.querySelector('.mq-tt b').textContent = brl(gr ? 10.98 : ln * 5.49); };
+    const es = [...dd.querySelectorAll('.mq-est li')], log = dd.querySelector('.mq-log'); let ei = 0;
+    const estq = () => { const e = es[ei], b = e.querySelector('b'), m = +e.dataset.m, v = +b.textContent; let n = ei === 3 ? v + 60 : v - (ei === 2 ? 3 : 1); if (n < 2 || n > m) n = Math.round(m * .6);
+      es.forEach((x) => x.classList.toggle('mud', x === e)); b.textContent = n; e.querySelector('u u').style.width = Math.round(n * 100 / m) + '%'; log.querySelector('b').textContent = e.firstChild.textContent + ' ' + v + ' → ' + n; log.classList.add('pisca'); setTimeout(() => log.classList.remove('pisca'), 700); ei = (ei + 1) % es.length; };
+    const tm = [...dd.querySelectorAll('.mq-ms p')]; let ti = 2;
+    const cb = [...dd.querySelectorAll('.mq-cb li')], sal = dd.querySelector('.mq-vale b span'); let ci = cb.length;
+    const cash = () => { cb.forEach((e, k) => e.classList.toggle('on', k < ci)); sal.textContent = cb.slice(0, ci).reduce((a, e) => a + +e.dataset.v.replace(',', '.'), 0).toFixed(2).replace('.', ','); };
+    unq(); kitq(); l3q(); so(tm, ti); cash();
+    const PASSOS = [() => { ui = (ui + 1) % UN.length; unq(); }, () => { kn = kn >= 3 ? 1 : kn + 1; kitq(); }, () => { ln = ln >= 3 ? 1 : ln + 1; l3q(); }, estq, () => { ti = (ti + 1) % tm.length; so(tm, ti); }, () => { ci = ci >= cb.length ? 0 : ci + 1; cash(); }];
+    let pq = 0;
+    if (!reduz) ciclo(dd, 1400, () => { PASSOS[pq](); pq = (pq + 1) % PASSOS.length; return 1300; });
+  }
 })();
