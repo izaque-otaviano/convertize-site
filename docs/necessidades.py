@@ -18,9 +18,12 @@ def pagina(p):
     @@ZAP@@
   </section>''' if p.get('zap') else ''
     corpo = '''<main id="conteudo" class="md nc">
-  <section class="cv-sheet nc-h" aria-labelledby="t-nc">
-    <div class="nc-tx"><p class="cv-eyebrow">%(eyebrow)s</p><h1 class="cv-h1" id="t-nc">%(h1)s</h1><p class="cv-lg cv-muted">%(sub)s</p>
+  <section class="nc-hero" style="--img:url(assets/img/%(img)s.webp)" aria-labelledby="t-nc">
+    <div class="nc-hi"><div class="nc-ht"><p class="cv-eyebrow">%(eyebrow)s</p><h1 class="cv-h1" id="t-nc">%(h1)s</h1><p class="cv-lg">%(sub)s</p></div>
       <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#como">Como funciona</a></div></div>
+  </section>
+  <section class="cv-sheet cv-section nc-flx" aria-labelledby="t-flx">
+    <div class="nc-ft"><h2 class="cv-h2" id="t-flx">%(fluxo_t)s</h2><p class="cv-lg cv-muted">%(fluxo_s)s</p></div>
     <div class="nc-fx" aria-hidden="true"><i class="nc-fio"></i><i class="nc-pt"></i><ol>%(fluxo)s</ol></div>
   </section>
   %(logos)s
@@ -49,7 +52,7 @@ PRAZO = ('Quanto tempo leva para entrar no ar?', 'Em média, 90 dias do contrato
 ERP = ('A Convertize integra com o meu ERP?', 'As integrações fazem parte do projeto. No diagnóstico mapeamos os sistemas que você usa e definimos como conectá-los à loja.')
 
 PAGINAS = [
- dict(nome='b2c', titulo='E-commerce B2C e omnichannel: loja própria e lojas físicas juntas | Convertize',
+ dict(nome='b2c', img='11-cratera-dourada', fluxo_t='Um cliente, todos os canais', fluxo_s='O mesmo catálogo, o mesmo preço e o mesmo estoque, onde quer que o cliente prefira comprar.', titulo='E-commerce B2C e omnichannel: loja própria e lojas físicas juntas | Convertize',
   desc='Loja com layout sob medida, checkout com Pix, cartão e boleto, estoque único entre site, aplicativo e lojas físicas, retirada e envio pela loja.',
   eyebrow='B2C e omnichannel', h1='Uma loja com a sua cara, vendendo junto com as lojas físicas.',
   sub='Layout sob medida, checkout com Pix, cartão e boleto, busca que entende o cliente e o estoque das lojas no mesmo sistema. A Convertize cuida do layout, da plataforma e da implantação.',
@@ -69,7 +72,7 @@ PAGINAS = [
        ('O cliente pode trocar na loja o que comprou no site?', 'Pode. O histórico do cliente é único, então a troca e a devolução podem ser feitas em qualquer canal.'),
        ('Consigo migrar de outra plataforma sem perder clientes?', 'Sim. Migramos catálogo, clientes e histórico de compra, com cuidado para não perder posições no Google durante a transição.'), ERP, PRAZO],
   ct_h='Vamos montar a loja da sua marca.', ct_p='Um especialista da Convertize conversa com você sobre a loja, os canais e as lojas físicas.'),
- dict(nome='b2b', titulo='E-commerce B2B: tabela por cliente, catálogo exclusivo e aprovação | Convertize',
+ dict(nome='b2b', img='22-encosta-de-basalto', fluxo_t='Do login à nota fiscal', fluxo_s='Cada etapa da compra corporativa acontece na loja, com as regras que você já combinou com o cliente.', titulo='E-commerce B2B: tabela por cliente, catálogo exclusivo e aprovação | Convertize',
   desc='Loja B2B com tabela de preço por cliente ou CNPJ, catálogo exclusivo, pedido mínimo, aprovação de orçamento, condições negociadas e NF-e integrada ao ERP.',
   eyebrow='E-commerce B2B', h1='O seu cliente empresa merece mais que um login genérico.',
   sub='Tabela de preço por cliente, catálogo exclusivo, pedido mínimo, aprovação de orçamento e condições negociadas, numa loja que funciona como a sua operação B2B.',
@@ -89,7 +92,7 @@ PAGINAS = [
        ('O pedido pode passar por aprovação?', 'Pode. O comprador monta o pedido e envia para aprovação; só depois de aprovado ele vira ordem.'),
        ('Atendo varejo e atacado na mesma plataforma?', 'Sim. Cada público tem o seu catálogo, o seu preço e as suas condições, no mesmo painel.'), ERP, PRAZO],
   ct_h='Vamos levar o seu B2B para o digital.', ct_p='Um especialista da Convertize conversa com você sobre tabelas, catálogo e aprovação.'),
- dict(nome='whatsapp', titulo='Loja WhatsApp: a loja inteira dentro da conversa | Convertize', zap=True,
+ dict(nome='whatsapp', img='18-fenda-azul', fluxo_t='Da mensagem ao rastreio', fluxo_s='A conversa vira loja, a loja vira pedido e o pedido volta para a conversa a cada etapa.', titulo='Loja WhatsApp: a loja inteira dentro da conversa | Convertize', zap=True,
   desc='Vitrine, sacola e pagamento dentro do WhatsApp, com os avisos do pedido na conversa e os pedidos no mesmo painel da loja.',
   eyebrow='Loja WhatsApp', h1='A sua loja inteira dentro da conversa.',
   sub='O cliente abre a vitrine pelo link da conversa, monta a sacola e paga sem sair do WhatsApp. Os avisos do pedido chegam na mesma conversa.',
@@ -109,7 +112,7 @@ PAGINAS = [
        ('O cliente paga sem sair do WhatsApp?', 'Sim. A sacola e o pagamento ficam dentro da lojinha aberta pela conversa.'),
        ('Os pedidos entram no mesmo painel do site?', 'Sim. Estoque, pedidos e expedição são os mesmos da loja, então a operação não se divide.'), PRAZO],
   ct_h='Vamos colocar a sua loja no WhatsApp.', ct_p='Um especialista da Convertize mostra a Loja WhatsApp funcionando com o seu catálogo.'),
- dict(nome='pedidos', titulo='Gestão de pedidos e expedição: todos os canais num painel | Convertize',
+ dict(nome='pedidos', img='16-rocha-noturna', fluxo_t='O caminho de cada pedido', fluxo_s='Do pagamento confirmado à entrega, sem planilha e sem telefone no meio.', titulo='Gestão de pedidos e expedição: todos os canais num painel | Convertize',
   desc='Pedidos de site, aplicativo, Loja WhatsApp e marketplaces num painel só, roteados para a loja ou o CD mais perto, com separação, etiqueta e rastreio.',
   eyebrow='Pedidos e expedição', h1='Do pagamento à entrega, cada pedido no lugar certo.',
   sub='Pedidos de todos os canais num painel só, enviados para a loja ou o centro de distribuição mais perto, com separação, etiqueta e rastreio no mesmo fluxo.',
@@ -129,7 +132,7 @@ PAGINAS = [
        ('O pedido pode sair da loja física?', 'Pode. O pedido vai para a unidade mais próxima do cliente que tem o produto, ou espera o cliente no balcão.'),
        ('As etiquetas de envio saem da plataforma?', 'Sim. As etiquetas são geradas no painel, junto da separação do pedido.'), ERP, PRAZO],
   ct_h='Vamos organizar a sua expedição.', ct_p='Um especialista da Convertize conversa com você sobre canais, lojas e entrega.'),
- dict(nome='marketplace', titulo='Marketplace próprio: sellers, comissão e repasse automático | Convertize',
+ dict(nome='marketplace', img='21-fenda-noturna', fluxo_t='Do cadastro do seller ao repasse', fluxo_s='A sua equipe aprova, o seller vende na sua vitrine e o dinheiro se divide sozinho.', titulo='Marketplace próprio: sellers, comissão e repasse automático | Convertize',
   desc='Transforme a sua loja em marketplace: sellers parceiros, catálogo ampliado sem estoque próprio, comissão configurável e split de pagamento automático.',
   eyebrow='Marketplace próprio', h1='A sua loja vira marketplace, sem comprar estoque a mais.',
   sub='Convide sellers parceiros, amplie o catálogo e venda tudo numa vitrine só, com a sua marca, comissão configurável e repasse automático.',
