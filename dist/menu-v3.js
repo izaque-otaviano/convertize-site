@@ -46,7 +46,7 @@
           ['Marketplace próprio', 'Gestão de sellers, comissão e catálogo em um só painel.', C + 'marketplace/', 'shopping--catalog', 'casa.jpg'],
         ] },
         { t: 'Por segmento', i: [
-          ['Farmácias', 'Busca por princípio ativo, receita digital e retirada em loja.', C + 'farmacia/', 'pills', 'pharmacy-editorial.jpg'],
+          ['Farmácias', 'Busca por princípio ativo, receita digital e retirada em loja.', 'farmacia.html', 'pills', 'pharmacy-editorial.jpg'],
           ['Petshops', 'Recompra facilitada e recomendação por porte e espécie.', C + 'petshop/', 'dog-walker', 'pet.jpg'],
           ['Moda e vestuário', 'Grade de tamanho, cor e coleção sem complicação.', 'moda.html', 'shopping--bag', 'moda.jpg'],
           ['Cosméticos e beleza', 'Vitrine visual e conteúdo que vende tanto quanto o produto.', 'beleza.html', 'color-palette', 'beleza.jpg'],
