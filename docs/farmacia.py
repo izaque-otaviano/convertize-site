@@ -54,6 +54,23 @@ RECEITA = '''<svg class="rp fa-rx" viewBox="0 0 160 200" aria-hidden="true"><pat
 <path class="l" d="M62 76h62M62 88h50M36 104h88M36 116h70M36 128h80"/><path class="l" d="M36 166c8-10 14 6 22-4s12 8 20-2"/><path class="l" d="M92 172h34"/>
 <g class="selo"><circle class="o" cx="112" cy="154" r="17"/><path class="l" d="m104 154 6 6 11-12"/></g></svg>'''
 rec = '%s<div class="fa-rc"><b>Pedido #66212</b><ol>%s</ol></div>' % (RECEITA, ''.join('<li><i>%s</i><p>%s<small>%s</small></p></li>' % (ic('check'), a, b) for a, b in [('Receita anexada', 'receita_medica.pdf'), ('Análise do farmacêutico', 'Conferência de CRM, data e dosagem'), ('Receita validada', 'Pedido liberado para separação')]))
+# receita manipulada: o pote enche de cápsulas enquanto o pedido passa pelas etapas
+import random as _r
+_r.seed(7)
+_CAPS = [(30 + c * 19 + (9 if l % 2 else 0), 150 - l * 12, _r.choice([-24, -12, 0, 10, 22])) for l in range(4) for c in range(4 if l % 2 else 5)]
+POTE = '''<svg class="rp fa-pote" viewBox="0 0 140 170" aria-hidden="true"><path class="t" d="M34 36h72v14H34Z"/><path class="l" d="M34 43h72"/>
+<path class="t" d="M30 54a6 6 0 0 1 6-4h68a6 6 0 0 1 6 4l4 10v92a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V64Z"/>
+%s
+<path class="t" d="M40 62h60v32H40Z"/><path class="l" d="M48 72h28M48 80h44M48 87h34"/><g class="selo"><circle class="o" cx="90" cy="72" r="5"/></g></svg>''' % ''.join(
+    '<rect class="cp%s" style="--d:%d" x="%d" y="%d" width="18" height="9" rx="4.5" transform="rotate(%d %d %d)"/>' % (' o' if k == 7 else '', k, x, y, a, x + 9, y + 4)
+    for k, (x, y, a) in enumerate(_CAPS))
+ETAPAS = ['Receita', 'Orçamento', 'Pagamento', 'Manipulação', 'Entrega']
+MSG = [('Receita enviada', 'foto_receita.jpg · aguardando análise'), ('Orçamento pronto', 'Confira a fórmula e aprove pela loja'), ('Pagamento aprovado', 'Pix · a fórmula entra na fila'),
+       ('Em manipulação', 'O farmacêutico prepara a sua fórmula'), ('Saiu para entrega', 'Também pode ser retirada na loja')]
+manip = '''%s<div class="fa-mp"><ol class="fa-et">%s</ol>
+  <div class="fa-msg">%s</div>
+  <div class="fa-orc"><p><b>Melatonina 3 mg</b><small>60 cápsulas · fórmula manipulada</small></p><strong>R$ 64,90</strong><em><span>Aprovar orçamento</span><span>Orçamento aprovado</span></em></div></div>''' % (
+    POTE, ''.join('<li><i></i>%s</li>' % e for e in ETAPAS), ''.join('<p><i>%s</i><span><b>%s</b><small>%s</small></span></p>' % (ic('check'), a, b) for a, b in MSG))
 uso = '<div class="fa-uso"><b>Losartana potássica 50 mg</b><small>Uso contínuo · envio a cada 30 dias</small><ol>%s</ol><p></p><div><span>15 dias</span><span class="on">30 dias</span><span>60 dias</span></div></div>' % ('<li></li>' * 30)
 
 FASES = [('Fundação', 'A farmácia no ar do jeito certo', 'Catálogo com validade e lote, busca por princípio ativo, receita digital e PBM no checkout desde o primeiro dia.', 'etapa-2-criar'),
@@ -70,6 +87,7 @@ FAQ = [('O que é PBM?', 'PBM é o Programa de Benefício em Medicamentos. A ind
        ('Quais PBMs estão integrados?', 'Interplayers, ePharma, Funcional Card e Dermaclub. A adesão a cada programa é feita entre a sua farmácia e o parceiro, e a Convertize orienta o caminho.'),
        ('O desconto vale no app e no balcão?', 'Sim. A consulta acontece onde o pedido é montado, então a mesma condição vale no site, no aplicativo e na loja física.'),
        ('O cliente consegue enviar a receita pelo site?', 'Sim. Ele anexa a foto ou o PDF da receita no checkout, e o farmacêutico responsável valida antes de liberar o pedido.'),
+       ('O cliente pode enviar receita para manipulação?', 'Pode. Ele envia a foto da receita pela loja, a farmácia analisa e responde com o orçamento, e o cliente aprova e paga sem sair do site. Depois acompanha a fórmula até a entrega ou a retirada.'),
        ('Quanto tempo leva para a loja entrar no ar?', 'Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento.')]
 
 corpo = '''<main id="conteudo" class="md">
@@ -95,6 +113,7 @@ corpo = '''<main id="conteudo" class="md">
     <div class="cv-head left"><h2 class="cv-h2" id="t-recursos">O que uma farmácia digital precisa resolver</h2><p class="cv-lg cv-muted">Encontrar o remédio, seguir as regras e garantir a próxima compra.</p></div>
     %(l1)s
     %(l2)s
+    %(l4)s
     %(l3)s
   </section>
 
@@ -118,7 +137,8 @@ corpo = '''<main id="conteudo" class="md">
 ''' % dict(palco=palco, logos=logos,
     l1=linha('busca', 'O remédio certo, do jeito que o cliente procura', 'Pelo nome, pela marca, pelo princípio ativo, pelo sintoma ou com erro de digitação. A busca entende o que o cliente quis dizer.', ['Princípio ativo, marca e sinônimo', 'Correção de erros de digitação'], busca),
     l2=linha('receita', 'Receita digital, dentro das regras', 'O cliente anexa a receita no checkout e o farmacêutico responsável valida antes do envio. O processo continua seguro, só que sem papel no balcão.', ['Validação pelo farmacêutico responsável', 'Retenção de receita na retirada'], rec, 'inv'),
-    l3=linha('uso', 'Uso contínuo comprado no automático', 'Quem toma o mesmo remédio todo mês escolhe a frequência uma vez. A reposição sai sozinha e o tratamento não fica sem remédio.', ['Frequência de 7 a 90 dias', 'Desconto fixo para assinantes'], uso),
+    l4=linha('manip', 'Receita manipulada, do envio à entrega', 'O cliente envia a foto da receita pela loja, a farmácia responde com o orçamento e ele aprova e paga ali mesmo. Depois é só acompanhar a fórmula até a entrega.', ['Orçamento enviado pela própria loja', 'Cada etapa avisada ao cliente'], manip),
+    l3=linha('uso', 'Uso contínuo comprado no automático', 'Quem toma o mesmo remédio todo mês escolhe a frequência uma vez. A reposição sai sozinha e o tratamento não fica sem remédio.', ['Frequência de 7 a 90 dias', 'Desconto fixo para assinantes'], uso, 'inv'),
     fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ))
 
 monta('farmacia', 'E-commerce para farmácias com PBM integrado | Convertize',

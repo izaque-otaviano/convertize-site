@@ -55,6 +55,16 @@
   est();
   if (!reduz) ciclo(rc, 2000, () => { s = (s + 1) % 4; est(); return s === 3 ? 3400 : s ? 1700 : 900; });
 
+  /* receita manipulada: receita, orçamento aprovado, pagamento, cápsulas no pote e entrega */
+  const mp = document.querySelector('.md-manip'), etp = [...mp.querySelectorAll('.fa-et li')], ms = [...mp.querySelectorAll('.fa-msg p')]; let ee = 0;
+  const etapa = () => { for (let k = 0; k < 5; k++) mp.classList.toggle('e' + k, k === ee); etp.forEach((x, k) => { x.classList.toggle('on', k === ee); x.classList.toggle('ja', k < ee); }); so(ms, ee); };
+  etapa();
+  if (reduz) { ee = 4; etapa(); }
+  else ciclo(mp, 1600, () => {
+    if (ee === 1) { mp.classList.add('ap'); setTimeout(() => mp.classList.remove('ap'), 170); }
+    ee = (ee + 1) % 5; etapa(); return [1400, 2600, 1900, 2600, 3400][ee];
+  });
+
   /* uso contínuo: os comprimidos acabam e a reposição sai antes */
   const u = document.querySelector('.fa-uso'), cp = [...u.querySelectorAll('li')], av = u.querySelector('p');
   const M = [[0, 'Caixa nova em uso'], [10, 'Faltam 20 dias'], [19, 'Faltam 11 dias'], [26, 'A próxima caixa já saiu para entrega'], [30, 'Chegou antes de acabar']]; let m = 1;
