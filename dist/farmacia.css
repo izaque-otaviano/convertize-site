@@ -142,3 +142,41 @@
 .fa-tv li strong{font-weight:500;font-size:13.5px;font-variant-numeric:tabular-nums}
 .fa-tvt{display:flex;justify-content:space-between;margin:14px 2px 0;font-size:14px}.fa-tvt b{font-weight:500;font-variant-numeric:tabular-nums}
 @media(max-width:767px){.md-tv{padding:0 12px}.fa-tv{padding:16px}.fa-tv li{grid-template-columns:40px 1fr auto;gap:10px}.fa-tv li i{height:34px}.fa-tv li i svg{width:32px}.fa-tv .fa-msg{height:72px}}
+
+/* ---------- Feita para o dia a dia: demonstrações dos cartões ---------- */
+.q-est.cor{--qc:#99cbbb}
+.dd p{margin:0}.dd .bt-ui>p:first-child b{display:block;font-weight:500;font-size:15px}
+.dd .bt-pill{display:inline-block;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.45);font-size:12px}
+.fq-rx,.fq-ret{width:min(100%,460px);padding:20px 20px 22px}
+.fq-rx ul,.fq-ret ul{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.fq-rx li,.fq-ret li{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;background:#f6f3ee;transition:background-color .35s,box-shadow .35s}
+.fq-rx li>i,.fq-ret li>i{display:grid;place-items:center;height:32px;border-radius:7px;background:#fff}
+.fq-rx li>i svg{width:32px;height:auto}.fq-ret li>i svg{width:18px;height:18px}
+.fq-rx li b,.fq-ret li b{display:block;font-weight:500;font-size:13px;line-height:17px}
+.fq-rx u{position:relative;width:30px;height:18px;border-radius:9px;background:#d9d4cc;transition:background-color .35s}
+.fq-rx u::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .35s var(--e)}
+.fq-rx li.on u{background:var(--ink)}.fq-rx li.on u::after{transform:translateX(12px)}
+.fq-ok,.fq-pr{display:flex;align-items:center;gap:8px;height:20px;margin-top:14px!important;font-size:12.5px;opacity:0;transition:opacity .4s}
+.fq-ok.on,.fq-pr.on{opacity:1}
+.fq-ok i,.fq-pr i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--logo-orange);color:#fff}.fq-ok svg,.fq-pr svg{width:10px;height:10px;stroke-width:2.6}
+.fq-ret u{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #b9b2a8;transition:box-shadow .3s}
+.fq-ret li.on{background:#fff;box-shadow:0 0 0 1px var(--logo-orange)}.fq-ret li.on u{box-shadow:inset 0 0 0 5px var(--logo-orange)}
+.fq-est{display:grid;gap:12px;width:min(100%,320px);align-self:flex-end}
+.fq-est .bt-pill{justify-self:start}
+.fq-est .bt-ui{padding:18px 18px 16px;border-radius:14px 14px 0 0}
+.fq-est ul{margin:12px 0 0;padding:0;list-style:none}
+.fq-est li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #f0ece6;font-size:13px}
+.fq-est li b{font-weight:500;font-variant-numeric:tabular-nums;transition:color .4s}.fq-est li b.mud{color:var(--logo-orange)}
+.fq-ent{width:min(100%,320px);padding:18px 18px 20px}
+.fq-ent ul{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.fq-ent li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border-radius:10px;background:#f6f3ee;transition:background-color .35s,box-shadow .35s}
+.fq-ent li b{display:block;font-weight:500;font-size:13px}.fq-ent strong{font-weight:500;font-size:13px}
+.fq-ent em{grid-column:2;font-style:normal;font-size:11.5px;color:var(--mut);text-align:right}
+.fq-ent li.on{background:#fff;box-shadow:0 0 0 1px var(--logo-orange)}
+.fq-cb{display:grid;gap:12px;width:min(100%,300px);align-self:flex-end}
+.fq-cb>.bt-ui:first-child{padding:16px 18px;border-radius:14px}
+.fq-cb>.bt-ui:first-child p{display:flex;justify-content:space-between;font-size:13px}.fq-cb b{font-weight:500;font-variant-numeric:tabular-nums}
+.fq-gan{margin-top:8px!important;padding-top:8px;border-top:1px solid #f0ece6;color:#b35a2e}
+.fq-vale{position:relative;padding:18px 20px 22px;border-radius:14px 14px 0 0;background:#fde3d8;box-shadow:none;opacity:.35;transform:translateY(14px);transition:opacity .5s,transform .7s var(--e)}
+.fq-vale.on{opacity:1;transform:none}
+.fq-vale b{display:block;margin:4px 0 2px;font-size:24px}.fq-vale span{font-size:12px;color:#8a5a3e}

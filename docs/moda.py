@@ -52,13 +52,12 @@ q_pro = '<div class="bt-pro"><span class="bt-pill">14 mecânicas no painel</span
 q_vit = '<div class="bt-ui bt-vit"><p><b>Página inicial</b><small>Vitrine de outono</small></p><ol><li class="bt-s1"><i></i>Banner da coleção</li><li class="bt-s2"><i></i>Novidades</li><li class="bt-s3"><i></i>Compre o look</li><li class="bt-s4"><i></i>Mais vendidos</li></ol><em>Publicar</em></div>'
 _av = [('Ana', 'Caimento perfeito, comprei o M e serviu certinho.'), ('Júlia', 'O linho é leve e a cor é igual à da foto.'), ('Bruna', 'Chegou rápido e troquei o tamanho sem custo.')]
 q_ava = '<div class="bt-ui bt-gg"><small>sualoja.com.br › camisa-de-linho</small><b>Camisa de linho off-white | Sua Loja</b><p><span class="bt-st">★★★★★</span> 4,8 · 126 avaliações · R$ 229,00</p></div><div class="bt-rev">%s</div>' % ''.join('<div class="bt-ui"><span class="bt-st">★★★★★</span><p>%s</p><small>%s</small></div>' % (b, a) for a, b in _av)
-QUADROS = [('var', 'Cor e tamanho', 'na mesma ficha, com foto e estoque em cada combinação.', q_var, ''),
-           ('med', 'Tabela de medidas', 'em cada peça, para o cliente acertar o tamanho e trocar menos.', q_med, ''),
+QUADROS = [('var', 'Cor e tamanho', 'na mesma ficha, com foto e estoque em cada combinação.', q_var, 'lg'),
+           ('med', 'Tabela de medidas', 'em cada peça, para o cliente acertar o tamanho e trocar menos.', q_med, 'lg'),
            ('pro', 'Promoções da coleção.', 'Brinde, Compre e Ganhe e desconto progressivo, configurados pelo painel.', q_pro, 'cor'),
            ('vit', 'Vitrine por seções,', 'montada pelo painel sem esperar o desenvolvedor.', q_vit, ''),
            ('ava', 'Avaliações com estrelas,', 'que aparecem também no resultado do Google.', q_ava, '')]
-bento = '<div class="dd" aria-label="Recursos para moda">%s</div>' % ''.join(
-    '<article class="bt-q q-%s %s"><h3><b>%s</b> %s</h3><div class="bt-d" aria-hidden="true">%s</div></article>' % (k, c, a, b, d) for k, a, b, d, c in QUADROS)
+bento = quadros(QUADROS, 'Recursos para moda')
 FAQ = [('Dá para mostrar a tabela de medidas de cada peça?', 'Sim. A tabela de medidas aparece na página do produto, junto da escolha do tamanho, e pode ser diferente para cada peça ou modelagem.'),
        ('Preciso cadastrar cada cor e tamanho como um produto?', 'Não. Cada peça tem uma ficha só, e as combinações de cor, tamanho e modelagem ficam dentro dela. Você controla preço, foto e estoque de cada variação, e o cliente vê apenas o que está disponível.'),
        ('O cliente pode comprar no site e retirar na loja?', 'Pode. O cliente escolhe a loja entre as que têm a peça. O pedido também pode sair da loja mais perto com estoque, calculada pela distância do CEP.'),

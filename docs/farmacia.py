@@ -77,12 +77,23 @@ tv = '<div class="fa-tv"><p class="fa-tvh"><b>Carrinho da Ana</b><small>Montado 
 FASES = [('Fundação', 'A farmácia no ar do jeito certo', 'Catálogo com receita por SKU, busca tolerante a erro, PBM e gestão de pedidos. Uma base certa para crescer sem retrabalho.', 'etapa-2-criar'),
          ('Expansão', 'Lojas e online na mesma operação', 'Clique e Retire, envio pela loja mais próxima, estoque por loja atualizado pelo ERP e entrega própria por raio.', 'omni'),
          ('Crescimento', 'Dados para vender melhor', 'Recomendação por co-compra, cashback em vale, televendas e preço especial por grupo de clientes.', 'b2c')]
-CAP = [('document', 'Receita por SKU', 'Exija a receita produto a produto e receba o arquivo anexado ao pedido.'),
-       ('store', 'Retire na loja', 'O cliente escolhe a loja entre as que têm o produto e retira quando o pedido estiver pronto.'),
-       ('inventory-management', 'Estoque por loja', 'Cada unidade tem o seu saldo, atualizado pelo ERP via API, e só as lojas com o produto aparecem para o cliente.'),
-       ('delivery', 'Entrega própria', 'Frete por raio, bairro ou faixa de CEP de cada loja, com janela agendada e limite por dia.'),
-       ('phone', 'Televendas', 'O atendente entra como cliente, monta o carrinho com o preço permitido e envia o link de pagamento.'),
-       ('renew', 'Cashback', 'Um percentual de cada produto volta como vale para a próxima compra.')]
+# ---------- quadros do dia a dia (cartões com demonstração) ----------
+_rx = [('Amoxicilina 500 mg', 'Tarja vermelha', 1), ('Dipirona monoidratada 500 mg', 'Isento de prescrição', 0), ('Losartana potássica 50 mg', 'Tarja vermelha', 1), ('Clonazepam 2 mg', 'Tarja preta', 1)]
+q_rx = '<div class="bt-ui fq-rx"><p><b>Produtos</b><small>Receita obrigatória</small></p><ul>%s</ul><p class="fq-ok"><i>%s</i>Receita exigida no carrinho destes produtos</p></div>' % (
+    ''.join('<li data-r="%d"><i>%s</i><span><b>%s</b><small>%s</small></span><u></u></li>' % (r, CAIXA, n, s) for n, s, r in _rx), ic('check'))
+_lj = [('Loja Centro', '1,2 km'), ('Loja Jardins', '3,4 km'), ('Loja Vila Nova', '5,8 km')]
+q_ret = '<div class="bt-ui fq-ret"><p><b>Retirar na loja</b><small>Lojas com Losartana 50 mg perto do CEP 01310-100</small></p><ul>%s</ul><p class="fq-pr"><i>%s</i><span></span></p></div>' % (
+    ''.join('<li><i>%s</i><span><b>%s</b><small>%s · tem o produto</small></span><u></u></li>' % (I_LOJA, n, d) for n, d in _lj), ic('check'))
+_es = [('Loja Centro', 14), ('Loja Jardins', 6), ('Loja Vila Nova', 21), ('Centro de distribuição', 180)]
+q_est = '<div class="fq-est"><span class="bt-pill">Atualizado pelo ERP via API</span><div class="bt-ui"><p><b>Losartana potássica 50 mg</b><small>Saldo por unidade</small></p><ul>%s</ul></div></div>' % ''.join('<li><span>%s</span><b data-q="%d">%d</b></li>' % (n, q, q) for n, q in _es)
+_jn = [('Hoje', '14h às 18h', 'R$ 9,90', 3), ('Hoje', '18h às 21h', 'R$ 12,90', 5), ('Amanhã', '8h às 12h', 'R$ 7,90', 8)]
+q_ent = '<div class="bt-ui fq-ent"><p><b>Entrega da Loja Centro</b><small>Raio de 6 km · CEP 01310-100</small></p><ul>%s</ul></div>' % ''.join('<li><span><b>%s</b><small>%s</small></span><strong>%s</strong><em data-v="%d">%d vagas</em></li>' % (d, h, v, n, n) for d, h, v, n in _jn)
+q_cb = '<div class="fq-cb"><div class="bt-ui"><p><span>Subtotal</span><b>R$ 68,80</b></p><p class="fq-gan"><span>Cashback desta compra</span><b>R$ 3,44</b></p></div><div class="bt-ui fq-vale"><small>Vale para a próxima compra</small><b>R$ 3,44</b><span>Liberado depois da entrega</span></div></div>'
+QUADROS = [('rx', 'Receita por SKU.', 'Você escolhe quais produtos exigem receita, e o arquivo chega anexado ao pedido.', q_rx, 'lg'),
+           ('ret', 'Retire na loja', 'que o cliente escolher, entre as que têm o produto.', q_ret, 'lg'),
+           ('est', 'Estoque por loja,', 'atualizado pelo seu ERP. Só aparecem as lojas que têm o produto.', q_est, 'cor'),
+           ('ent', 'Entrega própria', 'por raio, bairro ou faixa de CEP, com janela agendada e limite por dia.', q_ent, ''),
+           ('cb', 'Cashback', 'em vale: um percentual de cada produto volta para a próxima compra.', q_cb, '')]
 FAQ = [('O que é PBM?', 'PBM é o Programa de Benefício em Medicamentos. A indústria subsidia parte do preço para o paciente pagar menos e manter o tratamento.'),
        ('Quais PBMs estão integrados?', 'São 4 PBMs integrados ao carrinho: Interplayers, e-Pharma, Funcional e Zicard (com Dermaclub). A adesão a cada programa é feita entre a sua farmácia e o parceiro. Para convênio de empresa, use preço especial por grupo de clientes.'),
        ('Quando o desconto é aplicado?', 'No carrinho, antes do pagamento. O programa valida o CPF e o EAN do produto, a autorização sai com o pedido, a captura com a nota fiscal e o estorno no cancelamento.'),
@@ -152,7 +163,7 @@ corpo = '''<main id="conteudo" class="md">
     l2=linha('receita', 'Receita anexada ao pedido', 'O cliente tira foto da receita e anexa no produto ou no carrinho. Você pode exigir a receita SKU a SKU, e ela chega anexada ao pedido no painel para a sua equipe conferir antes de separar.', ['Receita exigida produto a produto', 'Arquivo no pedido, no painel da loja'], rec, 'inv'),
     l4=linha('manip', 'Receita manipulada, do envio à entrega', 'O cliente envia a foto da receita pela loja, a farmácia responde com o orçamento e ele aprova e paga ali mesmo. Depois é só acompanhar a fórmula até a entrega.', ['Orçamento enviado pela própria loja', 'Cada etapa avisada ao cliente'], manip),
     l3=linha('tv', 'O cliente chama no WhatsApp, o balconista fecha a venda', 'O atendente entra como cliente, monta o carrinho com o preço permitido e envia o link que leva direto ao pagamento.', ['Carrinho montado pela loja', 'Link de pagamento pelo WhatsApp'], tv, 'inv'),
-    fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ))
+    fases=fases(FASES), cap=quadros(QUADROS, 'Recursos para farmácia'), faq=perguntas(FAQ))
 
 monta('farmacia', 'Plataforma de e-commerce para farmácia com PBM | Convertize',
       'E-commerce para redes de farmácia: desconto PBM no carrinho, a loja mais próxima entregando, Clique e Retire, receita anexada ao pedido e televendas. Fale com um especialista.',

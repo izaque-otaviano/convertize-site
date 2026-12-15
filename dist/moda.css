@@ -32,17 +32,6 @@
 .md-no.on i{background:#fde3d8;color:var(--logo-orange);box-shadow:inset 0 0 0 1.2px var(--logo-orange)}
 .md-no>span{display:grid;justify-items:center}
 
-/* ---------- Feita para o dia a dia: cartões com demonstração (inspirado em grades de produto) ----------
-   Fundo tan como as outras áreas de demonstração; um cartão em caramelo, cor de apoio do brand book. */
-.dd{display:grid;gap:14px;padding:0 16px}
-.bt-q{position:relative;display:flex;flex-direction:column;min-height:400px;padding:28px 28px 0;border-radius:20px;background:var(--tan);overflow:hidden}
-.bt-q h3{max-width:24ch;margin:0;font:400 21px/1.32 var(--font-body);letter-spacing:0;color:#8f8a82}
-.bt-q h3 b{font-weight:500;color:var(--ink)}
-.bt-q.cor{background:#d0945c}.bt-q.cor h3{color:rgba(37,37,37,.66)}
-.bt-d{flex:1;display:flex;align-items:flex-end;justify-content:center;margin-top:28px;min-height:0}
-.bt-ui{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(30,30,30,.05),0 14px 34px rgba(30,30,30,.08)}
-.bt-d>.bt-ui{border-radius:14px 14px 0 0}
-.dd small{font-size:12px;color:var(--mut)}
 /* cor e tamanho */
 .bt-var{display:grid;grid-template-columns:150px 1fr;gap:20px;width:min(100%,470px);padding:20px 20px 26px}
 .bt-vp{display:grid;place-items:center;height:190px;border-radius:10px;background:#f6f3ee}
@@ -86,5 +75,4 @@
 .bt-rev .bt-ui{position:absolute;inset:0 0 0;padding:14px 16px;border-radius:14px 14px 0 0;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .7s var(--e)}
 .bt-rev .bt-ui.on{opacity:1;transform:none}
 .bt-rev p{margin:6px 0 6px;font-size:13.5px;line-height:1.45}
-@media(min-width:768px){.dd{grid-template-columns:repeat(6,minmax(0,1fr));padding:0}.bt-q{grid-column:span 3;min-height:440px}.q-pro,.q-vit,.q-ava{grid-column:span 2;min-height:420px}}
-@media(max-width:767px){.bt-q{min-height:0;padding:24px 20px 0}.bt-q h3{font-size:19px}.bt-var{grid-template-columns:110px 1fr;gap:14px}.bt-vp{height:150px}.bt-vp .rp{width:84px}.bt-pro{height:210px}}
+@media(max-width:767px){.bt-var{grid-template-columns:110px 1fr;gap:14px}.bt-vp{height:150px}.bt-vp .rp{width:84px}.bt-pro{height:210px}}

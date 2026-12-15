@@ -93,6 +93,9 @@ def il(nome):
 
 
 fases = lambda F: '<ol class="md-f">%s</ol>' % ''.join('<li><span>Fase %d</span><h3>%s</h3><p><b>%s.</b> %s</p><div>%s</div></li>' % (k + 1, a, b, c, il(i)) for k, (a, b, c, i) in enumerate(F))
+# cartões do dia a dia: (chave, começo em preto, resto em cinza, demonstração, 'lg' para os largos e/ou 'cor')
+quadros = lambda Q, rot: '<div class="dd" aria-label="%s">%s</div>' % (rot, ''.join(
+    '<article class="bt-q q-%s %s"><h3><b>%s</b> %s</h3><div class="bt-d" aria-hidden="true">%s</div></article>' % (k, c, a, b, d) for k, a, b, d, c in Q))
 capacidades = lambda C: '<dl class="md-cap">%s</dl>' % ''.join('<div><dt><i><span class="cv-ic" style="--i:var(--ic-%s)" aria-hidden="true"></span></i>%s</dt><dd>%s</dd></div>' % x for x in C)
 perguntas = lambda Q: '<div class="cv-acc">%s</div>' % ''.join('<details><summary>%s %s</summary><p>%s</p></details>' % (q, mais, a) for q, a in Q)
 

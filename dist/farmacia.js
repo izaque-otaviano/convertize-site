@@ -71,4 +71,22 @@
   tvp();
   if (reduz) { tk = 2; tvp(); }
   else ciclo(tv.parentNode, 1800, () => { tk = (tk + 1) % 3; tvp(); return [2400, 2400, 3200][tk]; });
+
+  /* dia a dia: um cartão se mexe por vez, em sequência */
+  const dd = document.querySelector('.dd');
+  if (dd) {
+    const rx = [...dd.querySelectorAll('.fq-rx li')], ok = dd.querySelector('.fq-ok'); let ri = 0;
+    const rxp = () => { const alvo = rx.filter((e) => e.dataset.r === '1'); alvo.forEach((e, k) => e.classList.toggle('on', k < ri)); ok.classList.toggle('on', ri >= alvo.length); };
+    const lj = [...dd.querySelectorAll('.fq-ret li')], pr = dd.querySelector('.fq-pr'); let li = 0;
+    const ret = () => { so(lj, li); pr.querySelector('span').textContent = 'Retirada na ' + lj[li].querySelector('b').textContent + ' · aviso quando estiver pronto'; pr.classList.add('on'); };
+    const qs = [...dd.querySelectorAll('.fq-est li b')]; let qi = 0;
+    const est = () => { qs.forEach((e) => e.classList.remove('mud')); const e = qs[qi], v = +e.textContent; e.textContent = qi === 1 ? (v > 1 ? v - 1 : 6) : v + (qi === 3 ? 24 : -1); e.classList.add('mud'); qi = (qi + 1) % qs.length; };
+    const jn = [...dd.querySelectorAll('.fq-ent li')]; let ji = 0;
+    const ent = () => { so(jn, ji); const em = jn[ji].querySelector('em'); let v = +em.dataset.v; v = v > 1 ? v - 1 : +em.textContent || 3; em.dataset.v = v; em.textContent = v + (v === 1 ? ' vaga' : ' vagas'); };
+    const vale = dd.querySelector('.fq-vale'); let vl = 0;
+    ret(); rxp(); so(jn, 0); vale.classList.add('on'); vl = 1; ri = 3; rxp(); ri = 3;
+    const PASSOS = [() => { ri = (ri + 1) % 4; rxp(); }, () => { li = (li + 1) % lj.length; ret(); }, est, () => { ji = (ji + 1) % jn.length; ent(); }, () => { vl = 1 - vl; vale.classList.toggle('on', !!vl); }];
+    let pq = 0;
+    if (!reduz) ciclo(dd, 1400, () => { PASSOS[pq](); pq = (pq + 1) % PASSOS.length; return 1500; });
+  }
 })();
