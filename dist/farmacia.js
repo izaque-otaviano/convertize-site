@@ -88,11 +88,13 @@
     const ent = () => { so(jn, ji); const em = jn[ji].querySelector('em'); let v = +em.dataset.v; v = v > 1 ? v - 1 : 6; em.dataset.v = v; em.textContent = v + (v === 1 ? ' vaga' : ' vagas'); anda(false); requestAnimationFrame(() => requestAnimationFrame(() => anda(true))); };
     const cb = [...dd.querySelectorAll('.fx-cb li')], sal = dd.querySelector('.fx-vale b span'); let ci = cb.length;
     const cash = () => { cb.forEach((e, k) => e.classList.toggle('on', k < ci)); sal.textContent = cb.slice(0, ci).reduce((a, e) => a + +e.dataset.v.replace(',', '.'), 0).toFixed(2).replace('.', ','); };
-    rxp(); ret(); toast.classList.add('on'); so(jn, 0); moto.style.offsetDistance = '100%'; cash();
+    const gr = [...dd.querySelectorAll('.fx-grp li')], gp = dd.querySelector('.fx-grp>p:last-child'); let gi = 1;
+    const grp = () => { so(gr, gi); const n = gr[gi].dataset.n; gp.querySelector('i').textContent = n[0]; gp.querySelector('u').textContent = n; gp.querySelector('b').textContent = gr[gi].querySelector('b').textContent; };
+    grp(); rxp(); ret(); toast.classList.add('on'); so(jn, 0); moto.style.offsetDistance = '100%'; cash();
     let rf = 0; const depois = (ms, n) => setTimeout(() => { rs = n; rxp(); }, ms);
     const PASSOS = [() => { if (rf) { rs = 3; rxp(); depois(1500, 4); } else { rs = 0; rxp(); depois(450, 1); depois(1700, 2); } rf = 1 - rf; },
       () => { if (lf) { toast.classList.add('on'); lf = 0; } else { toast.classList.remove('on'); li = (li + 1) % lj.length; ret(); lf = 1; } },
-      est, () => { ji = (ji + 1) % jn.length; ent(); }, () => { ci = ci >= cb.length ? 0 : ci + 1; cash(); }];
+      est, () => { ji = (ji + 1) % jn.length; ent(); }, () => { ci = ci >= cb.length ? 0 : ci + 1; cash(); }, () => { gi = (gi + 1) % gr.length; grp(); }];
     let pq = 0;
     if (!reduz) ciclo(dd, 1400, () => { PASSOS[pq](); pq = (pq + 1) % PASSOS.length; return 1300; });
   }

@@ -70,9 +70,11 @@
     const li = [...bt.querySelectorAll('.bt-vit li')], ord = [0, 1, 2, 3]; let vi = 0;
     const vit = () => { ord.forEach((s, pos) => { li[s].style.transform = 'translateY(' + (pos - s) * 48 + 'px)'; }); li.forEach((x, k) => x.classList.toggle('on', k === vi)); };
     const rv = [...bt.querySelectorAll('.bt-rev .bt-ui')]; let ri = 0;
-    cor(); med(); so(cp, 0); vit(); so(rv, 0);
+    const av = bt.querySelector('.bt-avi'), cam = av.querySelector('.bt-cam'), ab = av.querySelector('.bt-avb'), ae = av.querySelector('em'); let as = 2;
+    const avi = () => { av.classList.toggle('s1', as === 1); av.classList.toggle('s2', as === 2); cam.textContent = as ? 'ana@email.com' : 'Seu e-mail'; ab.textContent = as === 0 ? 'Avise-me quando voltar' : as === 1 ? 'Aviso cadastrado' : 'Comprar agora'; ae.textContent = as === 2 ? 'Disponível' : 'Esgotado'; };
+    avi(); cor(); med(); so(cp, 0); vit(); so(rv, 0);
     const PASSOS = [() => { ci = (ci + 1) % sw.length; cor(); }, () => { mi = mi === 2 ? 3 : mi === 3 ? 1 : 2; med(); }, () => { pi = (pi + 1) % cp.length; so(cp, pi); },
-      () => { const a = ord.indexOf(2); if (a > 0) { [ord[a - 1], ord[a]] = [ord[a], ord[a - 1]]; } else { ord.splice(0, 4, 0, 1, 2, 3); } vi = 2; vit(); }, () => { ri = (ri + 1) % rv.length; so(rv, ri); }];
+      () => { const a = ord.indexOf(2); if (a > 0) { [ord[a - 1], ord[a]] = [ord[a], ord[a - 1]]; } else { ord.splice(0, 4, 0, 1, 2, 3); } vi = 2; vit(); }, () => { ri = (ri + 1) % rv.length; so(rv, ri); }, () => { as = (as + 1) % 3; avi(); }];
     let pq = 0;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ciclo(bt, 1400, () => { PASSOS[pq](); pq = (pq + 1) % PASSOS.length; return 1500; });
   }

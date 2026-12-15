@@ -52,11 +52,13 @@ q_pro = '<div class="bt-pro"><span class="bt-pill">14 mecânicas no painel</span
 q_vit = '<div class="bt-ui bt-vit"><p><b>Página inicial</b><small>Vitrine de outono</small></p><ol><li class="bt-s1"><i></i>Banner da coleção</li><li class="bt-s2"><i></i>Novidades</li><li class="bt-s3"><i></i>Compre o look</li><li class="bt-s4"><i></i>Mais vendidos</li></ol><em>Publicar</em></div>'
 _av = [('Ana', 'Caimento perfeito, comprei o M e serviu certinho.'), ('Júlia', 'O linho é leve e a cor é igual à da foto.'), ('Bruna', 'Chegou rápido e troquei o tamanho sem custo.')]
 q_ava = '<div class="bt-ui bt-gg"><small>sualoja.com.br › camisa-de-linho</small><b>Camisa de linho off-white | Sua Loja</b><p><span class="bt-st">★★★★★</span> 4,8 · 126 avaliações · R$ 229,00</p></div><div class="bt-rev">%s</div>' % ''.join('<div class="bt-ui"><span class="bt-st">★★★★★</span><p>%s</p><small>%s</small></div>' % (b, a) for a, b in _av)
-QUADROS = [('var', 'Cor e tamanho', 'na mesma ficha, com foto e estoque em cada combinação.', q_var, 'lg'),
-           ('med', 'Tabela de medidas', 'em cada peça, para o cliente acertar o tamanho e trocar menos.', q_med, 'lg'),
-           ('pro', 'Promoções da coleção.', 'Brinde, Compre e Ganhe e desconto progressivo, configurados pelo painel.', q_pro, 'cor'),
-           ('vit', 'Vitrine por seções,', 'montada pelo painel sem esperar o desenvolvedor.', q_vit, ''),
-           ('ava', 'Avaliações com estrelas,', 'que aparecem também no resultado do Google.', q_ava, '')]
+q_avi = '<div class="bt-ui bt-avi"><p><i>%s</i><b>Vestido midi</b><small>Tamanho M · Terracota</small><em>Esgotado</em></p><p class="bt-cam">Seu e-mail</p><em class="bt-avb">Avise-me quando voltar</em><p class="bt-avn"><i></i><span><b>O tamanho M voltou</b><br><small>Aviso enviado para ana@email.com</small></span></p></div>' % roupa('vestido', False)
+QUADROS = [('var', 'Cor e tamanho na mesma ficha', 'Cada combinação tem a sua foto, o seu preço e o seu estoque.', q_var, ''),
+           ('med', 'Tabela de medidas', 'Em cada peça, para o cliente acertar o tamanho e trocar menos.', q_med, ''),
+           ('pro', 'Promoções da coleção', 'Brinde, Compre e Ganhe e desconto progressivo, configurados pelo painel.', q_pro, 'cor'),
+           ('vit', 'Vitrine por seções', 'Montada pelo painel, sem esperar o desenvolvedor.', q_vit, ''),
+           ('ava', 'Avaliações com estrelas', 'As notas das clientes aparecem também no resultado do Google.', q_ava, ''),
+           ('avi', 'Avise-me', 'O cliente deixa o contato e é avisado quando o tamanho volta ao estoque.', q_avi, '')]
 bento = quadros(QUADROS, 'Recursos para moda')
 FAQ = [('Dá para mostrar a tabela de medidas de cada peça?', 'Sim. A tabela de medidas aparece na página do produto, junto da escolha do tamanho, e pode ser diferente para cada peça ou modelagem.'),
        ('Preciso cadastrar cada cor e tamanho como um produto?', 'Não. Cada peça tem uma ficha só, e as combinações de cor, tamanho e modelagem ficam dentro dela. Você controla preço, foto e estoque de cada variação, e o cliente vê apenas o que está disponível.'),

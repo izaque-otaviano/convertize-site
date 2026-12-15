@@ -88,7 +88,7 @@ q_rx = """<div class="fx-rx"><div class="bt-ui fx-pdp">
   <p><i>%s</i><span>receita_medica.pdf<small>Anexada pelo cliente</small></span><i>%s</i></p>
   <ol><li>Amoxicilina 500 mg<span>1 un.</span></li></ol><em><span>Conferir receita</span><span>%s Liberado para separar</span></em></div></div>""" % (CAIXA, ic('upload', padrao=False), ic('check'), ic('file-text'), ic('download', padrao=False), ic('check'))
 # retirada: mapa com as lojas que têm o produto, lista e aviso de pedido pronto
-_lj = [('Loja Centro', 'Rua das Flores, 120', '1,2 km', 66, 50), ('Loja Jardins', 'Al. dos Ipês, 48', '3,4 km', 90, 64), ('Loja Vila Nova', 'Av. do Lago, 900', '5,8 km', 76, 88)]
+_lj = [('Loja Centro', 'Rua das Flores, 120', '1,2 km', 84, 46), ('Loja Jardins', 'Al. dos Ipês, 48', '3,4 km', 90, 70), ('Loja Vila Nova', 'Av. do Lago, 900', '5,8 km', 80, 90)]
 _ruas = 'M0 70h520M0 170h520M0 250h520M90 0v320M210 0v320M330 0v320M440 0v320M0 20l520 250M130 320 420 0'
 q_ret = """<div class="fx-ret"><div class="fx-map"><svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice"><path d="%s"/></svg><i class="fx-eu"></i>%s</div>
  <div class="bt-ui fx-lst"><p><i>%s</i><b>CEP 01310-100</b><small>3 lojas com Losartana 50 mg</small></p><ul>%s</ul></div>
@@ -112,11 +112,15 @@ q_ent = """<div class="fx-ent"><div class="fx-raio"><div class="fx-geo"><svg vie
 _cb = [('Pedido #66213', 'R$ 68,80 · entregue', '3,44'), ('Pedido #66198', 'R$ 104,40 · entregue', '5,22'), ('Pedido #66170', 'R$ 42,00 · entregue', '2,10')]
 q_cb = """<div class="fx-cb"><div class="fx-vale"><small>Saldo em vale</small><b>R$ <span>0,00</span></b><p>%s<span>Ana · Sua Farmácia</span></p></div>
  <ul class="bt-ui">%s</ul></div>""" % (ic('wallet'), ''.join('<li data-v="%s"><span><b>%s</b><small>%s</small></span><em>+R$ %s</em></li>' % (v, a, b, v) for a, b, v in _cb))
-QUADROS = [('rx', 'Receita por SKU.', 'Você escolhe quais produtos exigem receita, e o arquivo chega anexado ao pedido.', q_rx, 'lg'),
-           ('ret', 'Retire na loja', 'que o cliente escolher, entre as que têm o produto.', q_ret, 'lg'),
-           ('est', 'Estoque por loja,', 'atualizado pelo seu ERP. Só aparecem as lojas que têm o produto.', q_est, 'cor'),
-           ('ent', 'Entrega própria', 'por raio, bairro ou faixa de CEP, com janela agendada e limite por dia.', q_ent, ''),
-           ('cb', 'Cashback', 'em vale: um percentual de cada produto volta para a próxima compra.', q_cb, '')]
+_gr = [('Cliente sem grupo', '38,90', 'Bruno', 'sem grupo'), ('Convênio Empresa Azul', '31,90', 'Ana', 'Convênio Empresa Azul'), ('Funcionários da rede', '29,90', 'Carla', 'Funcionários da rede')]
+q_grp = '<div class="bt-ui fx-grp"><p><b>Losartana potássica 50 mg</b><small>Preço por grupo de clientes</small></p><ul>%s</ul><p><i>A</i><span><u>Ana</u> entra e vê</span><b>R$ 31,90</b></p></div>' % ''.join(
+    '<li data-n="%s"><span>%s</span><b>R$ %s</b></li>' % (n, g, v) for g, v, n, _ in _gr)
+QUADROS = [('rx', 'Receita por SKU', 'Você escolhe quais produtos exigem receita, e o arquivo chega anexado ao pedido.', q_rx, ''),
+           ('ret', 'Retire na loja', 'O cliente escolhe a unidade entre as que têm o produto.', q_ret, ''),
+           ('est', 'Estoque por loja', 'O saldo de cada unidade é atualizado pelo seu ERP via API.', q_est, 'cor'),
+           ('ent', 'Entrega própria', 'Por raio, bairro ou faixa de CEP, com janela agendada e limite por dia.', q_ent, ''),
+           ('cb', 'Cashback', 'Um percentual de cada produto volta como vale para a próxima compra.', q_cb, ''),
+           ('grp', 'Preço por grupo', 'Preço especial para convênios e outros grupos de clientes.', q_grp, '')]
 FAQ = [('O que é PBM?', 'PBM é o Programa de Benefício em Medicamentos. A indústria subsidia parte do preço para o paciente pagar menos e manter o tratamento.'),
        ('Quais PBMs estão integrados?', 'São 4 PBMs integrados ao carrinho: Interplayers, e-Pharma, Funcional e Zicard (com Dermaclub). A adesão a cada programa é feita entre a sua farmácia e o parceiro. Para convênio de empresa, use preço especial por grupo de clientes.'),
        ('Quando o desconto é aplicado?', 'No carrinho, antes do pagamento. O programa valida o CPF e o EAN do produto, a autorização sai com o pedido, a captura com a nota fiscal e o estorno no cancelamento.'),
