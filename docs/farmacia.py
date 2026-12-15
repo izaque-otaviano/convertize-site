@@ -13,10 +13,10 @@ CAIXA = cartela()
 PASSOS = ['CPF', 'Consulta', 'Desconto', 'Compra']
 I_ID, I_PIL, I_USR, I_TAG, I_BAG = ic('id-card'), ic('pill'), ic('user-plus'), ic('tag'), ic('shopping-bag')
 I_LOJA = ic('loja')
-MINI = '<p class="fa-mini">' + ''.join('<img src="assets/pbm/%s.png" alt="">' % n for n in ('interplayers', 'epharma', 'funcional', 'dermaclub')) + '</p>'
+MINI = '<p class="fa-mini">' + ''.join('<img src="assets/pbm/%s.png" alt="">' % n for n in ('interplayers', 'epharma', 'funcional')) + '<b>Zicard</b></p>'
 # (lado, passo em que acende, ícone, título, texto, extra)
 AVISOS = [('e', 1, I_ID, 'CPF informado', 'O cliente se identifica no produto', ''),
-          ('e', 2, I_USR, 'Primeira vez no programa?', 'O cadastro é feito ali mesmo', ''),
+          ('e', 2, I_USR, 'CPF e EAN conferidos', 'O programa valida ainda no carrinho', ''),
           ('e', 3, I_TAG, 'Desconto de laboratório', 'Losartana 50 mg · −R$ 15,56', ''),
           ('d', 2, I_PIL, 'Programa consultado', 'Benefício ativo para este remédio', MINI),
           ('d', 4, I_BAG, 'Pedido #66212 confirmado', 'Pix · R$ 23,34 com o desconto', ''),
@@ -40,15 +40,16 @@ palco = '''<div class="fa-palco" aria-hidden="true" data-sem-pausa><div class="f
   <div class="fa-mao"><img src="assets/celular-mao.webp" alt="" width="930" height="1260">%s</div>
   <ol class="fa-ps">%s</ol>
 </div></div>''' % (avisos, tela, ''.join('<li>%s</li>' % x for x in PASSOS))
-LOGOS = [('interplayers', 'Interplayers'), ('epharma', 'ePharma'), ('funcional', 'Funcional Card'), ('dermaclub', 'Dermaclub')]
-logos = ''.join('<li><img src="assets/pbm/%s.png" alt="%s" loading="lazy"></li>' % x for x in LOGOS)
+LOGOS = [('interplayers', 'Interplayers'), ('epharma', 'e-Pharma'), ('funcional', 'Funcional')]
+# a Zicard ainda não tem arquivo de logo: entra como nome, e o Dermaclub aparece como programa que roda por ela
+logos = ''.join('<li><img src="assets/pbm/%s.png" alt="%s" loading="lazy"></li>' % x for x in LOGOS) + '<li class="fa-zi"><b>Zicard</b><small>com <img src="assets/pbm/dermaclub.png" alt="Dermaclub" loading="lazy"></small></li>'
 
 # ---------- recursos ----------
 busca = '<div class="fa-bx"><div class="fa-q">%s<span></span><u></u></div><ul>%s</ul><p></p></div>' % (ic('search'), ('<li><i>%s</i><span></span><small></small></li>' % CAIXA) * 3)
 RECEITA = '''<svg class="rp fa-rx" viewBox="0 0 160 200" aria-hidden="true"><path class="t" d="M22 10h116v180H22Z"/><path class="l" d="M36 30h40M36 40h28M106 26h18v18h-18ZM40 70l8 16m-8 0 8-16M40 70h7a5 5 0 0 1 0 10h-7"/>
 <path class="l" d="M62 76h62M62 88h50M36 104h88M36 116h70M36 128h80"/><path class="l" d="M36 166c8-10 14 6 22-4s12 8 20-2"/><path class="l" d="M92 172h34"/>
 <g class="selo"><circle class="o" cx="112" cy="154" r="17"/><path class="l" d="m104 154 6 6 11-12"/></g></svg>'''
-rec = '%s<div class="fa-rc"><b>Pedido #66212</b><ol>%s</ol></div>' % (RECEITA, ''.join('<li><i>%s</i><p>%s<small>%s</small></p></li>' % (ic('check'), a, b) for a, b in [('Receita anexada', 'receita_medica.pdf'), ('Análise do farmacêutico', 'Conferência de CRM, data e dosagem'), ('Receita validada', 'Pedido liberado para separação')]))
+rec = '%s<div class="fa-rc"><b>Pedido #66212</b><ol>%s</ol></div>' % (RECEITA, ''.join('<li><i>%s</i><p>%s<small>%s</small></p></li>' % (ic('check'), a, b) for a, b in [('Receita anexada', 'receita_medica.pdf'), ('Chegou com o pedido', 'O arquivo fica no pedido, no painel'), ('Conferida pela equipe', 'Antes de separar o pedido')]))
 # receita manipulada: o pote enche de cápsulas enquanto o pedido passa pelas etapas
 import random as _r
 _r.seed(7)
@@ -66,46 +67,63 @@ manip = '''%s<div class="fa-mp"><ol class="fa-et">%s</ol>
   <div class="fa-msg">%s</div>
   <div class="fa-orc"><p><b>Melatonina 3 mg</b><small>60 cápsulas · fórmula manipulada</small></p><strong>R$ 64,90</strong><em><span>Aprovar orçamento</span><span>Orçamento aprovado</span></em></div></div>''' % (
     POTE, ''.join('<li><i></i>%s</li>' % e for e in ETAPAS), ''.join('<p><i>%s</i><span><b>%s</b><small>%s</small></span></p>' % (ic('check'), a, b) for a, b in MSG))
-uso = '<div class="fa-uso"><b>Losartana potássica 50 mg</b><small>Uso contínuo · envio a cada 30 dias</small><ol>%s</ol><p></p><div><span>15 dias</span><span class="on">30 dias</span><span>60 dias</span></div></div>' % ('<li></li>' * 30)
+# televendas: o balconista monta o carrinho e manda o link de pagamento pelo WhatsApp
+TV_IT = [('Losartana potássica 50 mg', '30 comprimidos', 'R$ 38,90'), ('Vitamina D3 2.000 UI', '60 cápsulas', 'R$ 29,90')]
+TV_MSG = [('Carrinho montado', 'O balconista escolhe os itens com o cliente'), ('Link enviado no WhatsApp', 'O link leva direto ao pagamento'), ('Pagamento aprovado', 'Pix · pedido #66213 na fila de separação')]
+tv = '<div class="fa-tv"><p class="fa-tvh"><b>Carrinho da Ana</b><small>Montado pela loja</small></p><ul>%s</ul><p class="fa-tvt"><span>Total</span><b>R$ 68,80</b></p><div class="fa-msg">%s</div></div>' % (
+    ''.join('<li><i>%s</i><span><b>%s</b><small>%s</small></span><strong>%s</strong></li>' % (CAIXA, a, b, c) for a, b, c in TV_IT),
+    ''.join('<p><i>%s</i><span><b>%s</b><small>%s</small></span></p>' % (ic('check'), a, b) for a, b in TV_MSG))
 
-FASES = [('Fundação', 'A farmácia no ar do jeito certo', 'Catálogo com validade e lote, busca por princípio ativo, receita digital e PBM no checkout desde o primeiro dia.', 'etapa-2-criar'),
-         ('Expansão', 'Lojas e online na mesma operação', 'Retirada na loja, envio a partir da unidade mais próxima, estoque unificado e assinaturas de uso contínuo.', 'omni'),
-         ('Crescimento', 'Dados para vender melhor', 'Recomendação pelo histórico, fidelidade, campanhas e o benefício certo aplicado automaticamente em cada canal.', 'b2c')]
-CAP = [('barcode', 'Validade e lote', 'Controle de prazo e lote por unidade, para nunca vender um item vencido ou indisponível.'),
-       ('store', 'Retire na loja', 'O cliente compra de casa e retira na farmácia mais perto, no dia e horário que escolher.'),
-       ('inventory-management', 'Estoque unificado', 'Lojas e e-commerce enxergam o mesmo saldo, e o pedido sai do ponto mais eficiente.'),
-       ('mobile', 'Aplicativo próprio', 'Mesmo catálogo, estoque e checkout do site, com aviso na hora da recompra.'),
-       ('chat', 'Loja WhatsApp', 'O cliente pede pela conversa e acompanha cada etapa do pedido por lá.'),
-       ('security', 'Dados de saúde protegidos', 'Receitas e dados sensíveis tratados conforme a LGPD, com acesso controlado.')]
-FAQ = [('O que é PBM?', 'PBM é o Programa de Benefício em Medicamentos. A indústria, ou uma empresa para os seus funcionários, subsidia parte do preço para o paciente pagar menos e manter o tratamento.'),
-       ('Quando o desconto é aplicado?', 'Na hora da compra. O cliente informa o CPF na página do produto ou no carrinho, o programa confirma o benefício e o preço já aparece com o desconto antes do pagamento.'),
-       ('Quais PBMs estão integrados?', 'Interplayers, ePharma, Funcional Card e Dermaclub. A adesão a cada programa é feita entre a sua farmácia e o parceiro, e a Convertize orienta o caminho.'),
-       ('O desconto vale no app e no balcão?', 'Sim. A consulta acontece onde o pedido é montado, então a mesma condição vale no site, no aplicativo e na loja física.'),
-       ('O cliente consegue enviar a receita pelo site?', 'Sim. Ele anexa a foto ou o PDF da receita no checkout, e o farmacêutico responsável valida antes de liberar o pedido.'),
+FASES = [('Fundação', 'A farmácia no ar do jeito certo', 'Catálogo com receita por SKU, busca tolerante a erro, PBM e gestão de pedidos. Uma base certa para crescer sem retrabalho.', 'etapa-2-criar'),
+         ('Expansão', 'Lojas e online na mesma operação', 'Clique e Retire, envio pela loja mais próxima, estoque por loja atualizado pelo ERP e entrega própria por raio.', 'omni'),
+         ('Crescimento', 'Dados para vender melhor', 'Recomendação por co-compra, cashback em vale, televendas e preço especial por grupo de clientes.', 'b2c')]
+CAP = [('document', 'Receita por SKU', 'Exija a receita produto a produto e receba o arquivo anexado ao pedido.'),
+       ('store', 'Retire na loja', 'O cliente escolhe a loja entre as que têm o produto e retira quando o pedido estiver pronto.'),
+       ('inventory-management', 'Estoque por loja', 'Cada unidade tem o seu saldo, atualizado pelo ERP via API, e só as lojas com o produto aparecem para o cliente.'),
+       ('delivery', 'Entrega própria', 'Frete por raio, bairro ou faixa de CEP de cada loja, com janela agendada e limite por dia.'),
+       ('phone', 'Televendas', 'O atendente entra como cliente, monta o carrinho com o preço permitido e envia o link de pagamento.'),
+       ('renew', 'Cashback', 'Um percentual de cada produto volta como vale para a próxima compra.')]
+FAQ = [('O que é PBM?', 'PBM é o Programa de Benefício em Medicamentos. A indústria subsidia parte do preço para o paciente pagar menos e manter o tratamento.'),
+       ('Quais PBMs estão integrados?', 'São 4 PBMs integrados ao carrinho: Interplayers, e-Pharma, Funcional e Zicard (com Dermaclub). A adesão a cada programa é feita entre a sua farmácia e o parceiro. Para convênio de empresa, use preço especial por grupo de clientes.'),
+       ('Quando o desconto é aplicado?', 'No carrinho, antes do pagamento. O programa valida o CPF e o EAN do produto, a autorização sai com o pedido, a captura com a nota fiscal e o estorno no cancelamento.'),
+       ('O desconto do PBM vale no balcão?', 'Não. O desconto funciona no site e em qualquer frente conectada pela API da loja. No balcão, a venda segue pelo sistema da sua loja física.'),
+       ('O cliente consegue enviar a receita pelo site?', 'Sim. Ele anexa a foto ou o PDF da receita no produto ou no carrinho. O arquivo chega junto com o pedido no painel, e a sua equipe confere antes de separar.'),
        ('O cliente pode enviar receita para manipulação?', 'Pode. Ele envia a foto da receita pela loja, a farmácia analisa e responde com o orçamento, e o cliente aprova e paga sem sair do site. Depois acompanha a fórmula até a entrega ou a retirada.'),
+       ('A plataforma segue as regras da Anvisa?', 'A plataforma dá as ferramentas: receita obrigatória por SKU, arquivo da receita anexado ao pedido e tarja como especificação do produto. A conformidade com a Anvisa (farmacêutico responsável, retenção de receita, AFE) é da farmácia, e a gente configura a loja de acordo com ela.'),
+       ('A busca encontra pelo princípio ativo?', 'Encontra quando ele está cadastrado no produto, nas palavras-chave ou como filtro. A busca lê nome, marca, categoria e palavras-chave e tolera erro de digitação.'),
+       ('Integra com o meu ERP?', 'Integra pela API: o estoque e o preço de cada loja chegam do seu ERP. As integrações nativas são Bling, Linx Microvix (produtos) e Millennium.'),
+       ('Por que a Convertize e não outra plataforma?', 'PBM, envio pela loja mais próxima e televendas vêm da própria plataforma, e um time dedicado cuida da sua loja do projeto ao go-live.'),
+       ('Consigo migrar sem perder o Google?', 'Trazemos catálogo, clientes e saldo de fidelidade (como vale) e redirecionamos as URLs antigas para não perder posições no Google.'),
        ('Quanto tempo leva para a loja entrar no ar?', 'Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento.')]
 
 corpo = '''<main id="conteudo" class="md">
   <section class="cv-sheet md-h" aria-labelledby="t-farmacia">
     <p class="cv-eyebrow">Farmácias e drogarias</p>
-    <h1 class="cv-h1" id="t-farmacia">O desconto do PBM aplicado direto no carrinho.</h1>
-    <p class="cv-lg cv-muted">Programas de benefício integrados ao site, ao aplicativo e ao balcão, com busca por princípio ativo, receita digital e recompra de uso contínuo. A Convertize cuida do layout, da plataforma e da implantação.</p>
-    <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#pbm">Como funciona o PBM</a></div>
+    <h1 class="cv-h1" id="t-farmacia">O e-commerce da sua rede de farmácias, entregando da loja mais próxima.</h1>
+    <p class="cv-lg cv-muted">Desconto PBM validado pelo CPF no carrinho, receita anexada ao pedido, Clique e Retire e entrega própria a partir de cada loja. Tecnologia própria e time dedicado, do projeto ao go-live.</p>
+    <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#pbm">Ver como o PBM funciona</a></div>
     %(palco)s
+    <p class="fa-nota">Exemplo ilustrativo, com preços e pedido fictícios.</p>
+  </section>
+
+  <section class="cv-sheet md-diz fa-omni" aria-labelledby="t-omni">
+    <div><p class="cv-eyebrow">Omnichannel para redes</p><h2 class="cv-h2" id="t-omni">Cada loja da rede vira estoque, ponto de retirada e balcão online.</h2></div>
+    <div><p>O cliente compra no site e o pedido sai da loja mais próxima que tem o produto, calculada pela distância do CEP. Se ele preferir, retira na loja que escolher. O estoque de cada unidade é atualizado pelo seu ERP via API, e o balconista vende pelo site quando o cliente chama no WhatsApp.</p>
+      <ul>%(omni)s</ul></div>
   </section>
 
   <section class="cv-sheet fa-lg" aria-labelledby="t-logos">
-    <h2 id="t-logos">Programas de benefício integrados à Convertize</h2>
+    <h2 id="t-logos">4 PBMs integrados ao carrinho</h2>
     <ul>%(logos)s</ul>
   </section>
 
   <section class="cv-sheet md-diz" id="pbm">
     <h2 class="cv-h2">Quando o remédio pesa, o tratamento para.</h2>
-    <div><p>Hipertensão, diabetes e colesterol pedem o mesmo remédio por anos. Quando o preço aperta, o paciente espaça a dose ou deixa de comprar, e a farmácia perde uma venda que era certa todo mês.</p><p>Com o PBM, o desconto do laboratório entra na hora da compra, só com o CPF. O cliente paga menos, continua o tratamento e volta para comprar de novo.</p></div>
+    <div><p>Hipertensão, diabetes e colesterol pedem o mesmo remédio por anos. Quando o preço aperta, o paciente espaça a dose ou deixa de comprar, e a farmácia perde uma venda que era certa todo mês.</p><p>Com o PBM, o desconto do laboratório é validado pelo CPF no carrinho, antes do pagamento. O cliente paga menos, continua o tratamento e volta para comprar de novo.</p></div>
   </section>
 
   <section class="cv-sheet cv-section" id="recursos" aria-labelledby="t-recursos">
-    <div class="cv-head left"><h2 class="cv-h2" id="t-recursos">O que uma farmácia digital precisa resolver</h2><p class="cv-lg cv-muted">Encontrar o remédio, seguir as regras e garantir a próxima compra.</p></div>
+    <div class="cv-head left"><h2 class="cv-h2" id="t-recursos">O que uma farmácia digital precisa resolver</h2><p class="cv-lg cv-muted">Encontrar o remédio, receber a receita e vender também pelo balcão.</p></div>
     %(l1)s
     %(l2)s
     %(l4)s
@@ -113,7 +131,7 @@ corpo = '''<main id="conteudo" class="md">
   </section>
 
   <section class="cv-sheet cv-section" id="fases" aria-labelledby="t-fases">
-    <div class="cv-head"><h2 class="cv-h2" id="t-fases">Um caminho em três fases</h2><p class="cv-lg cv-muted">Comece com uma base dentro das regras e cresça no ritmo da sua rede.</p></div>
+    <div class="cv-head"><h2 class="cv-h2" id="t-fases">Um caminho em três fases</h2><p class="cv-lg cv-muted">Comece com uma base certa e cresça no ritmo da sua rede.</p></div>
     %(fases)s
   </section>
 
@@ -129,13 +147,13 @@ corpo = '''<main id="conteudo" class="md">
 
   @@CONTATO@@
 </main>
-''' % dict(palco=palco, logos=logos,
-    l1=linha('busca', 'O remédio certo, do jeito que o cliente procura', 'Pelo nome, pela marca, pelo princípio ativo, pelo sintoma ou com erro de digitação. A busca entende o que o cliente quis dizer.', ['Princípio ativo, marca e sinônimo', 'Correção de erros de digitação'], busca),
-    l2=linha('receita', 'Receita digital, dentro das regras', 'O cliente anexa a receita no checkout e o farmacêutico responsável valida antes do envio. O processo continua seguro, só que sem papel no balcão.', ['Validação pelo farmacêutico responsável', 'Retenção de receita na retirada'], rec, 'inv'),
+''' % dict(palco=palco, logos=logos, omni=''.join('<li>%s%s</li>' % (marca, x) for x in ['Pedido sai da loja mais próxima com estoque, sem passar pelo CD.', 'Entrega própria por raio ou bairro, com janela agendada e limite por dia.', 'Balconista monta o carrinho e envia o link de pagamento.']),
+    l1=linha('busca', 'O remédio certo, do jeito que o cliente procura', 'Por nome, marca ou princípio ativo cadastrado no produto, e mesmo com erro de digitação. O cliente chega ao remédio certo sem saber escrever o nome direito.', ['Nome, marca e princípio ativo cadastrado', 'Tolera erro de digitação'], busca),
+    l2=linha('receita', 'Receita anexada ao pedido', 'O cliente tira foto da receita e anexa no produto ou no carrinho. Você pode exigir a receita SKU a SKU, e ela chega anexada ao pedido no painel para a sua equipe conferir antes de separar.', ['Receita exigida produto a produto', 'Arquivo no pedido, no painel da loja'], rec, 'inv'),
     l4=linha('manip', 'Receita manipulada, do envio à entrega', 'O cliente envia a foto da receita pela loja, a farmácia responde com o orçamento e ele aprova e paga ali mesmo. Depois é só acompanhar a fórmula até a entrega.', ['Orçamento enviado pela própria loja', 'Cada etapa avisada ao cliente'], manip),
-    l3=linha('uso', 'Uso contínuo comprado no automático', 'Quem toma o mesmo remédio todo mês escolhe a frequência uma vez. A reposição sai sozinha e o tratamento não fica sem remédio.', ['Frequência de 7 a 90 dias', 'Desconto fixo para assinantes'], uso, 'inv'),
+    l3=linha('tv', 'O cliente chama no WhatsApp, o balconista fecha a venda', 'O atendente entra como cliente, monta o carrinho com o preço permitido e envia o link que leva direto ao pagamento.', ['Carrinho montado pela loja', 'Link de pagamento pelo WhatsApp'], tv, 'inv'),
     fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ))
 
-monta('farmacia', 'E-commerce para farmácias com PBM integrado | Convertize',
-      'Plataforma de e-commerce para farmácias e drogarias com PBM no carrinho (Interplayers, ePharma, Funcional Card e Dermaclub), receita digital, busca por princípio ativo e recompra.',
-      corpo, FAQ, 'Vamos colocar o PBM no seu checkout.', 'Um especialista da Convertize conversa com você sobre PBM, receita e retirada na loja.')
+monta('farmacia', 'Plataforma de e-commerce para farmácia com PBM | Convertize',
+      'E-commerce para redes de farmácia: desconto PBM no carrinho, a loja mais próxima entregando, Clique e Retire, receita anexada ao pedido e televendas. Fale com um especialista.',
+      corpo, FAQ, 'Vamos colocar a sua rede para vender pelo site?', 'Conte quantas lojas você tem e qual ERP usa. Mostramos o PBM, a retirada e a entrega pela loja mais próxima funcionando.')

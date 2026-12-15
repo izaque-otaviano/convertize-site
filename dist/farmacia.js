@@ -38,9 +38,9 @@
 
   /* busca: digita, e os resultados sobem juntos */
   const bx = document.querySelector('.fa-bx'), q = bx.querySelector('.fa-q span'), li = [...bx.querySelectorAll('li')], nota = bx.querySelector('p');
-  const BUS = [['dor de cabeça', [['Dipirona monoidratada 500 mg', '10 comprimidos'], ['Paracetamol 750 mg', '20 comprimidos'], ['Ibuprofeno 400 mg', '10 cápsulas']], 'Encontrado pelo <b>sintoma</b>'],
-    ['losartana', [['Losartana potássica 50 mg', '30 comprimidos'], ['Losartana potássica 100 mg', '30 comprimidos'], ['Losartana + hidroclorotiazida', '30 comprimidos']], 'Encontrado pelo <b>princípio ativo</b>'],
-    ['protetor solr', [['Protetor solar FPS 50', '200 ml'], ['Protetor solar facial FPS 60', '50 g'], ['Protetor solar infantil FPS 50', '120 ml']], 'Você quis dizer <b>protetor solar</b>']];
+  const BUS = [['dipirona', [['Dipirona monoidratada 500 mg', '10 comprimidos'], ['Dipirona monoidratada 1 g', '10 comprimidos'], ['Dipirona gotas 500 mg/ml', '20 ml']], 'Encontrado pelo <b>nome</b>'],
+    ['losartana', [['Losartana potássica 50 mg', '30 comprimidos'], ['Losartana potássica 100 mg', '30 comprimidos'], ['Losartana + hidroclorotiazida', '30 comprimidos']], 'Encontrado pelo <b>princípio ativo</b> cadastrado'],
+    ['protetor solr', [['Protetor solar FPS 50', '200 ml'], ['Protetor solar facial FPS 60', '50 g'], ['Protetor solar infantil FPS 50', '120 ml']], 'Achou mesmo com <b>erro de digitação</b>']];
   let r = 0, c = 0, fase = 'digita';
   const mostra = (n) => { const [t, it, no] = BUS[n]; q.textContent = t; li.forEach((e, k) => { e.children[1].textContent = it[k][0]; e.children[2].textContent = it[k][1]; }); nota.innerHTML = no; bx.classList.add('on'); };
   mostra(0);
@@ -65,10 +65,10 @@
     ee = (ee + 1) % 5; etapa(); return [1400, 2600, 1900, 2600, 3400][ee];
   });
 
-  /* uso contínuo: os comprimidos acabam e a reposição sai antes */
-  const u = document.querySelector('.fa-uso'), cp = [...u.querySelectorAll('li')], av = u.querySelector('p');
-  const M = [[0, 'Caixa nova em uso'], [10, 'Faltam 20 dias'], [19, 'Faltam 11 dias'], [26, 'A próxima caixa já saiu para entrega'], [30, 'Chegou antes de acabar']]; let m = 1;
-  const mes = () => { const [d, t] = M[m]; cp.forEach((e, k) => { e.classList.toggle('on', k < d); e.classList.toggle('env', k === 25 && d > 25); }); if (av.textContent !== t) { av.classList.add('sai'); setTimeout(() => { av.textContent = t; av.classList.remove('sai'); }, 280); } };
-  av.textContent = M[m][1]; mes();
-  if (!reduz) ciclo(u.parentNode, 1800, () => { m = (m + 1) % M.length; mes(); return m > 2 ? 2600 : 1900; });
+  /* televendas: carrinho montado, link enviado, pagamento aprovado */
+  const tv = document.querySelector('.fa-tv'), tm = [...tv.querySelectorAll('.fa-msg p')]; let tk = 0;
+  const tvp = () => { so(tm, tk); tv.classList.toggle('pago', tk === 2); };
+  tvp();
+  if (reduz) { tk = 2; tvp(); }
+  else ciclo(tv.parentNode, 1800, () => { tk = (tk + 1) % 3; tvp(); return [2400, 2400, 3200][tk]; });
 })();
