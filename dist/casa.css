@@ -69,3 +69,10 @@
   .ca-cli{flex-direction:column;gap:14px;text-align:center;padding-top:36px}
   :is(.md-cred,.md-seg,.md-volt){height:auto;padding:24px 14px}:is(.ca-ck,.ca-cart,.ca-vt){padding:18px 16px}.ca-pt span{min-height:44px;padding:6px 4px;font-size:12px}.ca-pt small{font-size:10.5px;white-space:nowrap}.ca-et em{font-size:12px}
 }
+
+/* ---------- Feita para o dia a dia: ajustes das telas (base no kit ui- de segmento.css) ---------- */
+.q-kit.cor{--qc:#ecd7bd}
+.cq-cep{display:flex;align-items:center;gap:8px;margin-top:12px!important;padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px #e1dcd4;font-size:12.5px}.cq-cep svg{width:16px;height:16px}
+.cq-kit .ui-rw{opacity:.5}.cq-kit .ui-rw.in{opacity:1;background:#fff;box-shadow:inset 0 0 0 1px #e6e1d9}
+.cq-cam{display:flex;align-items:center;height:38px;margin-top:14px!important;padding:0 12px;border-radius:10px;box-shadow:inset 0 0 0 1px #e1dcd4;font-size:12.5px;color:var(--mut)}
+.cq-avi.s1 .cq-cam,.cq-avi.s2 .cq-cam{color:var(--ink)}

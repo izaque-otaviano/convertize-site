@@ -1,0 +1,7 @@
+/* Página de distribuidores: ajustes das telas (base no kit ui- de segmento.css) */
+.q-orc.cor{--qc:#f3dcc4}
+.dq-st{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;margin-top:10px!important;height:38px;border-radius:19px;box-shadow:inset 0 0 0 1px #e1dcd4;text-align:center}.dq-st i{font-style:normal;font-size:17px;color:var(--mut)}.dq-st b{font-size:13px;font-variant-numeric:tabular-nums}
+.dq-et .ui-rw{opacity:.45}.dq-et .ui-rw>i{color:transparent;box-shadow:inset 0 0 0 1px #cfc9c0;border-radius:50%;width:24px;height:24px}.dq-et .ui-rw>i svg{width:12px;height:12px;stroke-width:2.6}
+.dq-et .ui-rw.ja,.dq-et .ui-rw.on{opacity:1}.dq-et .ui-rw.ja>i,.dq-et .ui-rw.on>i{background:var(--logo-orange);color:#fff;box-shadow:none}
+.dq-at{opacity:.3;transition:opacity .4s}.dq-ata.rev .dq-at{opacity:1}.dq-ata.rev .ui-tt b{color:#b35a2e}
+.dq-crd.cheio .ui-pg>u>u{background:#c9372c}

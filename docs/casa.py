@@ -34,12 +34,32 @@ volt = '''<div class="ca-vt"><div class="ca-vh"><i>%s</i><p><b>Micro-ondas 32 L<
 FASES = [('Fundação', 'A loja no ar com o catálogo certo', 'Layout sob medida, ficha técnica completa, voltagem como variação e integração com o ERP e as formas de pagamento da loja.', 'etapa-2-criar'),
          ('Expansão', 'A loja física vendendo junto', 'Retirada na loja, televendas e Loja WhatsApp usando o mesmo estoque, com crediário e seguro em todos os canais.', 'omni'),
          ('Crescimento', 'Mais sortimento e mais canais', 'Marketplaces, marcas parceiras e campanhas para aumentar o ticket de quem já compra com você.', 'marketplace')]
-CAP = [('search', 'Busca por modelo', 'Encontra pelo nome, pela marca, pelo modelo e pela medida, com erro de digitação e tudo.'),
-       ('store', 'Retire na loja', 'O cliente compra no site e retira na loja mais perto, sem esperar o frete de um produto grande.'),
-       ('phone', 'Televendas', 'O vendedor monta o pedido por telefone ou mensagem, com crediário e seguro no mesmo checkout.'),
-       ('chat', 'Loja WhatsApp', 'O cliente tira a dúvida e compra na conversa, e acompanha o pedido por lá.'),
-       ('mobile', 'Aplicativo próprio', 'Mesmo catálogo, preço e checkout do site, com o crediário na palma da mão.'),
-       ('shopping--catalog', 'Marketplaces', 'Venda também em marketplaces e com marcas parceiras, com o estoque sob controle.')]
+# ---------- quadros do dia a dia (padrão telas-demo, kit ui-) ----------
+I_CK = ic('check')
+_pr = [('lamp-floor', 'Luminária de piso', 'R$ 389,00'), ('microwave', 'Micro-ondas 32 L', 'R$ 749,00'), ('armchair', 'Poltrona', 'R$ 1.290,00')]
+q_lst = """<div class="bt-ui ui cq-lst"><p class="ui-h"><b>Lista de casamento</b><small>Ana e Pedro · 12 de abril</small></p><p class="ui-pg"><u><u></u></u><span></span></p>
+ <ul class="ui-ls">%s</ul></div>""" % ''.join('<li class="ui-rw"><i>%s</i><span><b>%s</b><small>%s</small></span><em class="ui-chip">Disponível</em></li>' % (ic(i), n, v) for i, n, v in _pr)
+_fr = [('truck', 'Transportadora', '6 dias úteis', 'R$ 189,00'), ('store', 'Entrega da loja', 'Loja Centro · 2 dias úteis', 'R$ 89,00'), ('map-pin', 'Retire na loja', 'Pronto hoje', 'Grátis')]
+q_frt = """<div class="bt-ui ui cq-frt"><p class="ui-h"><b>Frete e prazo</b><small>Geladeira frost free 375 L · 78 kg</small></p><p class="cq-cep">%s<b>CEP 13560-000</b></p>
+ <ul class="ui-ls">%s</ul></div>""" % (ic('map-pin'), ''.join('<li class="ui-rw"><i>%s</i><span><b>%s</b><small>%s</small></span><strong>%s</strong></li>' % (ic(i), n, s, v) for i, n, s, v in _fr))
+_kt = [('tv', 'Smart TV 55″', '2.799,00'), ('package', 'Suporte de parede', '149,00'), ('plug-zap', 'Cabo HDMI 2 m', '59,00')]
+q_kit = """<div class="bt-ui ui cq-kit"><p class="ui-h"><b>Compre junto</b><small>Quem leva a TV também leva</small></p><ul class="ui-ls">%s</ul>
+ <p class="ui-tt"><span>Total</span><s>R$ 3.007,00</s><b></b></p></div>""" % ''.join('<li class="ui-rw"><i>%s</i><span><b>%s</b></span><strong>R$ %s</strong></li>' % (ic(i), n, v) for i, n, v in _kt)
+_tm = [('Carrinho montado', 'O vendedor escolhe com o cliente'), ('Link enviado no WhatsApp', 'O link leva direto ao pagamento'), ('Pagamento aprovado', 'Crediário · pedido #66270')]
+q_tv = """<div class="bt-ui ui cq-tv"><p class="ui-h"><b>Carrinho do Sr. Jorge</b><small>Montado pela loja</small></p>
+ <ul class="ui-ls"><li class="ui-rw"><i>%s</i><span><b>Lavadora 12 kg</b><small>127 V</small></span><strong>R$ 2.199,00</strong></li><li class="ui-rw"><i>%s</i><span><b>Seguro 12 meses</b></span><strong>R$ 179,00</strong></li></ul>
+ <p class="ui-tt"><span>12x no crediário</span><b>R$ 198,17</b></p><div class="ui-ms">%s</div></div>""" % (ic('washing-machine'), ic('shield-check'), ''.join('<p><i>%s</i><span><b>%s</b><small>%s</small></span></p>' % (I_CK, x, y) for x, y in _tm))
+_pd = [('#66271', 'Site', 'Smart TV 55″', '2.799,00'), ('#66272', 'Mercado Livre', 'Micro-ondas 32 L', '749,00'), ('#66273', 'Loja WhatsApp', 'Poltrona', '1.290,00')]
+q_can = """<div class="bt-ui ui cq-can"><p class="ui-h"><b>Pedidos</b><small>Todos os canais no mesmo painel</small></p>
+ <ul class="ui-ls">%s</ul></div>""" % ''.join('<li class="ui-rw" style="grid-template-columns:1fr auto"><span><b>%s · %s</b><small>%s</small></span><span style="text-align:right"><em class="ui-chip">%s</em><br><strong>R$ %s</strong></span></li>' % (n, pr, 'Pagamento aprovado', c, v) for n, c, pr, v in _pd)
+q_avi = """<div class="bt-ui ui cq-avi"><ul><li class="ui-rw" style="background:none;padding:0"><i style="background:#f6f3ee;width:40px;height:40px">%s</i><span><b>Sofá 3 lugares</b><small>Linho cinza</small></span><em class="ui-chip al">Esgotado</em></li></ul>
+ <p class="cq-cam">Seu e-mail</p><em class="ui-bt">Avise-me quando voltar</em><div class="ui-ms"><p><i>%s</i><span><b>O sofá voltou ao estoque</b><small>Aviso enviado para jorge@email.com</small></span></p></div></div>""" % (ic('sofa'), I_CK)
+QUADROS = [('lst', 'Lista de casamento', 'Os convidados compram os presentes direto na loja dos noivos.', q_lst, ''),
+           ('frt', 'Frete para produto grande', 'Transportadora, entrega da loja ou retirada, com prazo pelo CEP.', q_frt, ''),
+           ('kit', 'Compre junto', 'A TV puxa o suporte e o cabo, com preço de kit.', q_kit, 'cor'),
+           ('tv', 'Televendas', 'O vendedor monta o carrinho, com seguro e crediário, e envia o link.', q_tv, ''),
+           ('can', 'Mercado Livre no mesmo painel', 'Os pedidos de todos os canais chegam na mesma fila.', q_can, ''),
+           ('avi', 'Avise-me', 'O cliente deixa o contato e é avisado quando o produto volta.', q_avi, '')]
 FAQ = [('Dá para vender no crediário pelo site?', 'Sim. O crediário aparece como forma de pagamento no checkout, ao lado de Pix e cartão. O cliente escolhe as parcelas e conclui o pedido sem ir à loja.'),
        ('Como funciona a venda de seguro junto com o produto?', 'O seguro aparece na página do produto e na sacola. O cliente escolhe o prazo e o seguro entra no mesmo pedido, sem uma compra separada.'),
        ('Como evitar erro de voltagem?', 'A voltagem é uma variação do produto, com preço e estoque próprios. O cliente escolhe 127 V ou 220 V antes de colocar na sacola.'),
@@ -61,6 +81,8 @@ corpo = '''<main id="conteudo" class="md">
     <p>Na <b>Lojas Edmil</b>, o cliente compra no crediário e leva o seguro do produto no mesmo pedido, no site e na loja.</p>
   </section>
 
+  <figure class="cv-sheet md-gente" style="--foco:50%% 30%%"><img src="assets/casa-editorial.webp" srcset="assets/casa-editorial-m.webp 1100w, assets/casa-editorial.webp 2400w" sizes="(min-width:1240px) 1200px, 100vw" alt="Casal sorrindo sentado no sofá da sala" width="2400" height="1600" loading="lazy"></figure>
+
   <section class="cv-sheet md-diz">
     <h2 class="cv-h2">Ninguém compra uma geladeira no impulso.</h2>
     <div><p>Eletro e móveis são compras grandes e planejadas. O cliente compara modelos, confere a voltagem e quer pagar do jeito que já paga na loja física, muitas vezes no crediário.</p><p>Quando o site oferece as mesmas condições do balcão, a venda não precisa esperar o cliente ir até a loja.</p></div>
@@ -78,8 +100,8 @@ corpo = '''<main id="conteudo" class="md">
     %(fases)s
   </section>
 
-  <section class="cv-sheet cv-section" aria-labelledby="t-cap">
-    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia de uma loja de casa e eletro</h2></div>
+  <section class="cv-sheet cv-section dk t-casa" aria-labelledby="t-cap">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia <span>de uma loja de casa e eletro.</span></h2></div>
     %(cap)s
   </section>
 
@@ -94,7 +116,7 @@ corpo = '''<main id="conteudo" class="md">
     l1=linha('cred', 'Crediário da loja, direto no checkout', 'O cliente que compra no carnê na loja física encontra a mesma condição no site. Ele escolhe o crediário, vê o limite e as parcelas e fecha o pedido ali mesmo.', ['Crediário ao lado de Pix e cartão', 'Parcelas e vencimento à vista antes de pagar'], cred),
     l2=linha('seg', 'O seguro vai junto com o produto', 'Na hora de comprar a TV, o cliente já escolhe o seguro. A proteção entra no mesmo pedido e aumenta o ticket sem uma venda separada.', ['Seguro na página do produto e na sacola', 'Prazos e preços definidos pela loja'], seg, 'inv'),
     l3=linha('volt', 'A voltagem certa na primeira compra', 'Cada voltagem é uma variação do mesmo produto, com estoque e preço próprios. O cliente escolhe antes de colocar na sacola e a troca por erro diminui.', ['127 V e 220 V na mesma ficha', 'Ficha técnica completa e comparável'], volt),
-    fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ))
+    fases=fases(FASES), cap=quadros(QUADROS, 'Recursos para casa e eletro'), faq=perguntas(FAQ))
 
 monta('casa', 'E-commerce para casa, móveis e eletro com crediário e seguro | Convertize',
       'Plataforma de e-commerce para lojas de eletrodomésticos e móveis: crediário no checkout, seguro junto com o produto, voltagem como variação e implantação completa.',
