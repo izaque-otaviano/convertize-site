@@ -5,18 +5,16 @@ from casca import *
 
 # ---------- a compra da semana: os itens caem na cesta, um de cada vez ----------
 # ícones do Lucide (ISC) em 0,7px; a face só vai no contorno fechado de cada objeto
-CAFE = '<path class="f fo" d="M4 8h13v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/>'
-IT = {'leite': ('milk', [1]), 'pao': ('croissant', [4]), 'laranja': ('citrus', [0]), 'arroz': ('wheat', [1, 2, 3, 4, 5, 6, 7]),
-      'cafe': ('coffee', [], CAFE), 'ovos': ('egg', [0]), 'banana': ('banana', [1]), 'suco': ('cup-soda', [0])}
-def item(n):
-    nome, face, *extra = IT[n]
-    return ic(nome, face, extra[0] if extra else '', 'lu rp me-ic')
+IT = {'leite': 'milk', 'pao': 'croissant', 'laranja': 'citrus', 'arroz': 'wheat', 'cafe': 'coffee', 'ovos': 'egg', 'banana': 'banana', 'suco': 'cup-soda'}
+item = lambda n: ic(IT[n], cls='lu rp me-ic')
 COMPRA = [('leite', 'Leite integral 1 L', 5.49, -96, 6, 1), ('pao', 'Croissant', 9.90, -50, -8, .72), ('laranja', 'Laranja pera · 1 kg', 6.98, -8, 4, .5), ('arroz', 'Trigo em grão 1 kg', 27.90, 38, -6, .96),
           ('cafe', 'Café torrado 500 g', 18.90, 92, 8, .64), ('ovos', 'Ovos brancos · 12 un.', 12.90, -74, -4, .44), ('banana', 'Banana prata · 1 kg', 6.49, 14, 12, .84), ('suco', 'Suco integral 1 L', 11.90, 64, -10, .8)]
 cesta_itens = ''.join('<li class="%s" style="--i:%d;--c:%d;--r:%d;--ox:%dpx;--rz:%ddeg;--s:%s" data-n="%s" data-v="%.2f">%s</li>' % ('lar' if n == 'laranja' else '', k, k % 4, k // 4, ox, rz, s, t, v, item(n)) for k, (n, t, v, ox, rz, s) in enumerate(COMPRA))
 # cesta do Lucide (shopping-basket): alças atrás dos itens, corpo na frente
 CESTA_FUNDO = '<svg class="lu me-cf me-ic" viewBox="2 3 20 18" aria-hidden="true"><path d="m19 11-4-7"/><path d="m5 11 4-7"/></svg>'
-CESTA_FRENTE = '<svg class="lu me-cv me-ic" viewBox="2 3 20 18" aria-hidden="true"><path class="f" d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M2 11h20"/><path d="m15 11-1 9"/><path d="m9 11 1 9"/><path d="M4.5 15.5h15"/></svg>'
+CESTA_FRENTE = ('<svg class="lu me-cv me-ic" viewBox="2 3 20 18" aria-hidden="true"><path class="f fo" d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4Z"/>'
+    '<path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/>'
+    '<path d="M2 11h20"/><path d="m15 11-1 9"/><path d="m9 11 1 9"/><path d="M4.5 15.5h15"/></svg>')
 
 # ---------- recursos ----------
 subs = '''<div class="me-ped"><header><b>Pedido #66231</b><small>Em separação · Loja Centro</small></header><ul>

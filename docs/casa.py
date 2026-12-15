@@ -10,7 +10,7 @@ VIT = [('refrigerator', [0], 1.0, 'Geladeira frost free 375 L', 3299, 12, 249), 
        ('microwave', [0, 1], .52, 'Micro-ondas 32 L', 699, 10, 59), ('armchair', [0, 1], .6, 'Poltrona', 899, 10, 0), ('lamp-floor', [1], 1.0, 'Luminária de piso', 349, 5, 0)]
 br = lambda v: ('%.2f' % v).replace('.', ',') if v < 1000 else '{:,.2f}'.format(v).replace(',', 'X').replace('.', ',').replace('X', '.')
 vitrine = ''.join('<li style="--s:%s" data-n="%s" data-v="R$ %s" data-p="%dx de R$ %s" data-g="%s">%s</li>' % (
-    s, n, br(v), p, br(v / p), ('Seguro 12 meses + R$ %s' % br(g)) if g else '', ic(i, f, cls='lu rp')) for i, f, s, n, v, p, g in VIT)
+    s, n, br(v), p, br(v / p), ('Seguro 12 meses + R$ %s' % br(g)) if g else '', ic(i, cls='lu rp')) for i, f, s, n, v, p, g in VIT)
 etiqueta = '<div class="ca-et"><b></b><strong></strong><span></span><em>%s<i></i></em></div>' % ic('shield-check')
 
 # ---------- recursos ----------
@@ -25,11 +25,11 @@ seg = '''<div class="ca-cart"><p class="ca-h"><b>Sacola</b><small>1 produto</sma
   <div class="ca-it"><i>%s</i><span><b>Smart TV 55″</b><small>4K · 127 V</small></span><strong>R$ 2.799,00</strong></div>
   <div class="ca-it ca-sg"><i>%s</i><span><b>Seguro Smart TV</b><small>12 meses · quebra e defeito</small></span><strong>R$ 199,00</strong></div>
   <div class="ca-pt"><p>%s<b>Proteja sua TV</b></p><div><span data-v="199">12 meses<small>+ R$ 199,00</small></span><span>24 meses<small>+ R$ 329,00</small></span><span>Sem seguro</span></div></div>
-  <footer><span>Total</span><strong><span>R$ 2.799,00</span><span>R$ 2.998,00</span></strong></footer><i class="ca-dedo"></i></div>''' % (ic('tv', [1]), ic('shield-check'), ic('shield-check'))
+  <footer><span>Total</span><strong><span>R$ 2.799,00</span><span>R$ 2.998,00</span></strong></footer><i class="ca-dedo"></i></div>''' % (ic('tv'), ic('shield-check'), ic('shield-check'))
 volt = '''<div class="ca-vt"><div class="ca-vh"><i>%s</i><p><b>Micro-ondas 32 L</b><small>Escolha a voltagem da sua casa</small></p></div>
   <div class="ca-vs"><span>127 V</span><span>220 V</span><i></i></div>
   <dl><div><dt>Capacidade</dt><dd>32 L</dd></div><div><dt>Potência</dt><dd>1.400 W</dd></div><div class="ca-vd"><dt>Voltagem</dt><dd><span>127 V</span><span>220 V</span></dd></div><div class="ca-vq"><dt>Em estoque</dt><dd><span>18 unidades</span><span>4 unidades</span></dd></div></dl>
-  <p class="ca-av">%s<span>Mesma ficha, estoque e preço por voltagem</span></p></div>''' % (ic('microwave', [0, 1]), ic('plug-zap'))
+  <p class="ca-av">%s<span>Mesma ficha, estoque e preço por voltagem</span></p></div>''' % (ic('microwave'), ic('plug-zap'))
 
 FASES = [('Fundação', 'A loja no ar com o catálogo certo', 'Layout sob medida, ficha técnica completa, voltagem como variação e integração com o ERP e as formas de pagamento da loja.', 'etapa-2-criar'),
          ('Expansão', 'A loja física vendendo junto', 'Retirada na loja, televendas e Loja WhatsApp usando o mesmo estoque, com crediário e seguro em todos os canais.', 'omni'),
