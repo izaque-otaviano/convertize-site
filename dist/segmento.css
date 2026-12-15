@@ -69,13 +69,18 @@
 
 /* a seção dos cartões fica numa faixa escura para destacar os recursos */
 .cv-sheet.cv-section.dk{position:relative;margin-block:var(--section-gap);padding:clamp(48px,7vw,96px) 0;border:0;background:none}
-.cv-sheet.cv-section.dk::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#1b1b1a}
+/* cada segmento tem a sua cor de faixa: preto na moda, pastel nos outros */
+.dk{--k-bg:#1b1b1a;--k-card:#262625;--k-palco:#1f1f1e;--k-tx:#fefdfb;--k-mut:#a09c95;--k-h2m:#8d8a84;--k-rua:#353432;--k-linha:#4a4845;--k-sombra:rgba(0,0,0,.32)}
+.dk.t-pet{--k-bg:#f8e2d2;--k-card:#fdf2e9;--k-palco:#f4d8c4;--k-tx:#252525;--k-mut:#6f6a64;--k-h2m:#a88a76;--k-rua:#ebc7af;--k-linha:#d8b199;--k-sombra:rgba(120,70,30,.14)}
+.dk.t-beleza{--k-bg:#f0e1f3;--k-card:#f9f1fb;--k-palco:#e7d4ec;--k-tx:#252525;--k-mut:#6f6a64;--k-h2m:#9a84a2;--k-rua:#dbc3e3;--k-linha:#c8add2;--k-sombra:rgba(90,50,110,.14)}
+.dk.t-farmacia{--k-bg:#dcede6;--k-card:#eef6f2;--k-palco:#cfe5dc;--k-tx:#252525;--k-mut:#6f6a64;--k-h2m:#7d998d;--k-rua:#bcd8cc;--k-linha:#a5c7b9;--k-sombra:rgba(30,80,60,.14)}
+.cv-sheet.cv-section.dk::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:var(--k-bg)}
 .dk>*{position:relative}
-.dk .cv-head.left{padding:0 0 8px}.dk .cv-h2{color:#fefdfb}.dk .cv-h2 span{color:#8d8a84}
+.dk .cv-head.left{padding:0 0 8px}.dk .cv-h2{color:var(--k-tx)}.dk .cv-h2 span{color:var(--k-h2m)}
 .dk .dd{padding:0}
-.dk .bt-q{background:#262625}.dk .bt-d{background:#1f1f1e}.dk .bt-q.cor .bt-d{background:var(--qc,#d0945c)}
-.dk .bt-q h3{color:#a09c95}.dk .bt-q h3 b{color:#fefdfb}
-.dk .bt-ui{box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.dk .bt-q{background:var(--k-card)}.dk .bt-d{background:var(--k-palco)}.dk .bt-q.cor .bt-d{background:var(--qc,#d0945c)}
+.dk .bt-q h3{color:var(--k-mut)}.dk .bt-q h3 b{color:var(--k-tx)}
+.dk .bt-ui{box-shadow:0 14px 34px var(--k-sombra)}
 .dk+.cv-section{border-top:0}
 
 /* foto grande de gente logo depois da abertura */

@@ -37,12 +37,35 @@ rotina = '<figure class="md-foto"><img src="assets/beleza.jpg" alt="" loading="l
 FASES = [('Vitrine', 'A marca inteira na tela', 'Layout sob medida, fotos, texturas e modo de uso na página do produto. O catálogo organizado por pele, cabelo e necessidade é a base de tudo.', 'etapa-2-criar'),
          ('Recompra', 'O cliente volta sozinho', 'Reposição programada e benefícios para quem compra sempre. A receita do mês deixa de depender só de campanha.', 'b2c'),
          ('Comunidade', 'Quem indica também vende', 'Influenciadores, afiliados, Loja WhatsApp e marketplaces levam a marca aonde a conversa já acontece.', 'marketplace')]
-CAP = [('search', 'Busca por necessidade', 'Pele oleosa, cabelo cacheado, vitamina C. O cliente procura do jeito que fala e encontra o produto.'),
-       ('color-palette', 'Tons e volumes em uma ficha', 'Cores, fragrâncias e tamanhos como variações do mesmo produto, com foto, preço e estoque próprios.'),
-       ('document', 'Página que ensina', 'Ingredientes, modo de uso, textura e avaliações no mesmo lugar, para decidir sem sair da loja.'),
-       ('shopping--bag', 'Kits e rotinas', 'Produtos que se completam vendidos juntos, com preço de kit e estoque sempre certo.'),
-       ('favorite', 'Fidelidade', 'Pontos e benefícios que dão motivo para comprar de novo na sua loja.'),
-       ('rocket', 'Lançamentos', 'Vitrine, banner e landing page prontos antes do dia, montados pela sua própria equipe.')]
+# ---------- quadros do dia a dia (padrão telas-demo) ----------
+I_CK = ic('check')
+_tn = [('Nude rosado', '#d9a08f', 14), ('Rosa antigo', '#c27a80', 9), ('Vermelho clássico', '#b3262f', 21), ('Vinho', '#6e1f2d', 0), ('Terracota', '#b5583a', 6), ('Marrom', '#6b4636', 11)]
+q_tom = """<div class="bq-fone"><div class="bt-ui bq-pdp"><p class="bq-sb"><b>9:41</b><i></i><span></span></p><div class="bq-ph">%s<span>18 cores</span></div>
+ <small>Batom matte · 3,5 g</small><b class="bq-pr">R$ 49,90</b><p class="bq-lb">Cor: <span></span></p><ul class="bq-sw">%s</ul>
+ <p class="bq-es"><i></i><span></span></p><em class="bq-bt">Adicionar à sacola</em></div></div>""" % (emb('batom'), ''.join('<li data-n="%s" data-q="%d" style="--c:%s"></li>' % (n, q, c) for n, c, q in _tn))
+_kt = [('serum', 'Sérum facial', '89,00'), ('bisnaga', 'Hidratante', '69,00'), ('perfume', 'Bruma fixadora', '79,00')]
+q_kit = """<div class="bt-ui bq bq-kit"><p class="bq-h"><b>Monte o seu kit</b><small>Escolha 3 produtos e pague R$ 199</small></p><ul>%s</ul>
+ <p class="bq-pg"><u><u></u></u><span></span></p><p class="bq-tt"><span>Kit de rotina</span><s>R$ 237,00</s><b></b></p></div>""" % ''.join(
+    '<li><i>%s</i><b>%s</b><small>R$ %s</small><u>%s</u></li>' % (emb(e), n, v, I_CK) for e, n, v in _kt)
+q_prg = """<div class="bt-ui bq bq-prg"><p class="bq-h"><b>Sua sacola</b><small></small></p><ol><li><b>2 itens</b><span>10%% off</span></li><li><b>3 itens</b><span>15%% off</span></li><li><b>4 itens</b><span>20%% off</span></li></ol>
+ <ul>%s</ul><p class="bq-tt"><span>Desconto progressivo</span><s></s><b></b></p></div>""" % ''.join('<li><i>%s</i><span><b>Máscara capilar</b><small>%s · 200 ml</small></span><strong>R$ 60,00</strong></li>' % (emb('bisnaga'), n) for n in ['Hidratação', 'Nutrição', 'Reconstrução', 'Brilho'])
+_av = [('Ana', 'Pele oleosa', 'Seca rápido e não pesa. Uso todo dia antes do protetor.'), ('Júlia', 'Pele seca', 'A textura é leve e a pele fica macia o dia todo.'), ('Bruna', 'Pele mista', 'Em duas semanas já vi diferença nas manchas.')]
+q_ava = """<div class="bq-av"><div class="bt-ui bq-gg"><small>sualoja.com.br › serum-facial</small><b>Sérum facial vitamina C | Sua Loja</b><p><span class="bq-st">★★★★★</span> 4,9 · 312 avaliações · R$ 89,00</p></div>
+ <div class="bq-rv">%s</div></div>""" % ''.join('<div class="bt-ui"><p><span class="bq-st">★★★★★</span><em>%s</em></p><p>%s</p><small>%s · compra verificada</small></div>' % (t_, x, n) for n, t_, x in _av)
+_pd = [('#66251', 'Site', 'Sérum facial', '89,00'), ('#66252', 'TikTok Shop', 'Batom matte', '49,90'), ('#66253', 'Mercado Livre', 'Kit de rotina', '199,00')]
+q_can = """<div class="bt-ui bq bq-can"><p class="bq-h"><b>Pedidos</b><small>Todos os canais no mesmo painel</small></p>
+ <p class="bq-cn"><span data-c="Site">Site <b>12</b></span><span data-c="TikTok Shop">TikTok Shop <b>5</b></span><span data-c="Mercado Livre">Mercado Livre <b>8</b></span></p>
+ <ul>%s</ul></div>""" % ''.join('<li data-c="%s"><span><b>%s</b><small>%s</small></span><em>%s</em><strong>R$ %s</strong></li>' % (c, n, pr, c, v) for n, c, pr, v in _pd)
+q_bri = """<div class="bt-ui bq bq-bri"><p class="bq-h"><b>Brinde da semana</b><small>Compras acima de R$ 150</small></p>
+ <p class="bq-pg"><u><u></u></u><span></span></p>
+ <p class="bq-gf"><i>%s</i><span><b>Miniatura de sérum 5 ml</b><small>Brinde</small></span><em>R$ 0</em></p>
+ <p class="bq-tt"><span>Subtotal</span><b></b></p></div>""" % emb('serum')
+QUADROS = [('tom', 'Cada tom na mesma ficha', 'Cada cor tem a sua foto e o seu estoque.', q_tom, ''),
+           ('kit', 'Monte o seu kit', 'O cliente escolhe os produtos e paga o preço de kit.', q_kit, 'cor'),
+           ('prg', 'Desconto progressivo', 'Quanto mais itens na sacola, maior o desconto.', q_prg, ''),
+           ('ava', 'Avaliações com estrelas', 'As notas aparecem também no resultado do Google.', q_ava, ''),
+           ('can', 'TikTok Shop e Mercado Livre', 'Os pedidos dos marketplaces chegam no mesmo painel do site.', q_can, ''),
+           ('bri', 'Brinde por valor', 'A miniatura entra na sacola quando a compra passa do valor.', q_bri, '')]
 FAQ = [('Preciso cadastrar cada tom como um produto?', 'Não. Cada produto tem uma ficha só, e os tons, fragrâncias e volumes ficam dentro dela como variações. Cada uma tem foto, preço e estoque próprios.'),
        ('Como funciona a reposição programada?', 'O cliente escolhe o produto e a frequência, e o pedido se repete no prazo combinado. Ele pode pausar, pular uma entrega, trocar o produto ou mudar a frequência.'),
        ('Dá para mostrar ingredientes e modo de uso?', 'Sim. A página do produto é desenhada com a sua marca e pode reunir ingredientes, modo de uso, vídeo e avaliações.'),
@@ -58,6 +81,8 @@ corpo = '''<main id="conteudo" class="md">
     <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#recursos">Ver os recursos</a></div>
     <div class="bz-prat" aria-hidden="true"><ol>%(prat)s</ol><i></i><p><b></b><span></span><span></span></p></div>
   </section>
+
+  <figure class="cv-sheet md-gente" style="--foco:50%% 30%%"><img src="assets/beleza-editorial.webp" srcset="assets/beleza-editorial-m.webp 1100w, assets/beleza-editorial.webp 2400w" sizes="(min-width:1240px) 1200px, 100vw" alt="Mulher sorrindo de olhos fechados, com creme no rosto" width="2400" height="1600" loading="lazy"></figure>
 
   <section class="cv-sheet md-diz">
     <h2 class="cv-h2">Beleza pede confiança antes do clique.</h2>
@@ -76,8 +101,8 @@ corpo = '''<main id="conteudo" class="md">
     %(fases)s
   </section>
 
-  <section class="cv-sheet cv-section" aria-labelledby="t-cap">
-    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia de uma marca de beleza</h2></div>
+  <section class="cv-sheet cv-section dk t-beleza" aria-labelledby="t-cap">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia <span>de uma marca de beleza.</span></h2></div>
     %(cap)s
   </section>
 
@@ -92,7 +117,7 @@ corpo = '''<main id="conteudo" class="md">
     l1=linha('tom', 'O tom certo, sem adivinhar', 'Tipo de pele, subtom e acabamento viram filtros simples. O cliente chega ao produto que combina com ele e compra com mais segurança.', ['Filtros por pele, cabelo e necessidade', 'Cada tom com foto e estoque próprios'], tom),
     l2=linha('rep', 'O próximo chega antes de acabar', 'Quem usa todo dia precisa repor todo mês. Com a reposição programada, o cliente define a frequência e a sua marca ganha uma receita mais previsível.', ['Pausar, pular ou trocar quando quiser', 'Frequência escolhida pelo cliente'], rep, 'inv'),
     l3=linha('look', 'Do conteúdo para a sacola', 'A rotina que aparece no vídeo do influenciador é a mesma que o cliente compra. Foto, vídeo e kit ficam no mesmo lugar.', ['Rotinas e kits montados pela marca', 'Vendas por afiliado medidas de perto'], rotina),
-    fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ))
+    fases=fases(FASES), cap=quadros(QUADROS, 'Recursos para beleza'), faq=perguntas(FAQ))
 
 monta('beleza', 'E-commerce de beleza: tons, recompra e conteúdo em uma loja | Convertize',
       'Plataforma de e-commerce para cosméticos e cuidados pessoais. Tons e volumes em uma ficha, reposição programada, kits e implantação completa com a Convertize.',
