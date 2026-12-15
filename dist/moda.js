@@ -2,6 +2,22 @@
 (() => {
   const { ciclo, so } = window.Seg;
 
+  /* Loja WhatsApp: os celulares da home, com uma loja de roupas no lugar da de casa */
+  const zs = document.querySelector('.zsec');
+  if (zs && window.Filme) {
+    const FOTO = { vaso: 'blazer', luminaria: 'listrada', tacas: 'jeans', presente: 'look', banner: 'banner' };
+    zs.querySelectorAll('img[src*="assets/demo/"]').forEach((im) => {
+      const n = im.getAttribute('src').match(/demo\/(\w+)\./)[1];
+      if (FOTO[n]) im.src = 'assets/moda-loja/' + FOTO[n] + '.webp';
+    });
+    const TXT = { 'Vaso terracota': 'Blazer de alfaiataria', 'Luminária de mesa': 'Camiseta listrada', 'Jogo de taças': 'Calça jeans reta', 'Kit presente': 'Look completo',
+      'Ateliê Terra': 'Sua Loja', 'Casa Clara': 'Sua Loja', Cristal: 'Sua Loja', 'Coleção Terra': 'Coleção Inverno', Casa: 'Novidades', 'Iluminação': 'Feminino', Presentes: 'Acessórios',
+      'Oi! Vocês têm vaso terracota?': 'Oi! Vocês têm o blazer preto da vitrine?' };
+    const w = document.createTreeWalker(zs, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) { const k = n.nodeValue.trim(); if (TXT[k]) n.nodeValue = n.nodeValue.replace(k, TXT[k]); }
+    zs.querySelectorAll('.lj-f span i').forEach((i, k) => { i.innerHTML = window.Filme.ic(['tag', 'user-round', 'shopping-bag'][k]); });
+  }
+
   /* arara: a fila anda uma peça e a do meio ganha a cor */
   const ar = document.querySelector('.md-arara'), ol = ar.querySelector('ol'), leg = ar.querySelector('p');
   const meio = 4;
