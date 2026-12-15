@@ -66,14 +66,17 @@
       es.classList.toggle('z', !q); es.querySelector('span').textContent = q ? q + ' em estoque' : 'Avise-me quando voltar'; };
     const tr = [...bt.querySelectorAll('.bt-med tbody tr')], fit = bt.querySelector('.bt-fit b'); let mi = 2;
     const med = () => { tr.forEach((x, k) => x.classList.toggle('on', k === mi)); fit.textContent = tr[mi].firstChild.textContent; };
-    const cp = [...bt.querySelectorAll('.bt-cupom')]; let pi = 0;
+    const sac = bt.querySelector('.bt-sac'), si = [...sac.querySelectorAll('li:not(.sc-br)')], sb = sac.querySelector('.sc-br'), pg = sac.querySelector('.sc-pg'), tt = sac.querySelector('.sc-t'); let sk = 3;
+    const sacola = () => { si.forEach((e, i) => e.classList.toggle('on', i < sk)); const v = sk * 99, ok = v >= 150, gr = sk === 3; sb.classList.toggle('on', ok); pg.classList.toggle('ok', ok);
+      pg.querySelector('span').textContent = ok ? 'Você ganhou a ecobag da coleção' : 'Faltam R$ ' + (150 - v) + ' para ganhar a ecobag'; pg.querySelector('u u').style.width = Math.min(100, Math.round(v / 1.5)) + '%';
+      si[2].classList.toggle('gr', gr); si[2].querySelector('strong').textContent = gr ? 'Grátis' : 'R$ 99'; sac.querySelector('.sc-h small').textContent = (sk + (ok ? 1 : 0)) + (sk + (ok ? 1 : 0) === 1 ? ' item' : ' itens'); tt.classList.toggle('de', gr); tt.querySelector('b').textContent = 'R$ ' + (gr ? 198 : v); };
     const li = [...bt.querySelectorAll('.bt-vit li')], ord = [0, 1, 2, 3]; let vi = 0;
     const vit = () => { ord.forEach((s, pos) => { li[s].style.transform = 'translateY(' + (pos - s) * 48 + 'px)'; }); li.forEach((x, k) => x.classList.toggle('on', k === vi)); };
     const rv = [...bt.querySelectorAll('.bt-rev .bt-ui')]; let ri = 0;
     const av = bt.querySelector('.bt-avi'), cam = av.querySelector('.bt-cam'), ab = av.querySelector('.bt-avb'), ae = av.querySelector('em'); let as = 2;
     const avi = () => { av.classList.toggle('s1', as === 1); av.classList.toggle('s2', as === 2); cam.textContent = as ? 'ana@email.com' : 'Seu e-mail'; ab.textContent = as === 0 ? 'Avise-me quando voltar' : as === 1 ? 'Aviso cadastrado' : 'Comprar agora'; ae.textContent = as === 2 ? 'Disponível' : 'Esgotado'; };
-    avi(); cor(); med(); so(cp, 0); vit(); so(rv, 0);
-    const PASSOS = [() => { ci = (ci + 1) % sw.length; cor(); }, () => { mi = mi === 2 ? 3 : mi === 3 ? 1 : 2; med(); }, () => { pi = (pi + 1) % cp.length; so(cp, pi); },
+    avi(); cor(); med(); sacola(); vit(); so(rv, 0);
+    const PASSOS = [() => { ci = (ci + 1) % sw.length; cor(); }, () => { mi = mi === 2 ? 3 : mi === 3 ? 1 : 2; med(); }, () => { sk = sk >= 3 ? 1 : sk + 1; sacola(); },
       () => { const a = ord.indexOf(2); if (a > 0) { [ord[a - 1], ord[a]] = [ord[a], ord[a - 1]]; } else { ord.splice(0, 4, 0, 1, 2, 3); } vi = 2; vit(); }, () => { ri = (ri + 1) % rv.length; so(rv, ri); }, () => { as = (as + 1) % 3; avi(); }];
     let pq = 0;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ciclo(bt, 1400, () => { PASSOS[pq](); pq = (pq + 1) % PASSOS.length; return 1500; });

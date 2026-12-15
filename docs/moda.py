@@ -47,8 +47,14 @@ q_var = '<div class="bt-fone"><div class="bt-ui bt-var"><p class="bt-sb"><b>9:41
     ic('chevron-left'), ic('shopping-bag'), roupa('camisa', False), ''.join('<li data-n="%s" data-q="%d" style="--c:%s"></li>' % (n, q, c) for n, c, q in _sw), ''.join('<li>%s</li>' % x for x in TAM))
 _md = [('PP', 88, 72, 68), ('P', 92, 76, 70), ('M', 96, 80, 72), ('G', 102, 86, 74), ('GG', 108, 92, 76)]
 q_med = '<div class="bt-ui bt-med"><p><b>Tabela de medidas</b><small>Camisa de linho · em cm</small></p><table><thead><tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Compr.</th></tr></thead><tbody>%s</tbody></table><p class="bt-fit"><i></i>Seu tamanho é <b>M</b></p></div>' % ''.join('<tr><td>%s</td><td>%d</td><td>%d</td><td>%d</td></tr>' % x for x in _md)
-_pr = [('Brinde', 'Compras acima de R$ 299', 'Ganhe a ecobag da coleção'), ('Compre e Ganhe', 'Leve 3 camisetas', 'Pague 2'), ('Progressivo', '2 peças: 10% · 3 peças: 15%', 'Desconto aplicado no carrinho')]
-q_pro = '<div class="bt-pro"><span class="bt-pill">14 mecânicas no painel</span>%s</div>' % ''.join('<div class="bt-ui bt-cupom"><small>%s</small><b>%s</b><span>%s</span></div>' % x for x in _pr)
+# promoções: a sacola enche e as mecânicas agem sobre ela (brinde por valor e leve 3, pague 2)
+_sc = [('Off-white', '#f4efe5'), ('Areia', '#d8c4a2'), ('Musgo', '#7b8560')]
+q_pro = """<div class="bt-ui bt-sac"><p class="sc-h"><b>Sua sacola</b><small></small></p>
+ <div class="sc-pg"><p><i>%s</i><span></span></p><u><u></u></u></div>
+ <ul>%s<li class="sc-br"><i>%s</i><span><b>Ecobag da coleção</b><small>Brinde · compras acima de R$ 150</small></span><strong>R$ 0</strong></li></ul>
+ <p class="sc-t"><span>Total</span><s>R$ 297</s><b></b></p>
+ <p class="sc-m"><small>Ativas no painel</small><span>Brinde</span><span>Leve 3, pague 2</span><span>Progressivo</span><span>+11</span></p></div>""" % (
+    ic('gift', padrao=False), ''.join('<li><i style="--tecido:%s">%s</i><span><b>Camiseta básica</b><small>%s · M · <u>Leve 3, pague 2</u></small></span><strong>R$ 99</strong></li>' % (c, roupa('camiseta', False), n) for n, c in _sc), ic('gift', padrao=False))
 q_vit = '<div class="bt-ui bt-vit"><p><b>Página inicial</b><small>Vitrine de outono</small></p><ol><li class="bt-s1"><i></i>Banner da coleção</li><li class="bt-s2"><i></i>Novidades</li><li class="bt-s3"><i></i>Compre o look</li><li class="bt-s4"><i></i>Mais vendidos</li></ol><em>Publicar</em></div>'
 _av = [('Ana', 'Caimento perfeito, comprei o M e serviu certinho.'), ('Júlia', 'O linho é leve e a cor é igual à da foto.'), ('Bruna', 'Chegou rápido e troquei o tamanho sem custo.')]
 q_ava = '<div class="bt-ui bt-gg"><small>sualoja.com.br › camisa-de-linho</small><b>Camisa de linho off-white | Sua Loja</b><p><span class="bt-st">★★★★★</span> 4,8 · 126 avaliações · R$ 229,00</p></div><div class="bt-rev">%s</div>' % ''.join('<div class="bt-ui"><span class="bt-st">★★★★★</span><p>%s</p><small>%s</small></div>' % (b, a) for a, b in _av)
