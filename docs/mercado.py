@@ -16,11 +16,12 @@ IT = {
  'suco': '<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/> <path d="M5 8h14"/> <path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/> <path d="m12 8 1-6h2"/>',
 }
 item = lambda n: '<svg class="rp me-ic" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % IT[n]
-COMPRA = [('leite', 'Leite integral 1 L', 5.49, -118, 6), ('pao', 'Pão de forma', 9.90, -70, -8), ('laranja', 'Laranja pera · 1 kg', 6.98, -18, 4), ('arroz', 'Arroz agulhinha 5 kg', 27.90, 34, -6),
-          ('cafe', 'Café torrado 500 g', 18.90, 86, 8), ('ovos', 'Ovos brancos · 12 un.', 12.90, -96, -4), ('banana', 'Banana prata · 1 kg', 6.49, 2, 12), ('suco', 'Suco integral 1 L', 11.90, 62, -10)]
-cesta_itens = ''.join('<li class="%s" style="--i:%d;--c:%d;--r:%d;--ox:%dpx;--rz:%ddeg" data-n="%s" data-v="%.2f">%s</li>' % ('lar' if n == 'laranja' else '', k, k % 4, k // 4, ox, rz, t, v, item(n)) for k, (n, t, v, ox, rz) in enumerate(COMPRA))
-CESTA_FUNDO = '<svg class="me-cf" viewBox="0 0 340 170" aria-hidden="true"><path class="l" d="M70 46C70-6 270-6 270 46"/><path class="l" d="M78 46C78 4 262 4 262 46"/><path class="t" d="M14 40h312v8H14Z"/></svg>'
-CESTA_FRENTE = '<svg class="me-cv" viewBox="0 0 340 170" aria-hidden="true"><path class="t" d="M8 44h324l-26 120H34Z"/><path class="l" d="M6 36h328v14H6ZM20 74h300M26 102h288M32 130h276M66 50l8 114M118 50l4 114M170 50v114M222 50l-4 114M274 50l-8 114"/></svg>'
+COMPRA = [('leite', 'Leite integral 1 L', 5.49, -96, 6, 1), ('pao', 'Croissant', 9.90, -50, -8, .72), ('laranja', 'Laranja pera · 1 kg', 6.98, -8, 4, .5), ('arroz', 'Trigo em grão 1 kg', 27.90, 38, -6, .96),
+          ('cafe', 'Café torrado 500 g', 18.90, 92, 8, .64), ('ovos', 'Ovos brancos · 12 un.', 12.90, -74, -4, .44), ('banana', 'Banana prata · 1 kg', 6.49, 14, 12, .84), ('suco', 'Suco integral 1 L', 11.90, 64, -10, .8)]
+cesta_itens = ''.join('<li class="%s" style="--i:%d;--c:%d;--r:%d;--ox:%dpx;--rz:%ddeg;--s:%s" data-n="%s" data-v="%.2f">%s</li>' % ('lar' if n == 'laranja' else '', k, k % 4, k // 4, ox, rz, s, t, v, item(n)) for k, (n, t, v, ox, rz, s) in enumerate(COMPRA))
+# cesta do Lucide (shopping-basket): alças atrás dos itens, corpo na frente
+CESTA_FUNDO = '<svg class="me-cf me-ic" viewBox="2 3 20 18" aria-hidden="true"><path d="m19 11-4-7"/><path d="m5 11 4-7"/></svg>'
+CESTA_FRENTE = '<svg class="me-cv me-ic" viewBox="2 3 20 18" aria-hidden="true"><path class="c" d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M2 11h20"/><path d="m15 11-1 9"/><path d="m9 11 1 9"/><path d="M4.5 15.5h15"/></svg>'
 
 # ---------- recursos ----------
 subs = '''<div class="me-ped"><header><b>Pedido #66231</b><small>Em separação · Loja Centro</small></header><ul>
