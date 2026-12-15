@@ -42,12 +42,24 @@
   escolhe(ROTA[0]);
   ciclo(g, 1800, () => { r = (r + 1) % ROTA.length; escolhe(ROTA[r]); return 2400; });
 
-  /* estoque: cada pedido sai de um lugar */
-  const m = document.querySelector('.md-estoque'), no = [...m.querySelectorAll('.md-no')], fio = [...m.querySelectorAll('path')].filter((p) => p.parentNode.classList.contains('md-fios')), dot = [...m.querySelectorAll('.md-fios circle')], st = m.querySelector('.md-st');
-  const TXT = ['Sai da Loja Centro, a 2 km do cliente', 'Espera o cliente na Loja Jardins', 'Sai da Loja Norte, a 14 km do cliente', 'Sai do centro de distribuição']; let n = 0;
-  const origem = (i) => { so(no, i); so(fio, i); so(dot, i); };
-  origem(0); st.textContent = TXT[0];
-  ciclo(m, 2400, () => { n = (n + 1) % 4; st.classList.add('sai'); origem(n); setTimeout(() => { st.textContent = TXT[n]; st.classList.remove('sai'); }, 420); return 3400; });
+  /* estoque: o pedido chega, cada origem é conferida e a mais perto com a peça é escolhida */
+  const m = document.querySelector('.md-estoque'), rw = [...m.querySelectorAll('.rt-card li')], pn = [...m.querySelectorAll('.rt-p')], rota = [...m.querySelectorAll('.rota')], dot = m.querySelector('.rt-dot'), res = m.querySelector('.rt-r'), hd = m.querySelector('.rt-h');
+  const CEN = [['#66231', 'Camisa de linho', 'Musgo · M', 'Entrega', [4, 0, 5, 60], 0, 'Sai da Loja Centro, a 2 km do cliente'],
+    ['#66232', 'Vestido midi', 'Terracota · P', 'Retirada', [0, 2, 0, 12], 1, 'Espera o cliente no balcão da Loja Jardins'],
+    ['#66233', 'Blazer de alfaiataria', 'Grafite · 42', 'Entrega', [0, 0, 0, 18], 3, 'Nenhuma loja tem a peça: sai do centro de distribuição']];
+  let ce = 0, fa = 5;
+  const rtLin = (i, c) => { const q = c[4][i]; rw[i].classList.add('ver'); rw[i].classList.toggle('sem', !q); pn[i].classList.toggle('sem', !q); rw[i].querySelector('em').textContent = q ? q + (q === 1 ? ' peça' : ' peças') : 'Sem estoque'; };
+  const rtLim = (c) => { rw.forEach((e) => e.classList.remove('ver', 'sem', 'on')); pn.forEach((e) => e.classList.remove('sem', 'on')); rota.forEach((e) => e.classList.remove('on')); res.classList.remove('on'); dot.classList.remove('vai'); dot.style.opacity = '';
+    hd.querySelector('small u').textContent = c[0]; hd.querySelector('b').textContent = c[1]; hd.querySelector('span u').textContent = c[2]; hd.querySelector('em').textContent = c[3]; };
+  const rtEsc = (c) => { const k = c[5], p = pn[k], cl = m.querySelector('.rt-c'); rw[k].classList.add('on'); p.classList.add('on'); rota[k].classList.add('on'); res.querySelector('span').textContent = c[6]; res.classList.add('on');
+    const ida = c[3] === 'Entrega', de = ida ? p : cl, para = ida ? cl : p; dot.style.left = de.style.left; dot.style.top = de.style.top;
+    requestAnimationFrame(() => requestAnimationFrame(() => { dot.classList.add('vai'); dot.style.left = para.style.left; dot.style.top = para.style.top; })); };
+  rtLim(CEN[0]); [0, 1, 2, 3].forEach((i) => rtLin(i, CEN[0])); rtEsc(CEN[0]);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ciclo(m, 3200, () => {
+    if (fa === 5) { ce = (ce + 1) % CEN.length; rtLim(CEN[ce]); fa = 0; return 600; }
+    if (fa < 4) { rtLin(fa, CEN[ce]); fa++; return 420; }
+    rtEsc(CEN[ce]); fa = 5; return 3800;
+  });
 
   /* look: as peças entram uma a uma e o total soma */
   const l = document.querySelector('.md-look'), pt = [...l.querySelectorAll('.md-foto i')], it = [...l.querySelectorAll('li')], tot = l.querySelector('.md-lk>div b');

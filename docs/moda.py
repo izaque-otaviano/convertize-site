@@ -27,11 +27,17 @@ TAM = ['PP', 'P', 'M', 'G', 'GG']
 QT = [[12, 18, 24, 9, 4], [6, 14, 20, 11, 3], [2, 8, 16, 7, 0], [3, 9, 13, 5, 1], [15, 21, 27, 12, 6]]
 grade = '<div class="md-g" style="--n:5"><span></span>%s%s</div>' % (''.join('<b>%s</b>' % t for t in TAM), ''.join('<em><i style="background:%s"></i>%s</em>%s' % (cor, n, ''.join('<span data-q="%d"%s>%d</span>' % (q, ' class="z"' if not q else '', q) for q in QT[k])) for k, (n, cor) in enumerate(CORES)))
 
-NOS = [(86, 78, 'loja', 'Loja Centro', '4 peças'), (434, 78, 'loja', 'Loja Jardins', '2 peças'), (86, 300, 'loja', 'Loja Norte', '5 peças'), (434, 300, 'caixa', 'Centro de distribuição', '60 peças')]
-fio = lambda x, y: 'M%d %dC%d 190 %d 190 260 190' % (x, y, x, (x + 260) // 2)
-mapa = '<svg class="md-fios" viewBox="0 0 520 380" aria-hidden="true">%s%s</svg>%s<div class="md-ped"><small>Pedido online</small><b>Camisa de linho</b><span>Musgo · M</span></div>' % (
-    ''.join('<path d="%s"/>' % fio(x, y) for x, y, *_ in NOS), ''.join('<circle r="4" style="offset-path:path(\'%s\')"/>' % fio(x, y) for x, y, *_ in NOS),
-    ''.join('<div class="md-no" style="left:%.2f%%;top:%.2f%%"><i>%s</i><span><b>%s</b><small>%s</small></span></div>' % (x / 5.2, y / 3.8, ic(i), n, q) for x, y, i, n, q in NOS))
+# estoque: o pedido chega, a loja confere o saldo de cada origem e escolhe de onde sai
+ORI = [('loja', 'Loja Centro', '2 km', 30, 28), ('loja', 'Loja Jardins', '5 km', 76, 66), ('loja', 'Loja Norte', '14 km', 80, 14), ('caixa', 'Centro de distribuição', '38 km', 20, 86)]
+CLI = (48, 52)
+mapa = """<div class="rt"><div class="rt-map"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="rua" d="M0 22h100M0 58h100M0 90h100M12 0v100M38 0v100M64 0v100M90 0v100M0 44 100 6M36 100 100 42"/>%s</svg>
+  %s<i class="rt-c" style="left:%d%%;top:%d%%">%s<b>Cliente</b></i><i class="rt-dot"></i></div>
+ <div class="bt-ui rt-card"><p class="rt-h"><small>Pedido online · <u>#66231</u></small><b>Camisa de linho</b><span><u>Musgo · M</u><em>Entrega</em></span></p>
+  <ul>%s</ul><p class="rt-r"><i>%s</i><span></span></p></div></div>""" % (
+    ''.join('<path class="rota" d="M%d %dL%d %d"/>' % (x, y, CLI[0], CLI[1]) for *_, x, y in ORI),
+    ''.join('<i class="rt-p" style="left:%d%%;top:%d%%" data-x="%d" data-y="%d">%s<b>%s</b></i>' % (x, y, x, y, ic(i), n.replace('Centro de distribuição', 'CD').replace('Loja ', '')) for i, n, d, x, y in ORI),
+    CLI[0], CLI[1], ic('house', padrao=False),
+    ''.join('<li><span><b>%s</b><small>%s do cliente</small></span><em></em></li>' % (n, d) for _, n, d, *_ in ORI), ic('check'))
 
 LOOK = [(27, 44, 'Blazer de alfaiataria', 389), (60, 74, 'Camiseta listrada', 99), (33, 90, 'Calça jeans reta', 219)]
 rs = lambda v: 'R$ ' + str(v)
@@ -127,7 +133,7 @@ corpo = '''<main id="conteudo" class="md">
 </main>
 ''' % dict(arara=arara,
     l1=linha('grade', 'Uma ficha por peça, com a grade inteira dentro', 'Cor e tamanho deixam de virar produto repetido. Preço, foto e estoque ficam em cada variação, e o cliente só escolhe o que existe de verdade.', ['Foto e estoque em cada cor e tamanho', 'Aviso quando o tamanho volta'], '<div class="md-cam">%s<p><b></b><span></span></p></div>%s' % (roupa('camisa'), grade)),
-    l2=linha('estoque', 'Cada loja vira estoque do e-commerce', 'A peça que falta no centro de distribuição pode estar na loja da esquina. O estoque de cada loja chega pelo ERP, e o pedido sai da loja mais perto que tem a peça ou espera o cliente no balcão.', ['Envio a partir da loja física', 'Compra online com retirada na loja'], '<div class="md-mapa">%s</div><p class="md-st"></p>' % mapa, 'inv'),
+    l2=linha('estoque', 'Cada loja vira estoque do e-commerce', 'A peça que falta no centro de distribuição pode estar na loja da esquina. O estoque de cada loja chega pelo ERP, e o pedido sai da loja mais perto que tem a peça ou espera o cliente no balcão.', ['Envio a partir da loja física', 'Compra online com retirada na loja'], mapa, 'inv'),
     l3=linha('look', 'Venda o look, não só a peça', 'Com o Compre Junto, a página da peça já mostra as outras do look. O cliente leva a produção completa sem procurar item por item.', ['Compre Junto com as peças do look', 'Kits com preço próprio'], look),
     fases=fases(FASES), cap=bento, faq=perguntas(FAQ), contato='@@CONTATO@@')
 
