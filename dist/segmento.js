@@ -27,3 +27,23 @@
     so(li, 0); li.forEach((e, i) => e.classList.toggle('is-on', i === 0));
     ciclo(f, 5200, () => { w = (w + 1) % 3; li.forEach((e, i) => e.classList.toggle('is-on', i === w)); return 5200; }); }
 })();
+
+/* Telas prontas dos cartões: cada [data-ui] tem um passo, e um cartão se mexe por vez. */
+(() => {
+  const S = window.Seg; if (!S) return;
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.dd[data-auto]').forEach((dd) => {
+    const P = [];
+    dd.querySelectorAll('[data-ui]').forEach((el) => {
+      const t = el.dataset.ui, R = [...el.querySelectorAll('[data-r]')]; let n, f;
+      if (t === 'sel') { n = 0; const o = el.querySelector('[data-o]'); f = () => { S.so(R, n); if (o) o.textContent = R[n].dataset.out || ''; }; f(); P.push(() => { n = (n + 1) % R.length; f(); }); }
+      if (t === 'seq') { n = R.length - 1; f = () => R.forEach((e, k) => { e.classList.toggle('on', k === n); e.classList.toggle('ja', k < n); }); f(); P.push(() => { n = (n + 1) % R.length; f(); }); }
+      if (t === 'bar') { const E = JSON.parse(el.dataset.st); n = E.length - 1; f = () => { const [p, x, ok, v] = E[n]; el.classList.toggle('ok', !!ok); el.querySelector('.ui-pg u u').style.width = p + '%'; el.querySelector('.ui-pg span').textContent = x; const b = el.querySelector('[data-v]'); if (b) b.textContent = v || ''; }; f(); P.push(() => { n = (n + 1) % E.length; f(); }); }
+      if (t === 'tog') { n = 0; const sg = [...el.querySelectorAll('.ui-sg span')], K = [...el.querySelectorAll('[data-a]')]; f = () => { S.so(sg, n); el.classList.toggle('rev', !!n); K.forEach((e) => { e.textContent = n ? e.dataset.b : e.dataset.a; }); }; f(); P.push(() => { n = 1 - n; f(); }); }
+      if (t === 'msg') { const M = [...el.querySelectorAll('.ui-ms p')]; n = M.length - 1; S.so(M, n); P.push(() => { n = (n + 1) % M.length; S.so(M, n); }); }
+      if (t === 'add') { const T = JSON.parse(el.dataset.tot); n = R.length; f = () => { R.forEach((e, k) => e.classList.toggle('in', k < n)); el.querySelector('[data-v]').textContent = T[n]; el.classList.toggle('ok', n === R.length); }; f(); P.push(() => { n = n >= R.length ? 1 : n + 1; f(); }); }
+    });
+    let q = 0;
+    if (P.length && !parado) S.ciclo(dd, 1400, () => { P[q](); q = (q + 1) % P.length; return 1300; });
+  });
+})();

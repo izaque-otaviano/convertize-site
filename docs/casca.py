@@ -93,8 +93,40 @@ def il(nome):
 
 
 fases = lambda F: '<ol class="md-f">%s</ol>' % ''.join('<li><span>Fase %d</span><h3>%s</h3><p><b>%s.</b> %s</p><div>%s</div></li>' % (k + 1, a, b, c, il(i)) for k, (a, b, c, i) in enumerate(F))
+# ---------- telas prontas para os cartões (animadas por segmento.js quando a grade tem data-auto) ----------
+_ck = lambda: ic('check')
+_h = lambda t, s: '<p class="ui-h"><b>%s</b><small>%s</small></p>' % (t, s)
+def _rw(r, extra=''):
+    i, n, s, d = r[0], r[1], r[2], r[3]
+    out = (' data-out="%s"' % r[4]) if len(r) > 4 and r[4] else ''
+    return '<li class="ui-rw%s" data-r%s%s>%s<span><b>%s</b>%s</span>%s</li>' % ('' if i else ' si', out, extra, '<i>%s</i>' % ic(i) if i else '', n, '<small>%s</small>' % s if s else '', '<strong>%s</strong>' % d if d else '')
+def t_sel(tit, sub, rows):
+    """lista em que a escolha passa de linha em linha; row = (icone|'', nome, sub, direita[, frase de resultado])"""
+    nota = '<p class="ui-nt"><i>%s</i><span data-o></span></p>' % _ck() if any(len(r) > 4 and r[4] for r in rows) else ''
+    return '<div class="bt-ui ui" data-ui="sel">%s<ul class="ui-ls">%s</ul>%s</div>' % (_h(tit, sub), ''.join(_rw(r) for r in rows), nota)
+def t_seq(tit, sub, etapas, total=None):
+    """etapas que vão sendo concluídas; etapa = (nome, sub)"""
+    tt = '<p class="ui-tt"><span>%s</span><b>%s</b></p>' % total if total else ''
+    return '<div class="bt-ui ui" data-ui="seq">%s<ul class="ui-ls ui-et">%s</ul>%s</div>' % (_h(tit, sub), ''.join('<li class="ui-rw" data-r><i>%s</i><span><b>%s</b><small>%s</small></span></li>' % (_ck(), n, s) for n, s in etapas), tt)
+def t_bar(tit, sub, estados, rot=None, extra=''):
+    """barra que enche; estado = (porcentagem, frase, concluído?, valor)"""
+    tt = '<p class="ui-tt"><span>%s</span><b data-v></b></p>' % rot if rot else ''
+    return "<div class=\"bt-ui ui\" data-ui=\"bar\" data-st='%s'>%s<p class=\"ui-pg\"><u><u></u></u><span></span></p>%s%s</div>" % (json.dumps(estados, ensure_ascii=False), _h(tit, sub), extra, tt)
+def t_tog(a, b, linhas, tit=''):
+    """chave de duas opções; linha = (rótulo, valor em A, valor em B)"""
+    return '<div class="bt-ui ui" data-ui="tog">%s<p class="ui-sg"><span>%s</span><span>%s</span></p><div style="margin-top:10px">%s</div></div>' % (tit, a, b, ''.join('<p class="ui-kv"><span>%s</span><b data-a="%s" data-b="%s"></b></p>' % x for x in linhas))
+def t_msg(tit, sub, rows, msgs, total=None):
+    """linhas fixas e uma pilha de avisos que se alternam; msg = (título, sub)"""
+    tt = '<p class="ui-tt"><span>%s</span><b>%s</b></p>' % total if total else ''
+    ls = '<ul class="ui-ls">%s</ul>' % ''.join(_rw(r).replace(' data-r', '') for r in rows) if rows else ''
+    return '<div class="bt-ui ui" data-ui="msg">%s%s%s<div class="ui-ms">%s</div></div>' % (_h(tit, sub), ls, tt, ''.join('<p><i>%s</i><span><b>%s</b><small>%s</small></span></p>' % (_ck(), x, y) for x, y in msgs))
+def t_add(tit, sub, rows, totais, rot):
+    """linhas que entram uma a uma; totais[n] é o valor com n linhas"""
+    return "<div class=\"bt-ui ui\" data-ui=\"add\" data-tot='%s'>%s<ul class=\"ui-ls\">%s</ul><p class=\"ui-tt\"><span>%s</span><b data-v></b></p></div>" % (json.dumps(totais, ensure_ascii=False), _h(tit, sub), ''.join(_rw(r) for r in rows), rot)
+fone = lambda tela: '<div class="ui-fone"><div class="ui-tela"><p class="ui-sb"><b>9:41</b><i></i><span></span></p>%s</div></div>' % tela
+
 # cartões do dia a dia: (chave, começo em preto, resto em cinza, demonstração, 'lg' para os largos e/ou 'cor')
-quadros = lambda Q, rot: '<div class="dd" aria-label="%s">%s</div>' % (rot, ''.join(
+quadros = lambda Q, rot, auto=False: '<div class="dd"%s aria-label="%s">%s</div>' % (' data-auto' if auto else '', rot, ''.join(
     '<article class="bt-q q-%s %s"><h3><b>%s</b> %s</h3><div class="bt-d" aria-hidden="true">%s</div></article>' % (k, c, a, b, d) for k, a, b, d, c in Q))
 capacidades = lambda C: '<dl class="md-cap">%s</dl>' % ''.join('<div><dt><i><span class="cv-ic" style="--i:var(--ic-%s)" aria-hidden="true"></span></i>%s</dt><dd>%s</dd></div>' % x for x in C)
 perguntas = lambda Q: '<div class="cv-acc">%s</div>' % ''.join('<details><summary>%s %s</summary><p>%s</p></details>' % (q, mais, a) for q, a in Q)

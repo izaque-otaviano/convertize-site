@@ -14,10 +14,10 @@
       feature: ['Conheça a plataforma', 'Da vitrine à expedição.', '#plataforma'],
       groups: [
         { t: 'Experiência de compra', i: [
-          ['Loja virtual', '', C + 'store-framework/'],
-          ['Aplicativo próprio', '', C + 'aplicativo/'],
-          ['Personalização da loja', '', '#plataforma'],
-          ['Busca e navegação', '', C + 'intelligent-search/'],
+          ['Loja virtual', '', 'loja.html'],
+          ['Aplicativo próprio', '', 'aplicativo.html'],
+          ['Personalização da loja', '', 'personalizacao.html'],
+          ['Busca e navegação', '', 'busca.html'],
         ] },
         { t: 'Canais e operação', i: [
           ['Loja WhatsApp', 'Sua loja no navegador do WhatsApp', 'whatsapp.html'],
@@ -31,7 +31,7 @@
         ] },
       ],
       ed: [
-        { t: 'Aplicativo próprio', d: 'A loja da sua marca na App Store e no Google Play, publicada em seu nome.', h: C + 'aplicativo/', img: 'lojinha-editorial-v2.webp', cta: 'Conhecer o aplicativo' },
+        { t: 'Aplicativo próprio', d: 'A loja da sua marca na App Store e no Google Play, publicada em seu nome.', h: 'aplicativo.html', img: 'lojinha-editorial-v2.webp', cta: 'Conhecer o aplicativo' },
         { t: 'Sua loja dentro do WhatsApp.', d: '', h: 'whatsapp.html', img: 'amaara.webp', pos: 'top', cta: 'Conhecer a Loja WhatsApp' },
       ],
     },
