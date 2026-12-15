@@ -109,7 +109,7 @@ corpo = '''<main id="conteudo" class="md">
   <section class="cv-sheet cv-section" id="whatsapp" aria-labelledby="t-whatsapp">
     <div class="cv-head">
       <p class="cv-eyebrow">Loja WhatsApp</p>
-      <h2 class="cv-h2" id="t-whatsapp">A vitrine também cabe na conversa.</h2>
+      <h2 class="cv-h2" id="t-whatsapp">A vitrine cabe na conversa — e no vídeo.</h2>
     </div>
     @@ZAP@@
   </section>

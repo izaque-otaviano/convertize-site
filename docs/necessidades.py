@@ -14,7 +14,7 @@ def pagina(p):
     rec = '' if p.get('telas') else ''.join('<div><span class="nc-tag">%s%s</span><i>%s</i><p><b>%s</b> %s</p></div>' % (ic(i), tg, ic(i), a, b) for i, tg, a, b in p['rec'])
     zap = '''
   <section class="cv-sheet cv-section" aria-labelledby="t-zap">
-    <div class="cv-head left"><h2 class="cv-h2" id="t-zap">Veja a compra acontecer</h2><p class="cv-lg cv-muted">Da primeira mensagem ao pedido entregue, sem sair da conversa.</p></div>
+    <div class="cv-head left"><h2 class="cv-h2" id="t-zap">Veja a venda acontecer</h2><p class="cv-lg cv-muted">A compra dentro da conversa e a vitrine de vídeos com produto, do jeito que o cliente já assiste.</p></div>
     @@ZAP@@
   </section>''' if p.get('zap') else ''
     if p.get('telas'):
