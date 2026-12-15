@@ -20,9 +20,9 @@
           ['Busca e navegação', '', C + 'intelligent-search/'],
         ] },
         { t: 'Canais e operação', i: [
-          ['Loja WhatsApp', 'Sua loja no navegador do WhatsApp', '#novidades'],
-          ['Omnichannel', '', C + 'omnichannel/'],
-          ['Gestão de pedidos e expedição', '', '#plataforma'],
+          ['Loja WhatsApp', 'Sua loja no navegador do WhatsApp', 'whatsapp.html'],
+          ['Omnichannel', '', 'b2c.html'],
+          ['Gestão de pedidos e expedição', '', 'pedidos.html'],
         ] },
         { t: 'Extensibilidade', i: [
           ['Integrações e APIs', '', C + 'developer-portal/'],
@@ -32,7 +32,7 @@
       ],
       ed: [
         { t: 'Aplicativo próprio', d: 'A loja da sua marca na App Store e no Google Play, publicada em seu nome.', h: C + 'aplicativo/', img: 'lojinha-editorial-v2.webp', cta: 'Conhecer o aplicativo' },
-        { t: 'Sua loja dentro do WhatsApp.', d: '', h: '#novidades', img: 'amaara.webp', pos: 'top', cta: 'Conhecer a Loja WhatsApp' },
+        { t: 'Sua loja dentro do WhatsApp.', d: '', h: 'whatsapp.html', img: 'amaara.webp', pos: 'top', cta: 'Conhecer a Loja WhatsApp' },
       ],
     },
     {
@@ -40,10 +40,10 @@
       preview: true, /* o destaque à direita acompanha o item sob o cursor ou com foco */
       groups: [
         { t: 'Por modelo de negócio', i: [
-          ['E-commerce B2C', 'Loja personalizada que converte mais.', C + 'b2c/', 'shopping--cart', 'lojinha-editorial-v2.webp'],
-          ['E-commerce B2B', 'Tabela de preço, catálogo exclusivo e pedido mínimo.', C + 'b2b/', 'enterprise', '../expedicao.webp'],
-          ['Redes e multilojas', 'Loja física e digital operando como um negócio só.', C + 'omnichannel/', 'store', 'filiais-editorial-v1.webp'],
-          ['Marketplace próprio', 'Gestão de sellers, comissão e catálogo em um só painel.', C + 'marketplace/', 'shopping--catalog', 'casa.jpg'],
+          ['E-commerce B2C', 'Loja personalizada que converte mais.', 'b2c.html', 'shopping--cart', 'lojinha-editorial-v2.webp'],
+          ['E-commerce B2B', 'Tabela de preço, catálogo exclusivo e pedido mínimo.', 'b2b.html', 'enterprise', '../expedicao.webp'],
+          ['Redes e multilojas', 'Loja física e digital operando como um negócio só.', 'b2c.html', 'store', 'filiais-editorial-v1.webp'],
+          ['Marketplace próprio', 'Gestão de sellers, comissão e catálogo em um só painel.', 'marketplace.html', 'shopping--catalog', 'casa.jpg'],
         ] },
         { t: 'Por segmento', i: [
           ['Farmácias', 'Busca por princípio ativo, receita digital e retirada em loja.', 'farmacia.html', 'pills', 'pharmacy-editorial.jpg'],
@@ -383,7 +383,7 @@
       .map(([t, r]) => [achar(t), r]).filter(([x]) => x).map(([x, r]) => elo(x, r)).join('');
 
   /* Destaque único: troque aqui para divulgar uma ferramenta nova. */
-  const NOVA = { t: 'Loja WhatsApp', d: 'Sua loja dentro do WhatsApp.', h: '#novidades', img: 'amaara.webp', pos: 'top' };
+  const NOVA = { t: 'Loja WhatsApp', d: 'Sua loja dentro do WhatsApp.', h: 'whatsapp.html', img: 'amaara.webp', pos: 'top' };
   vit.innerHTML = `<h3>Novidade</h3><a class="xm-vt" href="${NOVA.h}">
       <span class="xm-vt-img"><img src="assets/${NOVA.img}" alt=""${NOVA.pos ? ` style="object-position:${NOVA.pos}"` : ''} loading="lazy"></span>
       <b>${esc(NOVA.t)}</b><span>${esc(NOVA.d)}</span></a>`;

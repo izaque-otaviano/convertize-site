@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão de pedidos e expedição: todos os canais num painel | Convertize</title>
+<meta name="description" content="Pedidos de site, aplicativo, Loja WhatsApp e marketplaces num painel só, roteados para a loja ou o CD mais perto, com separação, etiqueta e rastreio.">
+<link rel="icon" href="assets/convertize-logo.svg">
+<link rel="stylesheet" href="cv3.css?v=1797276323">
+<link rel="stylesheet" href="home-v3.css?v=1797280427">
+<link rel="stylesheet" href="ilustra.css?v=1797281050">
+<link rel="stylesheet" href="reference-opening.css?v=1797276323">
+<link rel="stylesheet" href="segmento.css?v=1797347405">
+<link rel="stylesheet" href="nc.css?v=1797347405">
+<script defer src="cv3.js?v=1796844944"></script>
+<script defer src="home-v3.js?v=1797280427"></script>
+<script defer src="menu-v3.js?v=1797347405"></script>
+<script defer src="segmento.js?v=1797347405"></script>
+<script defer src="nc.js?v=1797347405"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Os pedidos de marketplace entram no mesmo painel?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Os pedidos dos marketplaces conectados entram na mesma fila do site, do aplicativo e da Loja WhatsApp."}}, {"@type": "Question", "name": "O pedido pode sair da loja física?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. O pedido vai para a unidade mais próxima do cliente que tem o produto, ou espera o cliente no balcão."}}, {"@type": "Question", "name": "As etiquetas de envio saem da plataforma?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. As etiquetas são geradas no painel, junto da separação do pedido."}}, {"@type": "Question", "name": "A Convertize integra com o meu ERP?", "acceptedAnswer": {"@type": "Answer", "text": "As integrações fazem parte do projeto. No diagnóstico mapeamos os sistemas que você usa e definimos como conectá-los à loja."}}, {"@type": "Question", "name": "Quanto tempo leva para entrar no ar?", "acceptedAnswer": {"@type": "Answer", "text": "Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento."}}]}</script>
+</head>
+<body>
+<a class="cv-skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="xm" id="xm">
+  <div class="xm-bar">
+    <button class="xm-ib" type="button" id="xm-search" aria-label="Buscar">
+      <span class="cv-ic" style="--i:var(--ic-search);--s:22px" aria-hidden="true"></span>
+    </button>
+    <a class="xm-logo" href="index.html" aria-label="Convertize, página inicial">
+      <img src="assets/logo/logo-principal.svg" alt="Convertize" width="150" height="38">
+    </a>
+    <button class="xm-ib" type="button" id="xm-toggle" aria-expanded="false" aria-controls="xm-panel" aria-label="Abrir menu">
+      <span class="xm-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="xm-panel" id="xm-panel" inert>
+    <div class="xm-find">
+      <div class="xm-find-wrap">
+        <form class="xm-q" role="search" id="xm-form">
+          <span class="cv-ic" style="--i:var(--ic-search);--s:20px" aria-hidden="true"></span>
+          <input type="search" id="xm-q" placeholder="O que você procura?" aria-label="Buscar no site" autocomplete="off">
+        </form>
+        <p class="xm-trend" id="xm-trend"></p>
+        <div class="xm-find-body" id="xm-find-body">
+          <nav class="xm-find-side" id="xm-sug" aria-label="Acessos rápidos"></nav>
+          <section id="xm-vit" aria-label="Novidade"></section>
+        </div>
+        <p class="xm-res-info" id="xm-res-info" aria-live="polite"></p>
+        <div class="xm-res" id="xm-res"></div>
+      </div>
+    </div>
+    <div class="xm-in" data-view="1">
+      <div class="xm-l1">
+        <p class="xm-label">Explore</p>
+        <div class="xm-list" id="xm-l1" role="tablist" aria-orientation="vertical" aria-label="Menu principal"></div>
+        <a class="xm-direct" id="xm-planos" href="https://convertize.com.br/planos/">Planos<span class="cv-ic" style="--i:var(--ic-arrow--right);--s:16px" aria-hidden="true"></span></a>
+      </div>
+      <div class="xm-l2" id="xm-l2" role="tabpanel">
+        <button class="xm-back" type="button" id="xm-back"><span class="cv-ic" style="--i:var(--ic-chevron--left);--s:16px" aria-hidden="true"></span>Voltar</button>
+        <div class="xm-c" id="xm-c"></div>
+      </div>
+      <aside class="xm-l3" id="xm-l3" aria-label="Destaque"></aside>
+      <div class="xm-cta"><a class="cv-btn primary" href="#contato">Fale com um especialista</a></div>
+    </div>
+  </div>
+</div>
+<div class="xm-backdrop" aria-hidden="true"></div>
+<main id="conteudo" class="md nc">
+  <section class="cv-sheet nc-h" aria-labelledby="t-nc">
+    <div class="nc-tx"><p class="cv-eyebrow">Pedidos e expedição</p><h1 class="cv-h1" id="t-nc">Do pagamento à entrega, cada pedido no lugar certo.</h1><p class="cv-lg cv-muted">Pedidos de todos os canais num painel só, enviados para a loja ou o centro de distribuição mais perto, com separação, etiqueta e rastreio no mesmo fluxo.</p>
+      <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#como">Como funciona</a></div></div>
+    <div class="nc-fx" aria-hidden="true"><i class="nc-fio"></i><i class="nc-pt"></i><ol><li><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8Z"/><path class="f fo d" d="M3.103 6.034h17.794L18.6 2.8A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8Z"/><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg></i><span><b>Pedido pago</b><small>Site, aplicativo, WhatsApp ou marketplace</small></span></li><li><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05Z"/><path class="f fo d" d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244Z"/><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></i><span><b>Loja mais perto</b><small>Escolhida pelo endereço do cliente</small></span></li><li><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73Z"/><path class="f fo d" d="M3.29 7 12 2.2 20.71 7 12 12Z"/><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></i><span><b>Separação</b><small>Itens conferidos e etiqueta pronta</small></span></li><li><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M4 4h8a2 2 0 0 1 2 2v12H3a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2Z"/><path class="f fo d" d="M14 8h3.52a1 1 0 0 1 .78.376l3.48 4.35a1 1 0 0 1 .22.624V17a1 1 0 0 1-1 1h-7Z"/><path class="f fo" d="M5 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z"/><path class="f fo" d="M15 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z"/><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></i><span><b>Entrega</b><small>Rastreio enviado ao cliente</small></span></li></ol></div>
+  </section>
+  <section class="cv-sheet nc-lg" aria-label="Clientes"><p>Lojas que vendem com a Convertize</p><ul><li><img src="assets/logo-farma.svg" alt="Farma Ponte" loading="lazy"></li><li><img src="assets/logo-casa.svg" alt="Casa Affonso" loading="lazy"></li><li><img src="assets/logo-mix.svg" alt="Mix Lar" loading="lazy"></li><li><img src="assets/logo-pet.svg" alt="Petcamp" loading="lazy"></li><li><img src="assets/logo-edmil.svg" alt="Edmil" loading="lazy"></li></ul></section>
+  <section class="cv-sheet cv-section" id="como" aria-labelledby="t-como">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-como">Como a Convertize organiza a expedição</h2></div>
+    <div class="nc-como"><div><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M6 4h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="f fo d" d="M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></i><h3>Um painel para todos os canais</h3><p>Site, aplicativo, Loja WhatsApp e marketplaces na mesma fila de pedidos.</p><ul><li>Fila única</li></ul></div><div><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05Z"/><path class="f fo d" d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244Z"/><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></i><h3>O pedido vai para quem está perto</h3><p>A unidade ou o centro de distribuição mais próximo, com estoque, recebe o pedido.</p><ul><li>Envio da loja</li><li>Centro de distribuição</li></ul></div><div><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73Z"/><path class="f fo d" d="M3.29 7 12 2.2 20.71 7 12 12Z"/><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></i><h3>Separação e etiqueta</h3><p>A separação é conferida e as etiquetas de envio saem do próprio painel.</p><ul><li>Etiquetas</li><li>Expedição</li></ul></div><div><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326Z"/><path class="f fo d" d="M10.268 21a2 2 0 0 0 3.464 0Z"/><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></i><h3>Cliente avisado</h3><p>A cada etapa o cliente recebe a atualização, do pagamento à entrega.</p><ul><li>Rastreio</li></ul></div></div>
+  </section>
+  <section class="cv-sheet cv-section" aria-labelledby="t-sit">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-sit">Para cada situação do dia a dia</h2></div>
+    <ul class="nc-sit"><li><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M6 4h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="f fo d" d="M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>Pedidos em quadro, por etapa</span></li><li><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05Z"/><path class="f fo d" d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244Z"/><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg><span>Retirada no balcão</span></li><li><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M4 4h8a2 2 0 0 1 2 2v12H3a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2Z"/><path class="f fo d" d="M14 8h3.52a1 1 0 0 1 .78.376l3.48 4.35a1 1 0 0 1 .22.624V17a1 1 0 0 1-1 1h-7Z"/><path class="f fo" d="M5 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z"/><path class="f fo" d="M15 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z"/><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Frete por região</span></li><li><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2Z"/><path class="f fo d" d="M14 2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8h-5a1 1 0 0 1-1-1Z"/><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Motivos de cancelamento registrados</span></li><li><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><path class="f fo d" d="M18 12h3v4h-3a2 2 0 0 1 0-4Z"/><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Pagamento conferido antes da separação</span></li><li><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326Z"/><path class="f fo d" d="M10.268 21a2 2 0 0 0 3.464 0Z"/><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span>Status avisado ao cliente</span></li></ul>
+  </section>
+  <section class="cv-sheet cv-section" aria-labelledby="t-rec">
+    <div class="nc-rh"><div><h2 class="cv-h2" id="t-rec">Ferramentas para a expedição andar sozinha</h2><p class="cv-lg cv-muted">Menos planilha, menos telefone, mais pedido entregue no prazo.</p></div><div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="index.html#plataforma">Ver a plataforma</a></div></div>
+    <div class="nc-rec"><div><span class="nc-tag"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M6 4h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="f fo d" d="M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Quadro de pedidos</span><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M6 4h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path class="f fo d" d="M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></i><p><b>A operação inteira de relance.</b> Cada pedido como um cartão que anda do pago ao entregue.</p></div><div><span class="nc-tag"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2Z"/><path class="f fo d" d="M14 2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8h-5a1 1 0 0 1-1-1Z"/><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Etiquetas</span><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2Z"/><path class="f fo d" d="M14 2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8h-5a1 1 0 0 1-1-1Z"/><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></i><p><b>Imprima e despache.</b> Etiquetas de envio prontas no painel, sem sistema paralelo.</p></div><div><span class="nc-tag"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05Z"/><path class="f fo d" d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244Z"/><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg>Envio da loja</span><i><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path class="f fo" d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05Z"/><path class="f fo d" d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244Z"/><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></i><p><b>O estoque das lojas também vende.</b> A loja física vira um mini centro de distribuição, sem galpão novo.</p></div></div>
+  </section>
+  <section class="cv-sheet cv-section nc-faq" id="perguntas" aria-labelledby="t-perguntas">
+    <div><p class="cv-eyebrow">Perguntas</p><h2 class="cv-h2" id="t-perguntas">Suas dúvidas, respondidas</h2></div>
+    <div class="cv-acc"><details><summary>Os pedidos de marketplace entram no mesmo painel? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Sim. Os pedidos dos marketplaces conectados entram na mesma fila do site, do aplicativo e da Loja WhatsApp.</p></details><details><summary>O pedido pode sair da loja física? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Pode. O pedido vai para a unidade mais próxima do cliente que tem o produto, ou espera o cliente no balcão.</p></details><details><summary>As etiquetas de envio saem da plataforma? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Sim. As etiquetas são geradas no painel, junto da separação do pedido.</p></details><details><summary>A Convertize integra com o meu ERP? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>As integrações fazem parte do projeto. No diagnóstico mapeamos os sistemas que você usa e definimos como conectá-los à loja.</p></details><details><summary>Quanto tempo leva para entrar no ar? <span class="cv-ic" style="--i:var(--ic-add)" aria-hidden="true"></span></summary><p>Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento.</p></details></div>
+  </section>
+  <section class="cv-section hz-ct" id="contato" aria-labelledby="t-contato">
+    <div class="hz-ct-bloco">
+      <div class="hz-ct-lado">
+        <h2 class="hz-ct-h" id="t-contato">Vamos organizar a sua expedição.</h2>
+        <p>Um especialista da Convertize conversa com você sobre canais, lojas e entrega.</p>
+        <div class="hz-ct-links">
+          <a href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Falar agora no WhatsApp</a>
+          <a href="https://convertize.com.br/planos/">Ver planos</a>
+        </div>
+      </div>
+      <form class="hz-form" id="form-contato" aria-labelledby="t-form" novalidate>
+          <h3 class="hz-ct-t" id="t-form">Conte sobre a sua operação</h3>
+          <div class="hz-fl"><input class="cv-input" id="f-nome" name="nome" type="text" autocomplete="name" placeholder=" " required><label for="f-nome">Nome*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl"><input class="cv-input" id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="f-email">E-mail profissional*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          <div class="hz-fl-two">
+            <div class="hz-fl"><input class="cv-input" id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><label for="f-whats">WhatsApp*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+            <div class="hz-fl"><input class="cv-input" id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder=" " required><label for="f-empresa">Empresa ou site*</label><span class="hz-fl-bar" aria-hidden="true"></span></div>
+          </div>
+          <div class="hz-form-actions">
+            <button class="cv-btn primary" type="submit">Falar com um especialista</button>
+            <span class="hz-note" id="f-status" aria-live="polite">Protótipo: os campos ainda não são enviados.</span>
+          </div>
+        </form>
+    </div>
+  </section>
+</main>
+<footer class="cv-footer cv-footer-light">
+  <div>
+    <div>
+      <a class="cv-logo" href="index.html" aria-label="Convertize, página inicial">
+        <img src="assets/logo/logo-principal.svg" alt="Convertize" width="194" height="44">
+      </a>
+      <p class="cv-footer-note">Plataforma de e-commerce e implantação, do layout à loja no ar.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <div>
+        <h3>Plataforma</h3>
+        <a href="https://convertize.com.br/store-framework/">Store Framework</a>
+        <a href="https://convertize.com.br/intelligent-search/">Busca inteligente</a>
+        <a href="https://convertize.com.br/aplicativo/">Aplicativo</a>
+        <a href="b2c.html">Omnichannel</a>
+        <a href="index.html#plataforma">Visão geral</a>
+        <a href="index.html#integracoes">Integrações</a>
+        <a href="index.html#seguranca">Infraestrutura</a>
+      </div>
+      <div>
+        <h3>Soluções</h3>
+        <a href="b2c.html">B2C</a>
+        <a href="b2b.html">B2B</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="https://convertize.com.br/convertize-log/">Convertize Log</a>
+        <a href="index.html#painel-venda">Canais de venda</a>
+        <a href="pedidos.html">Gestão de pedidos</a>
+        <a href="whatsapp.html">Loja WhatsApp</a>
+        <a href="index.html#t-ia">Personalização com IA</a>
+        <a href="farmacia.html">Farmácias</a>
+        <a href="moda.html">Moda e acessórios</a>
+        <a href="beleza.html">Beleza e cosméticos</a>
+        <a href="casa.html">Casa e eletro</a>
+        <a href="pet.html">Pet shops</a>
+        <a href="mercado.html">Varejo alimentar</a>
+        <span class="cv-footer-draft">Distribuidores</span>
+      </div>
+      <div>
+        <h3>Recursos</h3>
+        <a href="index.html#clientes">Clientes</a>
+        <a href="index.html#novidades">Novidades</a>
+        <a href="index.html#perguntas">Perguntas frequentes</a>
+        <a href="https://convertize.com.br/developer-portal/">Portal do desenvolvedor</a>
+      </div>
+      <div>
+        <h3>Empresa</h3>
+        <a href="https://convertize.com.br/empresa/">Sobre a Convertize</a>
+        <a href="https://convertize.com.br/planos/">Planos</a>
+        <a href="https://convertize.com.br/seja-parceiro/">Seja parceiro</a>
+        <a href="https://convertize.com.br/encontre-parceiro/">Encontre um parceiro</a>
+        <a href="#contato">Falar com um especialista</a>
+        <a href="https://api.whatsapp.com/send?l=pt_br&amp;phone=551140107676" target="_blank" rel="noopener">WhatsApp comercial</a>
+      </div>
+    </nav>
+    <div class="cv-footer-social">
+      <p>Redes sociais</p>
+      <div><a href="https://br.linkedin.com/company/convertize-plataforma-de-e-commerce" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v10M5 5v.1M10 19V9m0 4a4 4 0 0 1 8 0v6"/></svg></a>
+        <a href="https://www.instagram.com/goconvertize/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.youtube.com/@convertize" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg></a></div>
+    </div>
+    <div class="cv-legal">
+      <span>© 2026 Convertize. Plataforma de e-commerce.</span>
+      <a href="https://compliance.convertize.com.br/">Privacidade e compliance</a>
+    </div>
+  </div>
+  <img class="cv-footer-watermark" src="assets/logo/logo-principal.svg" alt="" width="1765" height="450" loading="lazy">
+</footer>
+<div class="hz-bar">
+  <p>Plataforma e implantação em um parceiro.</p>
+  <a class="cv-btn primary sm" href="#contato">Falar com um especialista</a>
+</div>
+
+</body>
+</html>

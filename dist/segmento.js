@@ -21,8 +21,9 @@
   const so = (l, i) => l.forEach((e, k) => e.classList.toggle('on', k === i));
 
   /* fases: o desenho de cada fase se move na sua vez */
-  const f = document.querySelector('.md-f'), li = [...f.children]; let w = 0;
-  so(li, 0); li.forEach((e, i) => e.classList.toggle('is-on', i === 0));
-  ciclo(f, 5200, () => { w = (w + 1) % 3; li.forEach((e, i) => e.classList.toggle('is-on', i === w)); return 5200; });
   window.Seg = { ciclo, so };
+  const f = document.querySelector('.md-f');
+  if (f) { const li = [...f.children]; let w = 0;
+    so(li, 0); li.forEach((e, i) => e.classList.toggle('is-on', i === 0));
+    ciclo(f, 5200, () => { w = (w + 1) % 3; li.forEach((e, i) => e.classList.toggle('is-on', i === w)); return 5200; }); }
 })();

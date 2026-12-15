@@ -45,6 +45,16 @@ PADRAO = {
  'croissant': _b('M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676Z') + _d('M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42Z') + _d('M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14Z'),
  'wheat': ''.join(_b(d) for d in ['M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z', 'M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z', 'M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z',
            'M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z', 'M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z', 'M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z']) + _d('M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z'),
+ 'file-text': _b('M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2Z') + _d('M14 2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8h-5a1 1 0 0 1-1-1Z'),
+ 'truck': _b('M4 4h8a2 2 0 0 1 2 2v12H3a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2Z') + _d('M14 8h3.52a1 1 0 0 1 .78.376l3.48 4.35a1 1 0 0 1 .22.624V17a1 1 0 0 1-1 1h-7Z') + _b('M5 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z') + _b('M15 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z'),
+ 'message-circle': _d('M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719Z'),
+ 'smartphone': _b('M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z') + _d('M8 4.5h8V16H8Z'),
+ 'building-2': _b('M4 10h2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z') + _d('M10 21v-3a2 2 0 0 1 4 0v3Z'),
+ 'users': _b('M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0Z') + _d('M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2Z'),
+ 'clipboard-list': _b('M6 4h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z') + _d('M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z'),
+ 'bell': _b('M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326Z') + _d('M10.268 21a2 2 0 0 0 3.464 0Z'),
+ 'globe': _b('M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0Z') + _d('M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20Z'),
+ 'layout-template': _d('M4 3h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z') + _b('M4 14h7a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Z') + _b('M17 14h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Z'),
  'citrus': _d('M21.66 17.67a1.08 1.08 0 0 1-.04 1.6A12 12 0 0 1 4.73 2.38a1.1 1.1 0 0 1 1.61-.04Z'),
  'dog': _b('M4.4 11.2C4 12.3 4 13.4 4 14.6 4 18.7 7.6 21 12 21s8-2.3 8-6.4c0-1.2-.2-2.3-.5-3.3C18.6 7.6 15.6 5.3 12 5.3S5.4 7.8 4.4 11.2Z') + _d('M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235Z') + _d('M15.761 8.5c.384 1.05.978 2.028 2.239 2.5 1.931.722 3.576-.297 3.656-1 .113-.994-1.177-6.53-4-7C15.844 2.679 14 3.887 14 5.277Z'),
  'cat': _b('M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5Z') + _d('M4.6 4.4c1.2-.2 3 .5 4.3 1.6L5.7 8.4Z') + _d('M19.4 4.4c-1.2-.2-3 .5-4.3 1.6l3.2 2.4Z'),
@@ -82,7 +92,8 @@ fases = lambda F: '<ol class="md-f">%s</ol>' % ''.join('<li><span>Fase %d</span>
 capacidades = lambda C: '<dl class="md-cap">%s</dl>' % ''.join('<div><dt><i><span class="cv-ic" style="--i:var(--ic-%s)" aria-hidden="true"></span></i>%s</dt><dd>%s</dd></div>' % x for x in C)
 perguntas = lambda Q: '<div class="cv-acc">%s</div>' % ''.join('<details><summary>%s %s</summary><p>%s</p></details>' % (q, mais, a) for q, a in Q)
 
-def monta(nome, titulo, desc, corpo, faq, contato_h, contato_p, zap=False):
+def monta(nome, titulo, desc, corpo, faq, contato_h, contato_p, zap=False, arq=None):
+    arq = arq or nome
     ct = H[H.index('<section class="cv-section hz-ct"'):]; ct = ct[:ct.index('</section>') + 10]
     ct = re.sub(r'(<h2 class="hz-ct-h"[^>]*>).*?(</h2>)', lambda m: m[1] + contato_h + m[2], ct, flags=re.S)
     ct = re.sub(r'(</h2>\s*<p>).*?(</p>)', lambda m: m[1] + contato_p + m[2], ct, count=1, flags=re.S)
@@ -93,8 +104,8 @@ def monta(nome, titulo, desc, corpo, faq, contato_h, contato_p, zap=False):
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}, ensure_ascii=False)
     folha = lambda n: re.search(r'%s\?v=\d+' % re.escape(n), H).group(0)
     extra_css, extra_js = (('demo/filme.css', 'demo/zap.css'), ('demo/icones.js', 'demo/cenas.js', 'demo/zap.js')) if zap else ((), ())
-    css = [folha(n) for n in ('cv3.css', 'home-v3.css', 'ilustra.css', 'reference-opening.css') + extra_css] + ['segmento.css?v=' + V, nome + '.css?v=' + V]
-    js = [folha(n) for n in ('cv3.js', 'home-v3.js', 'menu-v3.js') + extra_js] + ['segmento.js?v=' + V, nome + '.js?v=' + V]
+    css = [folha(n) for n in ('cv3.css', 'home-v3.css', 'ilustra.css', 'reference-opening.css') + extra_css] + ['segmento.css?v=' + V, arq + '.css?v=' + V]
+    js = [folha(n) for n in ('cv3.js', 'home-v3.js', 'menu-v3.js') + extra_js] + ['segmento.js?v=' + V, arq + '.js?v=' + V]
     cab = '<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>%s</title>\n<meta name="description" content="%s">\n<link rel="icon" href="assets/convertize-logo.svg">\n%s\n%s\n<script type="application/ld+json">%s</script>\n</head>\n<body>\n' % (titulo, desc, '\n'.join('<link rel="stylesheet" href="%s">' % x for x in css), '\n'.join('<script defer src="%s"></script>' % x for x in js), ld)
     corpo = corpo.replace('@@ZAP@@', zap_html())
     open(os.path.join(D, nome + '.html'), 'w', encoding='utf8').write(cab + topo + corpo.replace('@@CONTATO@@', ct) + fim + '\n' + barra + '</body>\n</html>\n')
