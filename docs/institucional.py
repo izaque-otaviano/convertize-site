@@ -441,16 +441,20 @@ monta('evolucao', 'Do zero ou migrando: como a sua loja entra no ar em 90 dias |
 
 # ============================================================ Assistente de compra com IA (Microsoft Clarity)
 # Fonte do que o assistente faz: blog e documentação do Microsoft Clarity (Brand Agents), lidos em 15/12/2026.
-# A confirmar com o fundador: em quais planos entra e se a Convertize ativa durante o projeto.
+# Segue a documentação (learn.microsoft.com/clarity/brand-agents) e os textos da Microsoft: recomenda, explica diferenças, responde sobre
+# entrega e troca, adiciona à sacola, leva ao checkout, oferece ajuda na hesitação; saudação, aparência, identidade e tom configuráveis,
+# prévia antes de publicar; painel com engajamento, conversão e ticket médio das sessões com assistente. Fundador: a loja Convertize faz tudo isso.
 BAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>'
 CONV = [['eu', 'Procuro um presente de casamento até R$ 300.'], ['ia', 'Separei duas opções que os clientes costumam dar de presente:'],
         ['pr', '', [['luminaria', 'Luminária de mesa', 'R$ 259,00'], ['tacas', 'Jogo de taças', 'R$ 119,00']]],
-        ['eu', 'Se não servir, dá para trocar a luminária?'], ['ia', 'Dá. Pela política da loja, a troca pode ser pedida em até 30 dias depois da entrega.']]
+        ['eu', 'Dá para trocar a luminária se não servir?'], ['ia', 'Dá, em até 30 dias depois da entrega. Quer que eu coloque na sacola?'], ['eu', 'Quero.'], ['ok', 'Luminária de mesa adicionada à sacola']]
 F_ASS = [('Que IA é essa?', 'É o assistente de compra do Microsoft Clarity. Ele aparece na loja como um botão flutuante, e o cliente conversa com a IA para tirar dúvidas e escolher o produto.'),
          ('A IA responde com base em quê?', 'No catálogo da sua loja, nas suas políticas de entrega e de troca e no tom de voz da sua marca.'),
          ('O cliente precisa instalar alguma coisa?', 'Não. O botão aparece na própria loja. O cliente clica e começa a conversar.'),
+         ('O cliente consegue comprar pela conversa?', 'Sim. Ele adiciona o produto à sacola sem sair do chat, e o assistente envia o link para o checkout.'),
+         ('Posso mudar o nome e a aparência do assistente?', 'Pode. Você define a saudação, o nome, o logo ou emoji, a cor, a fonte e o tom das respostas, e vê uma prévia antes de publicar.'),
          ('A IA substitui o meu atendimento?', 'Não. Ela responde às dúvidas de compra na hora, e a sua equipe continua cuidando dos casos que pedem uma pessoa.'),
-         ('Consigo ver o que os clientes perguntam?', 'Sim. As conversas ajudam a entender o que o cliente procura e onde ele fica em dúvida.'),
+         ('Como sei se o assistente está vendendo?', 'O painel compara as visitas com assistente e as visitas sem ele: taxa de engajamento, ganho de conversão e ticket médio.'),
          ('A plataforma tem outros recursos de IA?', 'Tem. Assistente no painel, busca com IA na loja e a sua IA conectada à vitrine por comando. Os recursos disponíveis são os que o seu plano contempla.')]
 ass = """<main id="conteudo" class="md in">
   <section class="in-w as-h" aria-labelledby="t-in">
@@ -475,7 +479,7 @@ ass = """<main id="conteudo" class="md in">
     <ol class="in-et"><li><h3>O botão aparece na loja</h3><p>Ele fica flutuando no canto da tela, na página inicial, na busca e na página do produto.</p></li>
       <li><h3>O cliente pergunta do jeito dele</h3><p>“Presente até R$ 300”, “qual serve para pele oleosa”, “dá para trocar”. Sem precisar acertar o nome do produto.</p></li>
       <li><h3>A IA responde com o seu catálogo</h3><p>Ela sugere produtos da loja, com preço, e explica a diferença entre eles.</p></li>
-      <li><h3>O cliente segue para a compra</h3><p>Da conversa, ele abre o produto e coloca na sacola.</p></li></ol>
+      <li><h3>O produto vai para a sacola ali mesmo</h3><p>O cliente adiciona à sacola sem sair da conversa e segue para o checkout pelo link que o assistente envia.</p></li></ol>
   </section>
 
   <section class="in-w in-sec" aria-labelledby="t-sabe" style="padding-top:0">
@@ -488,8 +492,16 @@ ass = """<main id="conteudo" class="md in">
     %(c2)s
   </section>
 
+  <section class="in-w in-sec" aria-labelledby="t-marca" style="padding-top:0">
+    %(th5)s
+    %(c4)s
+  </section>
+
   <section class="in-w in-sec" aria-labelledby="t-mais" style="padding-top:0">
     %(th4)s
+    %(num)s
+    <p class="in-fonte">Resultado de uma varejista de pijamas dos Estados Unidos, divulgado pela <a href="https://about.ads.microsoft.com/en/blog/post/january-2026/conversations-that-convert-copilot-checkout-and-brand-agents" rel="noopener">Microsoft</a>. Cada loja tem o seu.</p>
+    <div style="height:28px"></div>
     %(c3)s
     <p class="in-nota">Os recursos de IA disponíveis são os que o seu plano contempla.</p>
   </section>
@@ -503,9 +515,13 @@ ass = """<main id="conteudo" class="md in">
            th2=th('A IA fala do que é da sua loja.', 'As respostas partem das informações da sua operação.', 't-sabe'),
            c1=cards([('layout-template', 'O seu catálogo', 'Produtos, preços e variações que estão na loja.'), ('truck', 'As suas políticas', 'Entrega, troca e devolução, como você definiu.'), ('message-circle', 'A voz da sua marca', 'O jeito de falar acompanha o tom da sua loja.')], 'c3', ['#f8e2d2', '#e4e9dc', '#f0e1f3']),
            th3=th('Onde a conversa ajuda a vender.', '', 't-quando'),
-           c2=cards([('gift', 'Presente', 'O cliente diz para quem é e quanto quer gastar, e recebe sugestões.'), ('search', 'Dúvida de produto', 'Qual tamanho, qual voltagem, qual combina com o que ele já tem.'), ('tag', 'Comparação', 'A IA explica a diferença entre duas opções parecidas.'), ('bell', 'Cliente em dúvida', 'Quando o cliente parece indeciso, o assistente oferece ajuda.')], 'c4'),
-           th4=th('O que a conversa mostra para você.', 'Cada pergunta é uma pista do que o cliente procura e não encontra.', 't-mais'),
-           c3=cards([('chart-column', 'O que os clientes perguntam', 'Veja as dúvidas mais comuns e onde a compra trava.'), ('bot', 'Outras IAs da plataforma', 'Assistente no painel, busca com IA e a sua IA alterando a vitrine.', ('seguranca.html#ia', 'Ver a IA na loja')), ('shield-check', 'Segurança', 'PCI DSS, LGPD e controle de quem acessa a loja.', ('seguranca.html', 'Ver segurança e IA'))], 'c3', ['#dde6f2', '#f6ecc9', '#dcede6']),
+           c2=cards([('gift', 'Recomendação', 'O cliente diz o que procura e quanto quer gastar, e recebe sugestões do catálogo.'), ('tag', 'Comparação', 'A IA explica a diferença entre duas opções parecidas.'), ('truck', 'Entrega e troca', 'Prazo, frete e devolução respondidos na hora, pelas regras da loja.'),
+                     ('bell', 'Cliente em dúvida', 'Se o cliente fica alternando entre dois tamanhos, o assistente oferece ajuda.'), ('shopping-bag', 'Sacola na conversa', 'O produto escolhido vai para a sacola sem o cliente sair do chat.'), ('credit-card', 'Caminho para o checkout', 'O assistente envia o link para o cliente finalizar a compra.')], 'c3', PASTEL),
+           th5=th('O assistente com a cara da sua marca.', 'Você define como ele se apresenta e como fala. A IA já sugere os textos, e você edita o que quiser antes de publicar.', 't-marca'),
+           c4=cards([('message-circle', 'Saudação', 'Nome do assistente, nome da loja, logo ou emoji na abertura da conversa.'), ('palette', 'Aparência', 'Cor e fonte do chat, para combinar com a loja.'), ('file-text', 'Identidade e tom', 'Quem é a marca, o que ela vende e em que tom o assistente responde.'), ('check', 'Prévia e publicação', 'Você conversa com o assistente antes de publicar, e pode ligar ou desligar quando quiser.')], 'c4'),
+           th4=th('O painel mostra quanto o assistente vende.', 'Você compara as visitas em que o cliente conversou com as visitas em que ele navegou sozinho.', 't-mais'),
+           num=num([('3<small>x</small>', 'mais conversão nas visitas com assistente do que nas visitas sem ele'), ('<small class="r">Taxa de</small> engajamento', 'quantos clientes abrem a conversa'), ('<small class="r">Ganho de</small> conversão', 'visitas com assistente contra visitas sem'), ('<small class="r">Ticket</small> médio', 'quanto gasta quem conversou')]),
+           c3=cards([('chart-column', 'Gravações e mapas de calor', 'O mesmo Clarity mostra como o cliente navega pela loja, antes e depois da conversa.'), ('bot', 'Outras IAs da plataforma', 'Assistente no painel, busca com IA e a sua IA alterando a vitrine.', ('seguranca.html#ia', 'Ver a IA na loja')), ('shield-check', 'Segurança', 'PCI DSS, LGPD e controle de quem acessa a loja.', ('seguranca.html', 'Ver segurança e IA'))], 'c3', ['#dde6f2', '#f6ecc9', '#dcede6']),
            faq=faq(F_ASS))
 monta('assistente', 'Assistente de compra com IA na sua loja | Convertize',
       'Um botão flutuante na loja abre a conversa com a IA do Microsoft Clarity, que responde com os produtos do seu catálogo e ajuda o cliente a comprar.',

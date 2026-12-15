@@ -284,7 +284,7 @@
 .as-chat header i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .as-chat header small{display:block;font-size:11px;color:#8a857e}
 .as-chat header button{margin-left:auto;width:30px;height:30px;border:0;border-radius:50%;background:none;font-size:18px;line-height:1;color:#6f6a64;cursor:pointer}
-.as-chat ol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;margin:0;padding:14px;list-style:none;overflow:hidden;font-size:13px;line-height:1.4}
+.as-chat ol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;margin:0;padding:12px 14px;list-style:none;overflow:hidden;font-size:13px;line-height:1.4}
 .as-chat li{max-width:88%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:#f3f0ea;animation:as-msg .3s var(--e)}
 .as-chat li.eu{align-self:flex-end;border-radius:14px 14px 4px 14px;background:#252525;color:#fefdfb}
 .as-chat li.pr{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:100%;padding:0;background:none}
@@ -300,3 +300,7 @@
 .as-nota{margin:12px 0 0;font-size:13px;color:var(--mut);text-align:right}
 @media(max-width:767px){.as-loja{height:600px}.as-pg{inset:14px 14px 0}.as-bot,.as-chat{right:24px}}
 @media(prefers-reduced-motion:reduce){.as-bot::after,.as-chat li,.as-chat li.dg i{animation:none}}
+.as-chat li.ok{align-self:center;max-width:100%;padding:8px 14px;border-radius:999px;background:#dcede6;font-size:12px}
+.as-chat li.ok::before{content:"✓";margin-right:6px}
+.in-num dt small.r{display:block;margin:0 0 4px;font:400 14px/1.2 var(--font-body);letter-spacing:0;color:var(--mut)}
+.in-num dt:has(small.r){font-size:clamp(30px,3.4vw,44px)}
