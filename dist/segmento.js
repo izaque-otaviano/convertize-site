@@ -13,7 +13,7 @@
     if (!el || reduz) return;
     let t = 0, vista = false, mouse = false, espera = inicio;
     const agenda = () => { clearTimeout(t); if (vista && !mouse && !document.hidden) t = setTimeout(() => { espera = passo(); agenda(); }, espera); };
-    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { mouse = true; agenda(); } });
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !el.hasAttribute('data-sem-pausa')) { mouse = true; agenda(); } });
     el.addEventListener('pointerleave', () => { mouse = false; agenda(); });
     document.addEventListener('visibilitychange', agenda);
     new IntersectionObserver((es) => { vista = es[0].isIntersecting; agenda(); }, { threshold: .4 }).observe(el);

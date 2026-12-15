@@ -3,38 +3,37 @@
   const { ciclo, so } = window.Seg;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* palco: desenhado em 1140x520; abaixo de 900px os passos somem e o celular e os nós se reorganizam */
-  const pa = document.querySelector('.fa-palco'), inn = pa.querySelector('.fa-in');
-  const mede = () => {
-    // até 600px o palco vira coluna (CSS) e não escala; acima, o desenho de 1140 cabe na largura
-    const w = pa.clientWidth, k = w <= 600 ? 1 : Math.min(1, w / 1140);
-    pa.style.setProperty('--k', k);
-  };
+  /* palco: desenhado em 1140x600; até 600px vira coluna e a tela do celular se ajusta à largura */
+  const pa = document.querySelector('.fa-palco'), tl = pa.querySelector('.fa-tl');
+  const mede = () => { const w = pa.clientWidth; pa.style.setProperty('--k', w <= 600 ? 1 : Math.min(1, w / 1140)); pa.style.setProperty('--ks', tl.clientWidth / 260); };
   mede(); addEventListener('resize', mede);
 
-  const ps = [...pa.querySelectorAll('.fa-ps li')], cpf = pa.querySelector('.fa-cpf b'), bt = pa.querySelector('.fa-bt'), dedo = pa.querySelector('.fa-dedo');
-  const [a, b] = pa.querySelectorAll('.fa-fios circle'), prog = pa.querySelector('.fa-prog'), farm = pa.querySelector('.fa-farm');
+  const ps = [...pa.querySelectorAll('.fa-ps li')], avs = [...pa.querySelectorAll('.fa-av')], cpf = pa.querySelector('.fa-cpf b'), bt = pa.querySelector('.fa-bt'), dedo = pa.querySelector('.fa-dedo'), ui = pa.querySelector('.fa-ui');
   const CPF = '123.456.789-09';
-  const passo = (n) => { pa.dataset.p = n; ps.forEach((e, i) => { e.classList.toggle('on', i === n - 1 || (n === 0 && false)); e.classList.toggle('ja', i < n - 1); }); };
-  const aponta = (el) => { const t = el.getBoundingClientRect(), o = pa.querySelector('.fa-tl').getBoundingClientRect(), k = +getComputedStyle(pa).getPropertyValue('--k') || 1; dedo.style.transform = `translate(${(t.left + t.width / 2 - o.left) / k}px,${(t.top + t.height / 2 - o.top) / k}px)`; dedo.classList.add('ve'); };
+  // cada passo acende os seus avisos; no celular aparece um por vez (o último que acendeu)
+  const passo = (n) => {
+    pa.dataset.p = n;
+    ps.forEach((e, i) => { e.classList.toggle('on', i === n - 1); e.classList.toggle('ja', i < n - 1); });
+    avs.forEach((e) => { const p = +e.dataset.p; e.classList.toggle('on', p === n); e.classList.toggle('ja', p < n); e.classList.remove('vez'); });
+  };
+  const vez = (i) => { avs.forEach((e) => e.classList.remove('vez')); if (avs[i]) avs[i].classList.add('vez'); };
+  const aponta = (el) => { const t = el.getBoundingClientRect(), o = ui.getBoundingClientRect(), s = o.width / 260; dedo.style.transform = `translate(${(t.left + t.width / 2 - o.left) / s}px,${(t.top + t.height / 2 - o.top) / s}px)`; dedo.classList.add('ve'); };
   const toca = () => { bt.classList.add('ap'); setTimeout(() => bt.classList.remove('ap'), 160); setTimeout(() => dedo.classList.remove('ve'), 420); };
-  const ponto = (c, cls) => { c.classList.remove('vai', 'volta', 'fim'); void c.getBoundingClientRect(); c.classList.add(cls); };
-  const zera = () => { passo(0); cpf.textContent = ''; [a, b].forEach((c) => c.className.baseVal = c === a ? 'a' : 'b'); prog.classList.remove('on'); farm.classList.remove('on'); dedo.classList.remove('ve'); };
+  const zera = () => { passo(0); cpf.textContent = ''; dedo.classList.remove('ve'); };
   let dig = 0;
   const ROTEIRO = [
-    [900, () => { passo(1); dig = 0; }],
+    [900, () => { passo(1); vez(0); dig = 0; }],
     ...Array.from({ length: CPF.length }, () => [85, () => { cpf.textContent = CPF.slice(0, ++dig); }]),
     [500, () => aponta(bt)], [900, toca],
-    [300, () => { passo(2); ponto(a, 'vai'); }],
-    [1200, () => prog.classList.add('on')],
-    [900, () => ponto(a, 'volta')],
-    [1000, () => { passo(3); a.classList.add('fim'); }],
-    [1900, () => aponta(bt)], [900, toca],
-    [300, () => { passo(4); ponto(b, 'vai'); }],
-    [1200, () => { farm.classList.add('on'); b.classList.add('fim'); }],
-    [3600, zera],
+    [300, () => { passo(2); vez(3); }],
+    [1700, () => vez(1)],
+    [1500, () => { passo(3); vez(2); }],
+    [2000, () => aponta(bt)], [900, toca],
+    [300, () => { passo(4); vez(4); }],
+    [1700, () => vez(5)],
+    [3200, zera],
   ];
-  if (reduz) { passo(3); cpf.textContent = CPF; prog.classList.add('on'); }
+  if (reduz) { passo(3); cpf.textContent = CPF; vez(2); }
   else { zera(); let i = 0; ciclo(pa, 600, () => { ROTEIRO[i][1](); i = (i + 1) % ROTEIRO.length; return ROTEIRO[i][0]; }); }
 
   /* busca: digita, e os resultados sobem juntos */

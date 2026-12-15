@@ -3,34 +3,48 @@
 (estilos em dist/segmento.css e farmacia.css; movimento em dist/segmento.js e farmacia.js)"""
 from casca import *
 
-# ---------- abertura: uma compra com PBM, do CPF ao ressarcimento ----------
-PASSOS = [('O cliente informa o CPF', 'No carrinho, no app ou no balcão.'), ('A plataforma consulta o programa', 'O PBM confirma se há benefício para aquele remédio.'),
-          ('O desconto entra no preço', 'O cliente vê o valor final antes de pagar.'), ('A farmácia é ressarcida', 'O pedido guarda o valor subsidiado para o acerto.')]
 # cartela de remédio: 2 x 4 comprimidos, um deles em laranja
 def cartela(cls='fa-cx'):
     pil = ''.join('<rect class="%s" x="%d" y="%d" width="22" height="13" rx="6.5"/><path class="b" d="M%d %dh10"/>' % ('o' if (c, l) == (2, 1) else 'p', 13 + c * 25, 17 + l * 28, 19 + c * 25, 21 + l * 28) for l in range(2) for c in range(4))
     return '<svg class="%s" viewBox="0 0 120 84" aria-hidden="true"><rect class="f" x="4" y="6" width="112" height="72" rx="9"/><path class="d" d="M10 42h100M35 12v60M60 12v60M85 12v60"/>%s</svg>' % (cls, pil)
 CAIXA = cartela()
-fone = '''<div class="fa-tel"><div class="fa-tl">
-  <div class="fa-top"><b>9:41</b><i></i></div>
-  <div class="fa-pr">%s<small>Genérico · 30 comprimidos</small><b>Losartana potássica 50 mg</b>
-    <p class="fa-pc"><s>R$ 38,90</s><strong><span>R$ 38,90</span><span>R$ 23,34</span></strong><em>Desconto PBM −R$ 15,56</em></p></div>
-  <div class="fa-pbm"><small>Tem benefício de PBM?</small><div class="fa-cpf"><span>CPF</span><b></b><u></u></div>
-    <p class="fa-st"><span>Informe o CPF para consultar</span><span>Consultando o programa…</span><span>Benefício ativo</span></p></div>
-  <em class="fa-bt"><span>Consultar benefício</span><span>Comprar com desconto</span></em>
-  <div class="fa-ok"><i>%s</i><b>Pedido confirmado</b><small>Pix · R$ 23,34 · desconto de R$ 15,56</small></div>
+
+# ---------- abertura: uma compra com PBM, no celular na mão, com avisos dos dois lados ----------
+PASSOS = ['CPF', 'Consulta', 'Desconto', 'Ressarcimento']
+SVG = lambda d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % d
+I_ID = SVG('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.7-1.6 1.9-2.3 3.2-2.3s2.5.7 3.2 2.3M14.5 10h4M14.5 13.5h3"/>')
+I_PIL = SVG('<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7Z"/><path d="m7 10 7 7"/>')
+I_USR = SVG('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5M17.5 4.5v4M15.5 6.5h4"/>')
+I_TAG = SVG('<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0Z"/><circle cx="8" cy="8" r="1.4"/>')
+I_BAG = SVG('<path d="M5 8h14l1 13H4zM9 8V7a3 3 0 0 1 6 0v1"/><path d="m9.5 14.5 1.8 1.8 3.4-3.6"/>')
+I_LOJA = ic('loja')
+MINI = '<p class="fa-mini">' + ''.join('<img src="assets/pbm/%s.png" alt="">' % n for n in ('interplayers', 'epharma', 'funcional', 'dermaclub')) + '</p>'
+# (lado, passo em que acende, ícone, título, texto, extra)
+AVISOS = [('e', 1, I_ID, 'CPF informado', 'O cliente se identifica no produto', ''),
+          ('e', 2, I_USR, 'Primeira vez no programa?', 'O cadastro é feito ali mesmo', ''),
+          ('e', 3, I_TAG, 'Desconto de laboratório', 'Losartana 50 mg · −R$ 15,56', ''),
+          ('d', 2, I_PIL, 'Programa consultado', 'Benefício ativo para este remédio', MINI),
+          ('d', 4, I_BAG, 'Pedido #66212 confirmado', 'Pix · R$ 23,34 com o desconto', ''),
+          ('d', 4, I_LOJA, 'Ressarcimento registrado', 'R$ 15,56 a receber do programa', '')]
+avisos = ''.join('<div class="fa-av fa-%s%d" data-p="%d"><i>%s</i><span><b>%s</b><small>%s</small></span>%s</div>' % (l, k, p, i, t, s, x) for k, (l, p, i, t, s, x) in enumerate(AVISOS))
+tela = '''<div class="fa-tl"><div class="fa-ui">
+  <div class="fa-top"><b>9:41</b><i></i><span>%s</span></div>
+  <div class="fa-hd"><span>‹</span><b>Sua Farmácia</b><span>%s</span></div>
+  <div class="fa-pr">%s<small>Genérico · 30 comprimidos</small><b>Losartana potássica 50 mg</b></div>
+  <div class="fa-op on"><p class="fa-ot"><i></i>Desconto de laboratório</p>
+    <p class="fa-pc"><s>R$ 38,90</s><strong><span>R$ 38,90</span><span>R$ 23,34</span></strong><em>−R$ 15,56</em></p>
+    <label>Digite seu CPF para ativar o desconto</label><div class="fa-cpf"><b></b><u></u></div>
+    <p class="fa-st"><span>Desconto do programa do laboratório</span><span>Consultando o programa…</span><span>Benefício ativo para este CPF</span></p>
+    <em class="fa-bt"><span>Comprar com desconto</span><span>Comprar com desconto</span></em></div>
+  <div class="fa-op"><p class="fa-ot"><i></i>Oferta da loja</p><p class="fa-pc"><strong><span>R$ 38,90</span></strong></p></div>
+  <div class="fa-ok"><i>%s</i><b>Pedido confirmado</b><small>Pix · R$ 23,34 · você economizou R$ 15,56</small></div>
   <i class="fa-dedo"></i>
-</div></div>''' % (CAIXA, ic('check'))
-LOJA = ic('loja')
-no = lambda c, i, t, a, b, x='': '<div class="fa-no %s"><i>%s</i><span><b>%s</b><small><em>%s</em><em>%s</em></small></span>%s</div>' % (c, i, t, a, b, x)
-PILULA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7Z"/><path d="m7 10 7 7"/></svg>'
-FIO_A, FIO_B = 'M698 230C736 230 734 150 770 150', 'M904 226C904 290 964 290 964 330'
-palco = '''<div class="fa-palco" aria-hidden="true"><i class="fa-luz"></i><div class="fa-in">
+</div></div>''' % (SVG('<path d="M2 20h2M7 20v-4M12 20v-8M17 20V8M22 20V4"/>'), SVG('<path d="M5 8h14l1 13H4zM9 8V7a3 3 0 0 1 6 0v1"/>'), CAIXA, ic('check'))
+palco = '''<div class="fa-palco" aria-hidden="true" data-sem-pausa><div class="fa-in">
+  %s
+  <div class="fa-mao"><img src="assets/celular-mao.webp" alt="" width="930" height="1260">%s</div>
   <ol class="fa-ps">%s</ol>
-  <svg class="fa-fios" viewBox="0 0 1140 520"><path d="%s"/><path d="%s"/><circle r="5" class="a" style="offset-path:path('%s')"/><circle r="5" class="b" style="offset-path:path('%s')"/></svg>
-  %s%s%s
-</div></div>''' % (''.join('<li><b>%d</b><p>%s<small>%s</small></p></li>' % (k + 1, a, b) for k, (a, b) in enumerate(PASSOS)), FIO_A, FIO_B, FIO_A, FIO_B, fone,
-    no('fa-prog', PILULA, 'Programa de benefício', 'Aguardando consulta', 'Benefício ativo · −40%', '<p class="fa-mini">' + ''.join('<img src="assets/pbm/%s.png" alt="">' % n for n in ('interplayers', 'epharma', 'funcional', 'dermaclub')) + '</p>'), no('fa-farm', LOJA, 'Sua farmácia', 'Venda registrada', 'R$ 15,56 a receber'))
+</div></div>''' % (avisos, tela, ''.join('<li>%s</li>' % x for x in PASSOS))
 LOGOS = [('interplayers', 'Interplayers'), ('epharma', 'ePharma'), ('funcional', 'Funcional Card'), ('dermaclub', 'Dermaclub')]
 logos = ''.join('<li><img src="assets/pbm/%s.png" alt="%s" loading="lazy"></li>' % x for x in LOGOS)
 
