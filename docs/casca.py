@@ -25,10 +25,10 @@ def il(nome):
 
 
 fases = lambda F: '<ol class="md-f">%s</ol>' % ''.join('<li><span>Fase %d</span><h3>%s</h3><p><b>%s.</b> %s</p><div>%s</div></li>' % (k + 1, a, b, c, il(i)) for k, (a, b, c, i) in enumerate(F))
-capacidades = lambda C: '<dl class="md-cap">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % x for x in C)
+capacidades = lambda C: '<dl class="md-cap">%s</dl>' % ''.join('<div><dt><i><span class="cv-ic" style="--i:var(--ic-%s)" aria-hidden="true"></span></i>%s</dt><dd>%s</dd></div>' % x for x in C)
 perguntas = lambda Q: '<div class="cv-acc">%s</div>' % ''.join('<details><summary>%s %s</summary><p>%s</p></details>' % (q, mais, a) for q, a in Q)
 
-def monta(nome, titulo, desc, corpo, faq, contato_h, contato_p):
+def monta(nome, titulo, desc, corpo, faq, contato_h, contato_p, zap=False):
     ct = H[H.index('<section class="cv-section hz-ct"'):]; ct = ct[:ct.index('</section>') + 10]
     ct = re.sub(r'(<h2 class="hz-ct-h"[^>]*>).*?(</h2>)', lambda m: m[1] + contato_h + m[2], ct, flags=re.S)
     ct = re.sub(r'(</h2>\s*<p>).*?(</p>)', lambda m: m[1] + contato_p + m[2], ct, count=1, flags=re.S)
@@ -38,8 +38,15 @@ def monta(nome, titulo, desc, corpo, faq, contato_h, contato_p):
     barra = H[H.index('<div class="hz-bar">'):H.index('</body>')]
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}, ensure_ascii=False)
     folha = lambda n: re.search(r'%s\?v=\d+' % re.escape(n), H).group(0)
-    css = [folha(n) for n in ('cv3.css', 'home-v3.css', 'ilustra.css', 'reference-opening.css')] + ['segmento.css?v=' + V, nome + '.css?v=' + V]
-    js = [folha(n) for n in ('cv3.js', 'home-v3.js', 'menu-v3.js')] + ['segmento.js?v=' + V, nome + '.js?v=' + V]
+    extra_css, extra_js = (('demo/filme.css', 'demo/zap.css'), ('demo/icones.js', 'demo/cenas.js', 'demo/zap.js')) if zap else ((), ())
+    css = [folha(n) for n in ('cv3.css', 'home-v3.css', 'ilustra.css', 'reference-opening.css') + extra_css] + ['segmento.css?v=' + V, nome + '.css?v=' + V]
+    js = [folha(n) for n in ('cv3.js', 'home-v3.js', 'menu-v3.js') + extra_js] + ['segmento.js?v=' + V, nome + '.js?v=' + V]
     cab = '<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>%s</title>\n<meta name="description" content="%s">\n<link rel="icon" href="assets/convertize-logo.svg">\n%s\n%s\n<script type="application/ld+json">%s</script>\n</head>\n<body>\n' % (titulo, desc, '\n'.join('<link rel="stylesheet" href="%s">' % x for x in css), '\n'.join('<script defer src="%s"></script>' % x for x in js), ld)
+    corpo = corpo.replace('@@ZAP@@', zap_html())
     open(os.path.join(D, nome + '.html'), 'w', encoding='utf8').write(cab + topo + corpo.replace('@@CONTATO@@', ct) + fim + '\n' + barra + '</body>\n</html>\n')
     print('ok', nome + '.html')
+
+def zap_html():
+    """Os dois celulares da Loja WhatsApp, iguais aos da home (animados por demo/zap.js)."""
+    z = H[H.index('<div class="zsec">'):]
+    return z[:z.index('<div class="hz-news-c">')].rstrip()

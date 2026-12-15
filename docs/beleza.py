@@ -37,12 +37,12 @@ rotina = '<figure class="md-foto"><img src="assets/beleza.jpg" alt="" loading="l
 FASES = [('Vitrine', 'A marca inteira na tela', 'Layout sob medida, fotos, texturas e modo de uso na página do produto. O catálogo organizado por pele, cabelo e necessidade é a base de tudo.', 'etapa-2-criar'),
          ('Recompra', 'O cliente volta sozinho', 'Reposição programada e benefícios para quem compra sempre. A receita do mês deixa de depender só de campanha.', 'b2c'),
          ('Comunidade', 'Quem indica também vende', 'Influenciadores, afiliados, Loja WhatsApp e marketplaces levam a marca aonde a conversa já acontece.', 'marketplace')]
-CAP = [('Busca por necessidade', 'Pele oleosa, cabelo cacheado, vitamina C. O cliente procura do jeito que fala e encontra o produto.'),
-       ('Tons e volumes em uma ficha', 'Cores, fragrâncias e tamanhos como variações do mesmo produto, com foto, preço e estoque próprios.'),
-       ('Página que ensina', 'Ingredientes, modo de uso, textura e avaliações no mesmo lugar, para decidir sem sair da loja.'),
-       ('Kits e rotinas', 'Produtos que se completam vendidos juntos, com preço de kit e estoque sempre certo.'),
-       ('Fidelidade', 'Pontos e benefícios que dão motivo para comprar de novo na sua loja.'),
-       ('Lançamentos', 'Vitrine, banner e landing page prontos antes do dia, montados pela sua própria equipe.')]
+CAP = [('search', 'Busca por necessidade', 'Pele oleosa, cabelo cacheado, vitamina C. O cliente procura do jeito que fala e encontra o produto.'),
+       ('color-palette', 'Tons e volumes em uma ficha', 'Cores, fragrâncias e tamanhos como variações do mesmo produto, com foto, preço e estoque próprios.'),
+       ('document', 'Página que ensina', 'Ingredientes, modo de uso, textura e avaliações no mesmo lugar, para decidir sem sair da loja.'),
+       ('shopping--bag', 'Kits e rotinas', 'Produtos que se completam vendidos juntos, com preço de kit e estoque sempre certo.'),
+       ('favorite', 'Fidelidade', 'Pontos e benefícios que dão motivo para comprar de novo na sua loja.'),
+       ('rocket', 'Lançamentos', 'Vitrine, banner e landing page prontos antes do dia, montados pela sua própria equipe.')]
 FAQ = [('Preciso cadastrar cada tom como um produto?', 'Não. Cada produto tem uma ficha só, e os tons, fragrâncias e volumes ficam dentro dela como variações. Cada uma tem foto, preço e estoque próprios.'),
        ('Como funciona a reposição programada?', 'O cliente escolhe o produto e a frequência, e o pedido se repete no prazo combinado. Ele pode pausar, pular uma entrega, trocar o produto ou mudar a frequência.'),
        ('Dá para mostrar ingredientes e modo de uso?', 'Sim. A página do produto é desenhada com a sua marca e pode reunir ingredientes, modo de uso, vídeo e avaliações.'),

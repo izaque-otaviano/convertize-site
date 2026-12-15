@@ -41,16 +41,18 @@ look = '<figure class="md-foto"><img src="assets/moda.jpg" alt="" width="1000" h
 FASES = [('Fundação', 'Loja no ar com a sua cara', 'Layout sob medida, catálogo organizado por grade e integrações com ERP, pagamento e frete. É a base que deixa as próximas coleções mais rápidas.', 'etapa-2-criar'),
          ('Conexão', 'Lojas físicas na mesma operação', 'O estoque das lojas aparece no site, o cliente retira no balcão e a equipe vende também o que não está na arara.', 'omni'),
          ('Expansão', 'Mais canais, mesma identidade', 'Aplicativo próprio, Loja WhatsApp, Mercado Livre, TikTok Shop e marcas parceiras para ampliar o sortimento sem perder o controle.', 'marketplace')]
-CAP = [('Matriz de variações', 'Tamanho, cor e modelagem como variações da mesma peça, com preço, foto e estoque próprios em cada combinação.'),
-       ('Vitrine com conteúdo', 'Lookbook, vídeo e banner montados por seções, sem mexer no código e sem esperar pela equipe técnica.'),
-       ('Troca de coleção', 'Preços, fotos e disponibilidade atualizados em lote. A estação muda e a loja muda junto.'),
-       ('Lançamentos', 'Data, vitrine e campanha preparadas antes, para a peça nova aparecer na hora combinada.'),
-       ('Pré-venda', 'Venda antes de o estoque chegar e descubra cedo quais peças pedem reposição.'),
-       ('Compra pelo celular', 'Da foto ao Pix em poucos toques, no site, no aplicativo ou na Loja WhatsApp.')]
-FAQ = [('Preciso cadastrar cada cor e tamanho como um produto?', 'Não. Cada peça tem uma ficha só, e as combinações de cor, tamanho e modelagem ficam dentro dela. Você controla preço, foto e estoque de cada variação, e o cliente vê apenas o que está disponível.'),
+CAP = [('table', 'Matriz de variações', 'Tamanho, cor e modelagem como variações da mesma peça, com preço, foto e estoque próprios em cada combinação.'),
+       ('ruler', 'Tabela de medidas', 'Cada peça mostra a sua tabela de medidas na página do produto. O cliente escolhe o tamanho certo e troca menos.'),
+       ('image', 'Vitrine com conteúdo', 'Lookbook, vídeo e banner montados por seções, sem mexer no código e sem esperar pela equipe técnica.'),
+       ('renew', 'Troca de coleção', 'Preços, fotos e vitrines atualizados em lote, com lançamentos preparados para a hora combinada.'),
+       ('calendar', 'Pré-venda', 'Venda antes de o estoque chegar e descubra cedo quais peças pedem reposição.'),
+       ('chat', 'Loja WhatsApp', 'O cliente compra sem sair da conversa e recebe por lá cada etapa do pedido, do pagamento à entrega.')]
+FAQ = [('Dá para mostrar a tabela de medidas de cada peça?', 'Sim. A tabela de medidas aparece na página do produto, junto da escolha do tamanho, e pode ser diferente para cada peça ou modelagem.'),
+       ('Preciso cadastrar cada cor e tamanho como um produto?', 'Não. Cada peça tem uma ficha só, e as combinações de cor, tamanho e modelagem ficam dentro dela. Você controla preço, foto e estoque de cada variação, e o cliente vê apenas o que está disponível.'),
        ('O cliente pode comprar no site e retirar na loja?', 'Pode. O pedido feito online pode sair da loja mais próxima ou esperar o cliente no balcão, com o estoque das lojas conectado ao e-commerce.'),
        ('Dá para lançar uma coleção sem depender de desenvolvedor?', 'Sim. Depois do go-live, a sua equipe troca banners, monta vitrines e cria landing pages pelo painel. O layout sob medida continua valendo em cada página nova.'),
        ('A Convertize integra com o meu ERP?', 'As integrações fazem parte do projeto. No diagnóstico mapeamos os sistemas que você usa e definimos como conectá-los à loja.'),
+       ('Consigo vender pelo WhatsApp?', 'Sim. Com a Loja WhatsApp, o cliente abre a loja pelo link da conversa, monta a sacola e paga sem sair do aplicativo. Os avisos do pedido chegam na mesma conversa.'),
        ('Consigo vender também em marketplaces?', 'Sim. É possível conectar canais como Mercado Livre e TikTok Shop e trabalhar com o envio direto de marcas parceiras.'),
        ('Quanto tempo leva para a loja entrar no ar?', 'Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento.')]
 
@@ -77,6 +79,14 @@ corpo = '''<main id="conteudo" class="md">
     %(l3)s
   </section>
 
+  <section class="cv-sheet cv-section" id="whatsapp" aria-labelledby="t-whatsapp">
+    <div class="cv-head">
+      <p class="cv-eyebrow">Loja WhatsApp</p>
+      <h2 class="cv-h2" id="t-whatsapp">A vitrine também cabe na conversa.</h2>
+    </div>
+    @@ZAP@@
+  </section>
+
   <section class="cv-sheet cv-section" id="fases" aria-labelledby="t-fases">
     <div class="cv-head"><h2 class="cv-h2" id="t-fases">Um caminho em três fases</h2><p class="cv-lg cv-muted">Nenhuma marca muda tudo de uma vez. O projeto começa pela base e cresce conforme a operação pede.</p></div>
     %(fases)s
@@ -100,4 +110,4 @@ corpo = '''<main id="conteudo" class="md">
     l3=linha('look', 'Venda o look, não só a peça', 'Lookbook, vídeo e vitrine no mesmo lugar em que se compra. O cliente vê a produção completa e leva tudo junto, sem procurar item por item.', ['Vídeo e foto direto na vitrine', 'Combinações montadas por coleção'], look),
     fases=fases(FASES), cap=capacidades(CAP), faq=perguntas(FAQ), contato='@@CONTATO@@')
 
-monta('moda', TIT, DESC, corpo, FAQ, 'Vamos planejar a sua próxima coleção.', 'Um especialista da Convertize conversa com você sobre grade, lojas e canais.')
+monta('moda', TIT, DESC, corpo, FAQ, 'Vamos planejar a sua próxima coleção.', 'Um especialista da Convertize conversa com você sobre grade, lojas e canais.', zap=True)
