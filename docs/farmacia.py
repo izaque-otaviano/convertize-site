@@ -78,17 +78,40 @@ FASES = [('Fundação', 'A farmácia no ar do jeito certo', 'Catálogo com recei
          ('Expansão', 'Lojas e online na mesma operação', 'Clique e Retire, envio pela loja mais próxima, estoque por loja atualizado pelo ERP e entrega própria por raio.', 'omni'),
          ('Crescimento', 'Dados para vender melhor', 'Recomendação por co-compra, cashback em vale, televendas e preço especial por grupo de clientes.', 'b2c')]
 # ---------- quadros do dia a dia (cartões com demonstração) ----------
-_rx = [('Amoxicilina 500 mg', 'Tarja vermelha', 1), ('Dipirona monoidratada 500 mg', 'Isento de prescrição', 0), ('Losartana potássica 50 mg', 'Tarja vermelha', 1), ('Clonazepam 2 mg', 'Tarja preta', 1)]
-q_rx = '<div class="bt-ui fq-rx"><p><b>Produtos</b><small>Receita obrigatória</small></p><ul>%s</ul><p class="fq-ok"><i>%s</i>Receita exigida no carrinho destes produtos</p></div>' % (
-    ''.join('<li data-r="%d"><i>%s</i><span><b>%s</b><small>%s</small></span><u></u></li>' % (r, CAIXA, n, s) for n, s, r in _rx), ic('check'))
-_lj = [('Loja Centro', '1,2 km'), ('Loja Jardins', '3,4 km'), ('Loja Vila Nova', '5,8 km')]
-q_ret = '<div class="bt-ui fq-ret"><p><b>Retirar na loja</b><small>Lojas com Losartana 50 mg perto do CEP 01310-100</small></p><ul>%s</ul><p class="fq-pr"><i>%s</i><span></span></p></div>' % (
-    ''.join('<li><i>%s</i><span><b>%s</b><small>%s · tem o produto</small></span><u></u></li>' % (I_LOJA, n, d) for n, d in _lj), ic('check'))
-_es = [('Loja Centro', 14), ('Loja Jardins', 6), ('Loja Vila Nova', 21), ('Centro de distribuição', 180)]
-q_est = '<div class="fq-est"><span class="bt-pill">Atualizado pelo ERP via API</span><div class="bt-ui"><p><b>Losartana potássica 50 mg</b><small>Saldo por unidade</small></p><ul>%s</ul></div></div>' % ''.join('<li><span>%s</span><b data-q="%d">%d</b></li>' % (n, q, q) for n, q in _es)
-_jn = [('Hoje', '14h às 18h', 'R$ 9,90', 3), ('Hoje', '18h às 21h', 'R$ 12,90', 5), ('Amanhã', '8h às 12h', 'R$ 7,90', 8)]
-q_ent = '<div class="bt-ui fq-ent"><p><b>Entrega da Loja Centro</b><small>Raio de 6 km · CEP 01310-100</small></p><ul>%s</ul></div>' % ''.join('<li><span><b>%s</b><small>%s</small></span><strong>%s</strong><em data-v="%d">%d vagas</em></li>' % (d, h, v, n, n) for d, h, v, n in _jn)
-q_cb = '<div class="fq-cb"><div class="bt-ui"><p><span>Subtotal</span><b>R$ 68,80</b></p><p class="fq-gan"><span>Cashback desta compra</span><b>R$ 3,44</b></p></div><div class="bt-ui fq-vale"><small>Vale para a próxima compra</small><b>R$ 3,44</b><span>Liberado depois da entrega</span></div></div>'
+# receita: a página do produto pede a receita, o arquivo sobe e chega ao pedido no painel
+q_rx = """<div class="fx-rx"><div class="bt-ui fx-pdp">
+  <div class="fx-ph">%s<span>Venda sob prescrição</span></div>
+  <b>Amoxicilina 500 mg</b><small>21 cápsulas · Genérico</small><strong>R$ 24,90</strong>
+  <div class="fx-up"><i>%s</i><p class="a"><b>Anexar receita</b><small>Foto ou PDF, até 4 MB</small></p><p class="b"><b>receita_medica.pdf</b><u><u></u></u></p><em>%s</em></div>
+  <em class="fx-buy">Adicionar à sacola</em></div>
+ <div class="bt-ui fx-ord"><small>Painel · Pedido #66212</small><b>Aguardando conferência</b><b>Receita conferida</b>
+  <p><i>%s</i><span>receita_medica.pdf<small>Anexada pelo cliente</small></span><i>%s</i></p>
+  <ol><li>Amoxicilina 500 mg<span>1 un.</span></li></ol><em><span>Conferir receita</span><span>%s Liberado para separar</span></em></div></div>""" % (CAIXA, ic('upload', padrao=False), ic('check'), ic('file-text'), ic('download', padrao=False), ic('check'))
+# retirada: mapa com as lojas que têm o produto, lista e aviso de pedido pronto
+_lj = [('Loja Centro', 'Rua das Flores, 120', '1,2 km', 66, 50), ('Loja Jardins', 'Al. dos Ipês, 48', '3,4 km', 90, 64), ('Loja Vila Nova', 'Av. do Lago, 900', '5,8 km', 76, 88)]
+_ruas = 'M0 70h520M0 170h520M0 250h520M90 0v320M210 0v320M330 0v320M440 0v320M0 20l520 250M130 320 420 0'
+q_ret = """<div class="fx-ret"><div class="fx-map"><svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice"><path d="%s"/></svg><i class="fx-eu"></i>%s</div>
+ <div class="bt-ui fx-lst"><p><i>%s</i><b>CEP 01310-100</b><small>3 lojas com Losartana 50 mg</small></p><ul>%s</ul></div>
+ <div class="bt-ui fx-toast"><i>%s</i><span><b>Pedido pronto para retirada</b><small><u>Loja Centro</u> · pedido #66214</small></span></div></div>""" % (
+    _ruas, ''.join('<i class="fx-pin" style="left:%d%%;top:%d%%">%s</i>' % (x, y, ic('map-pin', padrao=False)) for *_, x, y in _lj), ic('map-pin'),
+    ''.join('<li><span><b>%s</b><small>%s</small></span><em>Tem o produto</em><u></u></li>' % (n, d) for n, e, d, *_ in _lj), ic('check'))
+# estoque: saldo de cada loja com barra, e o registro do que o ERP acabou de mandar
+_es = [('Loja Centro', 14, 30), ('Loja Jardins', 6, 30), ('Loja Vila Nova', 21, 30), ('Centro de distribuição', 180, 240)]
+q_est = """<div class="fx-est"><div class="fx-log"><i>%s</i><span><small>ERP via API · <u>agora</u></small><b>Loja Centro 14 → 13</b></span></div>
+ <div class="bt-ui"><p><b>Losartana potássica 50 mg</b><small>Saldo por unidade</small></p><ul>%s</ul></div></div>""" % (
+    ic('refresh-cw', padrao=False), ''.join('<li data-m="%d"><span>%s</span><u><u style="width:%d%%"></u></u><b>%d</b></li>' % (m, n, q * 100 // m, q) for n, q, m in _es))
+# entrega: o raio da loja no mapa, o entregador a caminho e as janelas do dia
+_jn = [('Hoje', '14h–18h', 'R$ 9,90', 3), ('Hoje', '18h–21h', 'R$ 12,90', 5), ('Amanhã', '8h–12h', 'R$ 7,90', 8)]
+_rota = 'M150 150C190 150 180 96 222 92S258 62 276 58'
+q_ent = """<div class="fx-ent"><div class="fx-raio"><div class="fx-geo"><svg viewBox="0 0 300 220"><circle cx="150" cy="150" r="150"/><circle cx="150" cy="150" r="96"/><circle cx="150" cy="150" r="44"/><path d="%s"/></svg>
+  <i class="fx-lj">%s</i><i class="fx-casa">%s</i><i class="fx-moto" style="offset-path:path('%s')">%s</i></div><span>Raio de 6 km</span></div>
+ <div class="bt-ui"><p><b>Receba em casa</b><small>Sai da Loja Centro · 2,1 km</small></p><ul>%s</ul></div></div>""" % (
+    _rota, ic('loja'), ic('house', padrao=False), _rota, ic('bike', padrao=False),
+    ''.join('<li><b>%s</b><small>%s</small><strong>%s</strong><em data-v="%d">%d vagas</em></li>' % (d, h, v, n, n) for d, h, v, n in _jn))
+# cashback: o vale cresce a cada pedido entregue
+_cb = [('Pedido #66213', 'R$ 68,80 · entregue', '3,44'), ('Pedido #66198', 'R$ 104,40 · entregue', '5,22'), ('Pedido #66170', 'R$ 42,00 · entregue', '2,10')]
+q_cb = """<div class="fx-cb"><div class="fx-vale"><small>Saldo em vale</small><b>R$ <span>0,00</span></b><p>%s<span>Ana · Sua Farmácia</span></p></div>
+ <ul class="bt-ui">%s</ul></div>""" % (ic('wallet'), ''.join('<li data-v="%s"><span><b>%s</b><small>%s</small></span><em>+R$ %s</em></li>' % (v, a, b, v) for a, b, v in _cb))
 QUADROS = [('rx', 'Receita por SKU.', 'Você escolhe quais produtos exigem receita, e o arquivo chega anexado ao pedido.', q_rx, 'lg'),
            ('ret', 'Retire na loja', 'que o cliente escolher, entre as que têm o produto.', q_ret, 'lg'),
            ('est', 'Estoque por loja,', 'atualizado pelo seu ERP. Só aparecem as lojas que têm o produto.', q_est, 'cor'),
@@ -146,8 +169,8 @@ corpo = '''<main id="conteudo" class="md">
     %(fases)s
   </section>
 
-  <section class="cv-sheet cv-section" aria-labelledby="t-cap">
-    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia de uma farmácia</h2></div>
+  <section class="cv-sheet cv-section dk" aria-labelledby="t-cap">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-cap">Feita para o dia a dia <span>de uma rede de farmácias.</span></h2></div>
     %(cap)s
   </section>
 

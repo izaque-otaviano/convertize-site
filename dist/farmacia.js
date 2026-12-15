@@ -75,18 +75,25 @@
   /* dia a dia: um cartão se mexe por vez, em sequência */
   const dd = document.querySelector('.dd');
   if (dd) {
-    const rx = [...dd.querySelectorAll('.fq-rx li')], ok = dd.querySelector('.fq-ok'); let ri = 0;
-    const rxp = () => { const alvo = rx.filter((e) => e.dataset.r === '1'); alvo.forEach((e, k) => e.classList.toggle('on', k < ri)); ok.classList.toggle('on', ri >= alvo.length); };
-    const lj = [...dd.querySelectorAll('.fq-ret li')], pr = dd.querySelector('.fq-pr'); let li = 0;
-    const ret = () => { so(lj, li); pr.querySelector('span').textContent = 'Retirada na ' + lj[li].querySelector('b').textContent + ' · aviso quando estiver pronto'; pr.classList.add('on'); };
-    const qs = [...dd.querySelectorAll('.fq-est li b')]; let qi = 0;
-    const est = () => { qs.forEach((e) => e.classList.remove('mud')); const e = qs[qi], v = +e.textContent; e.textContent = qi === 1 ? (v > 1 ? v - 1 : 6) : v + (qi === 3 ? 24 : -1); e.classList.add('mud'); qi = (qi + 1) % qs.length; };
-    const jn = [...dd.querySelectorAll('.fq-ent li')]; let ji = 0;
-    const ent = () => { so(jn, ji); const em = jn[ji].querySelector('em'); let v = +em.dataset.v; v = v > 1 ? v - 1 : +em.textContent || 3; em.dataset.v = v; em.textContent = v + (v === 1 ? ' vaga' : ' vagas'); };
-    const vale = dd.querySelector('.fq-vale'); let vl = 0;
-    ret(); rxp(); so(jn, 0); vale.classList.add('on'); vl = 1; ri = 3; rxp(); ri = 3;
-    const PASSOS = [() => { ri = (ri + 1) % 4; rxp(); }, () => { li = (li + 1) % lj.length; ret(); }, est, () => { ji = (ji + 1) % jn.length; ent(); }, () => { vl = 1 - vl; vale.classList.toggle('on', !!vl); }];
+    const rx = dd.querySelector('.fx-rx'); let rs = 4;
+    const rxp = () => { for (let k = 1; k < 5; k++) rx.classList.toggle('s' + k, k === rs); };
+    const lj = [...dd.querySelectorAll('.fx-lst li')], pin = [...dd.querySelectorAll('.fx-pin')], toast = dd.querySelector('.fx-toast'); let li = 0, lf = 0;
+    const ret = () => { so(lj, li); so(pin, li); toast.querySelector('u').textContent = lj[li].querySelector('b').textContent; };
+    const es = [...dd.querySelectorAll('.fx-est li')], log = dd.querySelector('.fx-log'); let ei = 0;
+    const est = () => { const e = es[ei], b = e.querySelector('b'), m = +e.dataset.m, v = +b.textContent; let n = ei === 3 ? v + 24 : v - (ei === 2 ? 2 : 1); if (n < 2 || n > m) n = Math.round(m * .6);
+      es.forEach((x) => x.classList.toggle('mud', x === e)); b.textContent = n; e.querySelector('u u').style.width = Math.round(n * 100 / m) + '%';
+      log.querySelector('b').textContent = e.firstChild.textContent + ' ' + v + ' → ' + n; log.classList.add('pisca'); setTimeout(() => log.classList.remove('pisca'), 700); ei = (ei + 1) % es.length; };
+    const jn = [...dd.querySelectorAll('.fx-ent li')], moto = dd.querySelector('.fx-moto'); let ji = 0;
+    const anda = (ida) => { moto.style.transition = ida ? 'offset-distance 1.3s cubic-bezier(.6,.02,.16,1)' : 'none'; moto.style.offsetDistance = ida ? '100%' : '0%'; };
+    const ent = () => { so(jn, ji); const em = jn[ji].querySelector('em'); let v = +em.dataset.v; v = v > 1 ? v - 1 : 6; em.dataset.v = v; em.textContent = v + (v === 1 ? ' vaga' : ' vagas'); anda(false); requestAnimationFrame(() => requestAnimationFrame(() => anda(true))); };
+    const cb = [...dd.querySelectorAll('.fx-cb li')], sal = dd.querySelector('.fx-vale b span'); let ci = cb.length;
+    const cash = () => { cb.forEach((e, k) => e.classList.toggle('on', k < ci)); sal.textContent = cb.slice(0, ci).reduce((a, e) => a + +e.dataset.v.replace(',', '.'), 0).toFixed(2).replace('.', ','); };
+    rxp(); ret(); toast.classList.add('on'); so(jn, 0); moto.style.offsetDistance = '100%'; cash();
+    let rf = 0; const depois = (ms, n) => setTimeout(() => { rs = n; rxp(); }, ms);
+    const PASSOS = [() => { if (rf) { rs = 3; rxp(); depois(1500, 4); } else { rs = 0; rxp(); depois(450, 1); depois(1700, 2); } rf = 1 - rf; },
+      () => { if (lf) { toast.classList.add('on'); lf = 0; } else { toast.classList.remove('on'); li = (li + 1) % lj.length; ret(); lf = 1; } },
+      est, () => { ji = (ji + 1) % jn.length; ent(); }, () => { ci = ci >= cb.length ? 0 : ci + 1; cash(); }];
     let pq = 0;
-    if (!reduz) ciclo(dd, 1400, () => { PASSOS[pq](); pq = (pq + 1) % PASSOS.length; return 1500; });
+    if (!reduz) ciclo(dd, 1400, () => { PASSOS[pq](); pq = (pq + 1) % PASSOS.length; return 1300; });
   }
 })();
