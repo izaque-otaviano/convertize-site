@@ -18,20 +18,20 @@ fone = '''<div class="fa-tel"><div class="fa-tl">
   <i class="fa-dedo"></i>
 </div></div>''' % (CAIXA, ic('check'))
 LOJA = ic('loja')
-no = lambda c, i, t, a, b: '<div class="fa-no %s"><i>%s</i><span><b>%s</b><small><em>%s</em><em>%s</em></small></span></div>' % (c, i, t, a, b)
+no = lambda c, i, t, a, b, x='': '<div class="fa-no %s"><i>%s</i><span><b>%s</b><small><em>%s</em><em>%s</em></small></span>%s</div>' % (c, i, t, a, b, x)
 PILULA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7Z"/><path d="m7 10 7 7"/></svg>'
 FIO_A, FIO_B = 'M556 212C610 212 612 150 668 150', 'M790 196C790 300 800 362 862 362'
-palco = '''<div class="fa-palco" aria-hidden="true"><div class="fa-in">
+palco = '''<div class="fa-palco" aria-hidden="true"><i class="fa-luz"></i><div class="fa-in">
   <ol class="fa-ps">%s</ol>
   <svg class="fa-fios" viewBox="0 0 1140 520"><path d="%s"/><path d="%s"/><circle r="5" class="a" style="offset-path:path('%s')"/><circle r="5" class="b" style="offset-path:path('%s')"/></svg>
   %s%s%s
 </div></div>''' % (''.join('<li><b>%d</b><p>%s<small>%s</small></p></li>' % (k + 1, a, b) for k, (a, b) in enumerate(PASSOS)), FIO_A, FIO_B, FIO_A, FIO_B, fone,
-    no('fa-prog', PILULA, 'Programa de benefício', 'Aguardando consulta', 'Benefício ativo · −40%'), no('fa-farm', LOJA, 'Sua farmácia', 'Venda registrada', 'R$ 15,56 a receber'))
+    no('fa-prog', PILULA, 'Programa de benefício', 'Aguardando consulta', 'Benefício ativo · −40%', '<p class="fa-mini">' + ''.join('<img src="assets/pbm/%s.png" alt="">' % n for n in ('interplayers', 'epharma', 'funcional', 'dermaclub')) + '</p>'), no('fa-farm', LOJA, 'Sua farmácia', 'Venda registrada', 'R$ 15,56 a receber'))
 LOGOS = [('interplayers', 'Interplayers'), ('epharma', 'ePharma'), ('funcional', 'Funcional Card'), ('dermaclub', 'Dermaclub')]
 logos = ''.join('<li><img src="assets/pbm/%s.png" alt="%s" loading="lazy"></li>' % x for x in LOGOS)
 
 # ---------- recursos ----------
-busca = '<div class="fa-bx"><div class="fa-q">%s<span></span><u></u></div><ul>%s</ul><p></p></div>' % (ic('lupa') if 'lupa' in IC else '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>', '<li><i></i><span></span><small></small></li>' * 3)
+busca = '<div class="fa-bx"><div class="fa-q">%s<span></span><u></u></div><ul>%s</ul><p></p></div>' % (ic('lupa') if 'lupa' in IC else '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>', ('<li><i>%s</i><span></span><small></small></li>' % CAIXA) * 3)
 RECEITA = '''<svg class="rp fa-rx" viewBox="0 0 160 200" aria-hidden="true"><path class="t" d="M22 10h116v180H22Z"/><path class="l" d="M36 30h40M36 40h28M106 26h18v18h-18ZM40 70l8 16m-8 0 8-16M40 70h7a5 5 0 0 1 0 10h-7"/>
 <path class="l" d="M62 76h62M62 88h50M36 104h88M36 116h70M36 128h80"/><path class="l" d="M36 166c8-10 14 6 22-4s12 8 20-2"/><path class="l" d="M92 172h34"/>
 <g class="selo"><circle class="o" cx="112" cy="154" r="17"/><path class="l" d="m104 154 6 6 11-12"/></g></svg>'''
