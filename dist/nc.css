@@ -3,8 +3,10 @@
 .nc .cv-head.left{padding-inline:0}
 /* abertura: imagem grande da marca, título em branco no canto, como na Telli.
    É a faixa do topo, a única que pode passar de 1200px (até 1480px). */
-.nc-hero{position:relative;width:min(1480px,calc(100% - 24px));height:500px;margin:156px auto 0;border-radius:16px;background:#1a1a1a var(--img) 50% 50%/cover;overflow:hidden;color:#fefdfb;display:flex;align-items:flex-end}
+.nc-hero{position:relative;width:min(1480px,calc(100% - 24px));min-height:500px;height:auto;padding-top:48px;margin:156px auto 0;border-radius:16px;background:#1a1a1a var(--img) 50% 50%/cover;overflow:hidden;color:#fefdfb;display:flex;align-items:flex-end}
 .nc-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,26,26,.62),rgba(26,26,26,.28) 55%,rgba(26,26,26,.08)),linear-gradient(0deg,rgba(26,26,26,.55),rgba(26,26,26,0) 60%)}
+/* imagem mais clara pede escurecido reforçado para o título continuar legível */
+.nc-hero.esc::before{background:linear-gradient(90deg,rgba(22,20,18,.82),rgba(22,20,18,.55) 55%,rgba(22,20,18,.3)),linear-gradient(0deg,rgba(22,20,18,.72),rgba(22,20,18,.18) 60%)}
 .nc-hi{position:relative;display:grid;gap:24px;width:min(1200px,100%);margin:0 auto;padding:0 20px 48px}
 .nc-ht .cv-eyebrow{color:rgba(254,253,251,.8)}
 .nc-ht h1{max-width:18ch;margin:14px 0 0;color:#fefdfb;font-size:clamp(34px,4.4vw,60px);line-height:1.06}

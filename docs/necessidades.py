@@ -35,28 +35,37 @@ def pagina(p):
     <div class="nc-rh"><div><h2 class="cv-h2" id="t-rec">%s</h2><p class="cv-lg cv-muted">%s</p></div><div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="index.html#plataforma">Ver a plataforma</a></div></div>
     <div class="nc-rec">%s</div>
   </section>''' % (p['rec_t'], p['rec_s'], rec)
+    SEC = {}
+    SEC['fluxo'] = '''
+  <section class="cv-sheet cv-section nc-flx" aria-labelledby="t-flx">
+    <div class="nc-ft"><h2 class="cv-h2" id="t-flx">%s</h2><p class="cv-lg cv-muted">%s</p></div>
+    <div class="nc-fx" aria-hidden="true"><i class="nc-fio"></i><i class="nc-pt"></i><ol>%s</ol></div>
+  </section>''' % (p['fluxo_t'], p['fluxo_s'], fluxo)
+    SEC['logos'] = logos
+    SEC['meio'] = meio
+    SEC['zap'] = zap
+    SEC['sit'] = '''
+  <section class="cv-sheet cv-section" aria-labelledby="t-sit">
+    <div class="cv-head left"><h2 class="cv-h2" id="t-sit">%s</h2></div>
+    <ul class="nc-sit">%s</ul>
+  </section>''' % (p['sit_t'], sit)
+    SEC['rec'] = fim_rec
+    ordem = p.get('ordem') or ['fluxo', 'logos', 'meio', 'zap', 'sit', 'rec']
+    MEIO_PAGINA = ''.join(SEC[k] for k in ordem)
     corpo = '''<main id="conteudo" class="md nc">
-  <section class="nc-hero" style="--img:url(assets/img/%(img)s.webp)" aria-labelledby="t-nc">
+  <section class="nc-hero%(esc)s" style="--img:url(assets/img/%(img)s.webp)" aria-labelledby="t-nc">
     <div class="nc-hi"><div class="nc-ht"><p class="cv-eyebrow">%(eyebrow)s</p><h1 class="cv-h1" id="t-nc">%(h1)s</h1><p class="cv-lg">%(sub)s</p></div>
       <div class="md-bt"><a class="cv-btn primary" href="#contato">Falar com um especialista</a><a class="cv-btn secondary" href="#como">Como funciona</a></div></div>
     %(tel)s
   </section>
-  <section class="cv-sheet cv-section nc-flx" aria-labelledby="t-flx">
-    <div class="nc-ft"><h2 class="cv-h2" id="t-flx">%(fluxo_t)s</h2><p class="cv-lg cv-muted">%(fluxo_s)s</p></div>
-    <div class="nc-fx" aria-hidden="true"><i class="nc-fio"></i><i class="nc-pt"></i><ol>%(fluxo)s</ol></div>
-  </section>
-  %(logos)s%(meio)s%(zap)s
-  <section class="cv-sheet cv-section" aria-labelledby="t-sit">
-    <div class="cv-head left"><h2 class="cv-h2" id="t-sit">%(sit_t)s</h2></div>
-    <ul class="nc-sit">%(sit)s</ul>
-  </section>%(fim_rec)s
+%(MEIO_PAGINA)s
   <section class="cv-sheet cv-section nc-faq" id="perguntas" aria-labelledby="t-perguntas">
     <div><p class="cv-eyebrow">Perguntas</p><h2 class="cv-h2" id="t-perguntas">Suas dúvidas, respondidas</h2></div>
     %(faq)s
   </section>
   @@CONTATO@@
 </main>
-''' % dict(p, tel='<div class="nc-tel" aria-hidden="true"><div class="fm-m zw"></div></div>' if p.get('tel') else '', fluxo=fluxo, logos=logos, meio=meio, fim_rec=fim_rec, sit=sit, zap=zap, faq=perguntas(p['faq']))
+''' % dict(p, esc=' esc' if p.get('esc') else '', tel='<div class="nc-tel" aria-hidden="true"><div class="fm-m zw"></div></div>' if p.get('tel') else '', MEIO_PAGINA=MEIO_PAGINA, faq=perguntas(p['faq']))
     monta(p['nome'], p['titulo'], p['desc'], corpo, p['faq'], p['ct_h'], p['ct_p'], zap=bool(p.get('zap') or p.get('tel')), arq='nc')
 
 # ================= telas das páginas de plataforma (kit de casca.py; só recursos confirmados no produto) =================
@@ -113,7 +122,7 @@ T_PED = [('fila', 'Todos os canais numa fila', 'Site, Loja WhatsApp e marketplac
 PRAZO = ('Quanto tempo leva para entrar no ar?', 'Em média, 90 dias do contrato ao go-live, passando por diagnóstico, personalização, implantação e lançamento.')
 ERP = ('A Convertize integra com o meu ERP?', 'As integrações fazem parte do projeto. No diagnóstico mapeamos os sistemas que você usa e definimos como conectá-los à loja.')
 NOVAS = [
- dict(nome='loja', img='22-encosta-de-basalto', telas=T_LOJA, tema='', cap_t='Tudo o que a sua loja precisa <span>para vender mais.</span>', titulo='Loja virtual sob medida: layout, checkout e promoções | Convertize',
+ dict(nome='loja', esc=True, img='23-canion-ambar', telas=T_LOJA, tema='', cap_t='Tudo o que a sua loja precisa <span>para vender mais.</span>', titulo='Loja virtual sob medida: layout, checkout e promoções | Convertize',
   desc='Loja virtual com layout sob medida, checkout com Pix, cartão e boleto, promoções e vitrines pelo painel. A Convertize cuida do layout, da plataforma e da implantação.',
   eyebrow='Loja virtual', h1='A loja com a cara da sua marca, pronta para crescer.',
   sub='Nós desenhamos o layout sob medida e entregamos a loja completa: vitrine, checkout e promoções no mesmo painel. Você vende mais hoje e evolui sem trocar de plataforma.',
@@ -124,7 +133,7 @@ NOVAS = [
        ('Quais formas de pagamento a loja aceita?', 'Pix, cartão de crédito e boleto na mesma tela de checkout. No diagnóstico definimos com você os meios de pagamento da operação.'),
        ('Consigo mudar a vitrine sem desenvolvedor?', 'Sim. A sua equipe troca banners, monta vitrines e cria landing pages pelo painel.'), ERP, PRAZO],
   ct_h='Vamos criar a loja da sua marca.', ct_p='Um especialista da Convertize conversa com você sobre layout, catálogo e canais.'),
- dict(nome='aplicativo', img='16-rocha-noturna', telas=T_APP, tema='t-dist', cap_t='O aplicativo da sua marca, <span>com a força da sua loja.</span>', titulo='Aplicativo próprio para a sua loja | Convertize',
+ dict(nome='aplicativo', ordem=['meio', 'fluxo', 'sit', 'logos'], esc=True, img='13-rede-mineral', telas=T_APP, tema='t-dist', cap_t='O aplicativo da sua marca, <span>com a força da sua loja.</span>', titulo='Aplicativo próprio para a sua loja | Convertize',
   desc='Aplicativo próprio da sua marca, com o mesmo catálogo, preço, estoque e checkout da loja virtual, e os pedidos no mesmo painel.',
   eyebrow='Aplicativo próprio', h1='A sua marca na tela inicial do cliente.',
   sub='O aplicativo leva o seu nome e usa o mesmo catálogo, o mesmo preço e o mesmo checkout da loja. Você conquista um canal seu, sem montar outra operação.',
@@ -135,7 +144,7 @@ NOVAS = [
        ('Preciso cadastrar os produtos de novo?', 'Não. O aplicativo usa a mesma API da loja, então catálogo, preço, estoque e promoções são os mesmos do site.'),
        ('Os pedidos do aplicativo chegam em outro lugar?', 'Não. Eles entram na mesma fila de pedidos do site, no mesmo painel.'), PRAZO],
   ct_h='Vamos colocar a sua marca no celular do cliente.', ct_p='Um especialista da Convertize conversa com você sobre o aplicativo e a loja.'),
- dict(nome='personalizacao', img='21-fenda-noturna', telas=T_PERS, tema='t-beleza', cap_t='A loja muda no ritmo <span>das suas campanhas.</span>', titulo='Personalização da loja: vitrines, landing pages e preço por grupo | Convertize',
+ dict(nome='personalizacao', ordem=['fluxo', 'meio', 'sit', 'logos'], esc=True, img='15-falesia-rosada', telas=T_PERS, tema='t-beleza', cap_t='A loja muda no ritmo <span>das suas campanhas.</span>', titulo='Personalização da loja: vitrines, landing pages e preço por grupo | Convertize',
   desc='Personalize a loja pelo painel: vitrines por seções, landing pages, preço por grupo de clientes, catálogo por região e 14 mecânicas de promoção.',
   eyebrow='Personalização da loja', h1='A sua equipe no comando da loja.',
   sub='Vitrines, landing pages, preços e promoções mudam pelo painel, sem abrir chamado. Você lança a campanha no dia certo, com o layout da sua marca.',
@@ -146,7 +155,7 @@ NOVAS = [
        ('Dá para ter preços diferentes por cliente?', 'Sim. Você define o preço por grupo de clientes, e cada grupo vê a sua condição ao entrar na loja.'),
        ('Consigo esconder produtos de uma região?', 'Sim. A restrição de produto por faixa de CEP mostra em cada região só o que você entrega ali.'), PRAZO],
   ct_h='Vamos dar à sua equipe o comando da loja.', ct_p='Um especialista da Convertize conversa com você sobre vitrines, campanhas e preços.'),
- dict(nome='busca', img='11-cratera-dourada', telas=T_BUSCA, tema='t-mercado', cap_t='O cliente procura do jeito dele <span>e encontra.</span>', titulo='Busca e navegação: o cliente acha o produto certo | Convertize',
+ dict(nome='busca', ordem=['logos', 'meio', 'fluxo', 'sit'], esc=True, img='24-falesia-terracota', telas=T_BUSCA, tema='t-mercado', cap_t='O cliente procura do jeito dele <span>e encontra.</span>', titulo='Busca e navegação: o cliente acha o produto certo | Convertize',
   desc='Busca que lê nome, marca, categoria e palavras-chave do produto, tolera erro de digitação e trabalha com filtros e recomendação por compra conjunta.',
   eyebrow='Busca e navegação', h1='Quem encontra rápido, compra mais.',
   sub='A busca lê o nome, a marca, a categoria e as palavras-chave de cada produto e entende mesmo com erro de digitação. O seu cliente chega ao produto certo em poucos toques.',
@@ -180,7 +189,7 @@ PAGINAS = [
        ('O cliente pode trocar na loja o que comprou no site?', 'Pode. O histórico do cliente é único, então a troca e a devolução podem ser feitas em qualquer canal.'),
        ('Consigo migrar de outra plataforma sem perder clientes?', 'Sim. Migramos catálogo, clientes e histórico de compra, com cuidado para não perder posições no Google durante a transição.'), ERP, PRAZO],
   ct_h='Vamos montar a loja da sua marca.', ct_p='Um especialista da Convertize conversa com você sobre a loja, os canais e as lojas físicas.'),
- dict(nome='b2b', img='22-encosta-de-basalto', fluxo_t='Do login à nota fiscal', fluxo_s='Cada etapa da compra corporativa acontece na loja, com as regras que você já combinou com o cliente.', titulo='E-commerce B2B: tabela por cliente, catálogo exclusivo e aprovação | Convertize',
+ dict(nome='b2b', ordem=['logos', 'meio', 'fluxo', 'sit', 'rec'], img='22-encosta-de-basalto', fluxo_t='Do login à nota fiscal', fluxo_s='Cada etapa da compra corporativa acontece na loja, com as regras que você já combinou com o cliente.', titulo='E-commerce B2B: tabela por cliente, catálogo exclusivo e aprovação | Convertize',
   desc='Loja B2B com tabela de preço por cliente ou CNPJ, catálogo exclusivo, pedido mínimo, aprovação de orçamento, condições negociadas e NF-e integrada ao ERP.',
   eyebrow='E-commerce B2B', h1='O seu cliente empresa merece mais que um login genérico.',
   sub='Tabela de preço por cliente, catálogo exclusivo, pedido mínimo, aprovação de orçamento e condições negociadas, numa loja que funciona como a sua operação B2B.',
@@ -200,7 +209,7 @@ PAGINAS = [
        ('O pedido pode passar por aprovação?', 'Pode. O comprador monta o pedido e envia para aprovação; só depois de aprovado ele vira ordem.'),
        ('Atendo varejo e atacado na mesma plataforma?', 'Sim. Cada público tem o seu catálogo, o seu preço e as suas condições, no mesmo painel.'), ERP, PRAZO],
   ct_h='Vamos levar o seu B2B para o digital.', ct_p='Um especialista da Convertize conversa com você sobre tabelas, catálogo e aprovação.'),
- dict(nome='whatsapp', telas=T_ZAP, tema='t-farmacia', cap_t='A venda inteira <span>dentro da conversa.</span>', img='18-fenda-azul', fluxo_t='Da mensagem ao rastreio', fluxo_s='A conversa vira loja, a loja vira pedido e o pedido volta para a conversa a cada etapa.', titulo='Loja WhatsApp: a loja inteira dentro da conversa | Convertize', zap=True,
+ dict(nome='whatsapp', ordem=['zap', 'meio', 'fluxo', 'logos', 'sit'], telas=T_ZAP, tema='t-farmacia', cap_t='A venda inteira <span>dentro da conversa.</span>', img='18-fenda-azul', fluxo_t='Da mensagem ao rastreio', fluxo_s='A conversa vira loja, a loja vira pedido e o pedido volta para a conversa a cada etapa.', titulo='Loja WhatsApp: a loja inteira dentro da conversa | Convertize', zap=True,
   desc='Vitrine, sacola e pagamento dentro do WhatsApp, com os avisos do pedido na conversa e os pedidos no mesmo painel da loja.',
   eyebrow='Loja WhatsApp', h1='A sua loja inteira dentro da conversa.',
   sub='O cliente abre a vitrine pelo link da conversa, monta a sacola e paga sem sair do WhatsApp. Os avisos do pedido chegam na mesma conversa.',
@@ -220,7 +229,7 @@ PAGINAS = [
        ('O cliente paga sem sair do WhatsApp?', 'Sim. A sacola e o pagamento ficam dentro da lojinha aberta pela conversa.'),
        ('Os pedidos entram no mesmo painel do site?', 'Sim. Estoque, pedidos e expedição são os mesmos da loja, então a operação não se divide.'), PRAZO],
   ct_h='Vamos colocar a sua loja no WhatsApp.', ct_p='Um especialista da Convertize mostra a Loja WhatsApp funcionando com o seu catálogo.'),
- dict(nome='pedidos', telas=T_PED, tema='t-casa', cap_t='Cada pedido <span>no lugar certo.</span>', img='16-rocha-noturna', fluxo_t='O caminho de cada pedido', fluxo_s='Do pagamento confirmado à entrega, sem planilha e sem telefone no meio.', titulo='Gestão de pedidos e expedição: todos os canais num painel | Convertize',
+ dict(nome='pedidos', ordem=['meio', 'fluxo', 'logos', 'sit'], telas=T_PED, tema='t-casa', cap_t='Cada pedido <span>no lugar certo.</span>', img='16-rocha-noturna', fluxo_t='O caminho de cada pedido', fluxo_s='Do pagamento confirmado à entrega, sem planilha e sem telefone no meio.', titulo='Gestão de pedidos e expedição: todos os canais num painel | Convertize',
   desc='Pedidos de site, aplicativo, Loja WhatsApp e marketplaces num painel só, roteados para a loja ou o CD mais perto, com separação, etiqueta e rastreio.',
   eyebrow='Pedidos e expedição', h1='Do pagamento à entrega, cada pedido no lugar certo.',
   sub='Pedidos de todos os canais num painel só, enviados para a loja ou o centro de distribuição mais perto, com separação, etiqueta e rastreio no mesmo fluxo.',
@@ -240,7 +249,7 @@ PAGINAS = [
        ('O pedido pode sair da loja física?', 'Pode. O pedido vai para a unidade mais próxima do cliente que tem o produto, ou espera o cliente no balcão.'),
        ('As etiquetas de envio saem da plataforma?', 'Sim. As etiquetas são geradas no painel, junto da separação do pedido.'), ERP, PRAZO],
   ct_h='Vamos organizar a sua expedição.', ct_p='Um especialista da Convertize conversa com você sobre canais, lojas e entrega.'),
- dict(nome='marketplace', img='21-fenda-noturna', fluxo_t='Do cadastro do seller ao repasse', fluxo_s='A sua equipe aprova, o seller vende na sua vitrine e o dinheiro se divide sozinho.', titulo='Marketplace próprio: sellers, comissão e repasse automático | Convertize',
+ dict(nome='marketplace', ordem=['meio', 'fluxo', 'sit', 'logos', 'rec'], img='21-fenda-noturna', fluxo_t='Do cadastro do seller ao repasse', fluxo_s='A sua equipe aprova, o seller vende na sua vitrine e o dinheiro se divide sozinho.', titulo='Marketplace próprio: sellers, comissão e repasse automático | Convertize',
   desc='Transforme a sua loja em marketplace: sellers parceiros, catálogo ampliado sem estoque próprio, comissão configurável e split de pagamento automático.',
   eyebrow='Marketplace próprio', h1='A sua loja vira marketplace, sem comprar estoque a mais.',
   sub='Convide sellers parceiros, amplie o catálogo e venda tudo numa vitrine só, com a sua marca, comissão configurável e repasse automático.',
