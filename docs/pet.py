@@ -5,12 +5,26 @@ import json
 from casca import *
 
 # ---------- abertura: um pet por vez e a vitrine filtrada para ele ----------
+# Faces desenhadas à parte (sem traço, por baixo do ícone): corpo branco e um detalhe em laranja claro em cada bicho.
+fo = lambda d, cor='': '<path class="f fo%s" d="%s"/>' % (' d' if cor else '', d)
+FACE = {
+ 'dog': fo('M4.4 11.2C4 12.3 4 13.4 4 14.6 4 18.7 7.6 21 12 21s8-2.3 8-6.4c0-1.2-.2-2.3-.5-3.3C18.6 7.6 15.6 5.3 12 5.3S5.4 7.8 4.4 11.2Z')
+        + fo('M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235Z', 1)
+        + fo('M15.761 8.5c.384 1.05.978 2.028 2.239 2.5 1.931.722 3.576-.297 3.656-1 .113-.994-1.177-6.53-4-7C15.844 2.679 14 3.887 14 5.277Z', 1),
+ 'cat': fo('M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5Z')
+        + fo('M4.6 4.4c1.2-.2 3 .5 4.3 1.6L5.7 8.4Z', 1) + fo('M19.4 4.4c-1.2-.2-3 .5-4.3 1.6l3.2 2.4Z', 1),
+ 'bird': fo('M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3Z') + fo('M7 18a6 6 0 0 0 3.84-10.61L3.4 18Z', 1),
+ 'fish': fo('M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4Z') + fo('M16.01 17.93l-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98Z')
+        + fo('M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33Z', 1) + fo('M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z'),
+ 'rabbit': fo('M20 8.54V4a2 2 0 1 0-4 0v3Z', 1) + fo('M7.612 12.524a3 3 0 1 0-1.6 4.3Z')
+        + fo('M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3Z'),
+}
 PETS = [('dog', [], 'Cachorro', ['Cachorro', 'Porte médio', 'Adulto'], [('Ração adulto raças médias 15 kg', 'R$ 219,90'), ('Antipulgas 10 a 25 kg', 'R$ 89,90'), ('Petisco dental · 7 unidades', 'R$ 24,90')]),
         ('cat', [0], 'Gato', ['Gato', 'Castrado', 'Adulto'], [('Ração gatos castrados 10 kg', 'R$ 189,90'), ('Areia higiênica 4 kg', 'R$ 29,90'), ('Sachê sabor frango 85 g', 'R$ 3,49')]),
         ('bird', [], 'Pássaro', ['Pássaro', 'Calopsita'], [('Mistura de sementes 500 g', 'R$ 19,90'), ('Bebedouro 150 ml', 'R$ 12,90'), ('Poleiro natural', 'R$ 15,90')]),
         ('fish', [0], 'Peixe', ['Peixe', 'Água doce'], [('Ração em flocos 50 g', 'R$ 14,90'), ('Condicionador de água 100 ml', 'R$ 18,90'), ('Filtro interno 300 L/h', 'R$ 64,90')]),
         ('rabbit', [], 'Coelho', ['Coelho', 'Adulto'], [('Feno 500 g', 'R$ 16,90'), ('Ração para coelhos 1,5 kg', 'R$ 39,90'), ('Bebedouro 500 ml', 'R$ 22,90')])]
-pets = ''.join('<li data-k="%d">%s<span>%s</span></li>' % (k, ic(i, f, cls='lu'), n) for k, (i, f, n, _, _) in enumerate(PETS))
+pets = ''.join('<li data-k="%d">%s<span>%s</span></li>' % (k, ic(i, [], FACE[i], 'lu'), n) for k, (i, f, n, _, _) in enumerate(PETS))
 dados = json.dumps([[c, p] for _, _, _, c, p in PETS], ensure_ascii=False).replace('"', '&quot;')
 vitrine = '<div class="pe-vt" data-d="%s"><p class="pe-ch"></p><ul>%s</ul><p class="pe-ct"></p></div>' % (dados, ('<li><i>%s</i><span></span><b></b></li>' % ic('package')) * 3)
 

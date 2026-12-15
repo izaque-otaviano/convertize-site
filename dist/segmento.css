@@ -47,7 +47,7 @@
    laranja claro nos detalhes; o fundo das áreas continua bege */
 .lu{display:block;overflow:visible}
 .lu :is(path,circle,rect,line,ellipse,polyline){fill:none;stroke:currentColor;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.lu .f{fill:#fff}.lu .fo{stroke:none}
+.lu .f{fill:#fff}.lu .fo{stroke:none}.lu .d{fill:#fde3d8}
 .md-tx li .cv-ic{flex:none;--s:16px}
 .md-lk li{grid-template-columns:26px 1fr}.md-lk li>i{width:26px;height:26px}.md-lk li svg{width:16px;height:16px}
 .md-lk li.on>i{background:#fde3d8;color:var(--logo-orange);box-shadow:none}
